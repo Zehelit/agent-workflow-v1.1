@@ -1,6 +1,7 @@
 """Bounded model-free usage sampler. Never starts model sessions or resumes work."""
 import argparse
 import ctypes
+import hashlib
 import importlib.util
 import json
 import math
@@ -224,6 +225,7 @@ class OwnedProcess:
     def __init__(self, argv, **kwargs):
         self.job = None
         self.api = None
+        self.parent_job = None
         kwargs['creationflags'] = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
         if os.name == 'nt':
             # Assign before any user code can spawn a descendant (including a venv launcher).
@@ -254,6 +256,16 @@ class OwnedProcess:
                 api.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
                 api.AssignProcessToJobObject.restype = wintypes.BOOL
                 api.CloseHandle.argtypes = [wintypes.HANDLE]
+                api.GetCurrentProcess.restype = wintypes.HANDLE
+                api.IsProcessInJob.argtypes = [wintypes.HANDLE, wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
+                api.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p,
+                                                         wintypes.DWORD, ctypes.c_void_p]
+                member, parent_limits = wintypes.BOOL(), Extended()
+                if api.IsProcessInJob(api.GetCurrentProcess(), None, ctypes.byref(member)):
+                    self.parent_job = {'member': bool(member.value), 'limits': None}
+                    if member.value and api.QueryInformationJobObject(None, 9, ctypes.byref(parent_limits),
+                                                                     ctypes.sizeof(parent_limits), None):
+                        self.parent_job['limits'] = parent_limits.basic.flags
                 self.api, self.job, self.limits = api, api.CreateJobObjectW(None, None), Extended()
                 require(bool(self.job), 'owned process job unavailable')
                 self.limits.basic.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
@@ -326,9 +338,10 @@ class OwnedProcess:
 
 
 class UsageReading(dict):
-    def __init__(self, windows, observed_at):
+    def __init__(self, windows, observed_at, source_id=None):
         super().__init__(windows)
         self.observed_at = observed_at
+        self.source_id = source_id
 
 
 def validate_usage_time(observed_at, now):
@@ -336,8 +349,8 @@ def validate_usage_time(observed_at, now):
             'native usage receipt is missing, future or stale', 'usage_receipt_expired')
 
 
-def publish_usage(base, control, document, now=None):
-    """Publish only approved fields from a coordinator-supplied native tool receipt."""
+def normalize_usage(control, document, now=None):
+    """Validate and normalize a coordinator-supplied native tool receipt."""
     now = time.time() if now is None else now
     validate_control(control)
     require(type(document) is dict and set(document) == {'source', 'sourceId', 'observedAt', 'result'},
@@ -368,9 +381,19 @@ def publish_usage(base, control, document, now=None):
         require(type(duration) is int and duration not in windows, 'invalid usage duration', 'usage_receipt_invalid')
         windows[duration] = window
     windows = validate_windows(windows)
-    value = {'schemaVersion': SCHEMA_VERSION, 'runId': control['runId'], 'epoch': control['epoch'],
+    require(result.get('ordinaryUsageAllowed') is not False, 'native account forbids ordinary usage',
+            'usage_receipt_invalid')
+    normalized = {'schemaVersion': SCHEMA_VERSION, 'runId': control['runId'], 'epoch': control['epoch'],
              'source': USAGE_SOURCE, 'sourceId': source_id, 'observedAt': document['observedAt'],
              'windows': {str(key): window for key, window in windows.items()}}
+    account_id = result.get('accountId')
+    if type(account_id) is str and account_id:
+        normalized['accountKey'] = hashlib.sha256(account_id.encode('utf-8')).hexdigest()
+    return normalized
+
+
+def publish_usage(base, control, document, now=None):
+    value = normalize_usage(control, document, now)
     path = base / 'usage-source.json'
     if path.exists():
         previous = read(path)
@@ -379,7 +402,10 @@ def publish_usage(base, control, document, now=None):
         if previous.get('runId') == control['runId']:
             if previous == value:
                 return value
-            require(previous.get('sourceId') != source_id and number(previous.get('observedAt')) and
+            if previous.get('epoch') == control['epoch'] and previous.get('accountKey'):
+                require(previous['accountKey'] == value.get('accountKey'),
+                        'native account changed or is unverified; authorize a new epoch', 'usage_receipt_identity')
+            require(previous.get('sourceId') != value['sourceId'] and number(previous.get('observedAt')) and
                     value['observedAt'] > previous['observedAt'],
                     'native usage replay or rollback refused', 'usage_receipt_replay')
     write(path, value)
@@ -400,7 +426,7 @@ def measure(base=None, control=None, now=None):
     path = base / 'usage-source.json'
     require(path.is_file(), 'native usage receipt missing', 'usage_receipt_missing')
     value = read(path)
-    require(type(value) is dict and set(value) == {'schemaVersion', 'runId', 'epoch', 'source',
+    require(type(value) is dict and set(value) - {'accountKey'} == {'schemaVersion', 'runId', 'epoch', 'source',
             'sourceId', 'observedAt', 'windows'} and type(value['schemaVersion']) is int and
             value['schemaVersion'] == SCHEMA_VERSION and value['source'] == USAGE_SOURCE,
             'invalid stored native receipt', 'usage_receipt_invalid')
@@ -414,7 +440,7 @@ def measure(base=None, control=None, now=None):
     require(type(value['windows']) is dict and set(value['windows']) == {'300', '10080'},
             'stored usage windows missing', 'usage_windows_missing')
     windows = validate_windows({int(key): window for key, window in value['windows'].items()})
-    return UsageReading(windows, value['observedAt'])
+    return UsageReading(windows, value['observedAt'], value['sourceId'])
 
 
 def policy_card(control, now):
@@ -465,7 +491,8 @@ def validate_control(control):
                 'invalid native transition record')
     if 'usageRecovery' in control:
         recovery = control['usageRecovery']
-        require(type(recovery) is dict and set(recovery) == {'observedAt', 'sourceId'}
+        require(type(recovery) is dict and set(recovery) in ({'observedAt', 'sourceId'}, {'observedAt', 'sourceId', 'resource'})
+                and ('resource' not in recovery or recovery['resource'] is True)
                 and number(recovery['observedAt']) and recovery['observedAt'] >= 0
                 and type(recovery['sourceId']) is str and bool(recovery['sourceId'].strip()),
                 'invalid telemetry recovery record')
@@ -517,6 +544,17 @@ def sample(previous=None, control=None, measurer=None, now=None, schedule=None):
             at = getattr(reading, 'observed_at', current)
             validate_usage_time(at, current)
             card = policy_card(control, current)
+            raw_windows = {str(key): value for key, value in windows.items()}
+            repeat_deadline = None
+            if previous and previous.get('at') == at:
+                require(previous.get('windows') == raw_windows,
+                        'same native usage time has different readings', 'usage_receipt_replay')
+                repeat_deadline = previous.get('next_check_at')
+                require(number(repeat_deadline) and current < repeat_deadline,
+                        'native usage receipt passed its adaptive deadline', 'usage_receipt_expired')
+                if previous.get('policy', {}).get('decisionWindows') == card['decisionWindows']:
+                    return dict(previous, policy=card, measurementAttempts=attempt + 1,
+                                usageSourceId=getattr(reading, 'source_id', None))
             chosen = {key: windows[key] for key in card['decisionWindows']}
             prior = previous
             if prior and (not number(prior.get('at')) or not 0 < at - prior['at'] <= 600):
@@ -524,9 +562,12 @@ def sample(previous=None, control=None, measurer=None, now=None, schedule=None):
             if prior and prior.get('policy', {}).get('decisionWindows') != card['decisionWindows']:
                 prior = None
             result = schedule(chosen, at, prior)
+            if repeat_deadline is not None and repeat_deadline < result['next_check_at']:
+                result['next_check_at'] = repeat_deadline
+                result['check_interval_seconds'] = previous['check_interval_seconds']
             require(result['action'] == 'SAVE_AND_STOP' or current < result['next_check_at'],
                     'native usage receipt passed its adaptive deadline', 'usage_receipt_expired')
-            result['windows'] = {str(key): value for key, value in windows.items()}
+            result['windows'] = raw_windows
             result['policy'] = card
             result['measurementAttempts'] = attempt + 1
             result['exitReason'] = ('early_reserve' if result['action'] == 'SAVE_AND_STOP' and
@@ -534,6 +575,7 @@ def sample(previous=None, control=None, measurer=None, now=None, schedule=None):
                                     result['action'] == 'SAVE_AND_STOP' else None)
             result['errorType'] = None
             result['diagnosticCode'] = None
+            result['usageSourceId'] = getattr(reading, 'source_id', None)
             return result
         except (OSError, ValueError, RuntimeError, KeyError, TimeoutError, TypeError) as error:
             name = type(error).__name__
@@ -603,15 +645,39 @@ def expired_telemetry(result):
             and result.get('diagnosticCode') == 'usage_receipt_expired')
 
 
+def resource_wait_windows(saved):
+    """Identify the enforced windows that actually triggered the persisted stop."""
+    if saved.get('action') != 'SAVE_AND_STOP' or saved.get('exitReason') not in {'early_reserve', 'usage_threshold'}:
+        return {}
+    chosen = saved.get('policy', {}).get('decisionWindows')
+    if chosen not in ([300], [300, 10080]):
+        return {}
+    blocked = {}
+    for duration in chosen:
+        key = str(duration)
+        window = saved.get('windows', {}).get(key, {})
+        used, reset = window.get('usedPercent'), window.get('resetsAt')
+        rate = saved.get('rates', {}).get(key, 0)
+        if not (number(used) and 0 <= used <= 100 and number(reset) and reset > saved['at']
+                and number(rate) and rate >= 0):
+            return {}
+        if used >= 80 or (rate > 0 and (80 - used) / rate <= 120):
+            blocked[key] = reset
+    return blocked
+
+
 def recovery_time(control, saved):
     if 'usageRecovery' in control:
-        require(expired_telemetry(saved), 'telemetry recovery cannot clear a quota or other SAVE')
+        if control['usageRecovery'].get('resource'):
+            require(resource_wait_windows(saved), 'resource recovery requires an owned quota SAVE')
+        else:
+            require(expired_telemetry(saved), 'telemetry recovery cannot clear a quota or other SAVE')
         return control['usageRecovery']['observedAt']
     return (control.get('continuedAt') if control.get('continuationQuote') else
             control.get('nativeTransition', {}).get('updatedAt'))
 
 
-def latched_result(base, control=None):
+def latched_result(base, control=None, *, allow_stopped_recovery=False):
     path = base / 'save-latch.json'
     if path.exists():
         saved = read(path)
@@ -623,13 +689,30 @@ def latched_result(base, control=None):
             return saved['result']
         # An epoch change alone is never authorization to bypass a prior latch.
         continued = recovery_time(control, saved['result'])
+        if (allow_stopped_recovery and continued is None and not control['active']
+                and saved['runId'] == control['runId'] and (base / 'health.json').is_file()):
+            health = read_health(base)
+            if (health['state'] == 'stopped' and health.get('exitReason') == 'lease_expired'
+                    and health['runId'] == control['runId'] and health['epoch'] not in {saved['epoch'], control['epoch']}
+                    and marker_state(base)['identityState'] in {'absent', 'pid_reused'}):
+                actual = identity(health['pid'])
+                if actual['state'] == 'absent' or (
+                        actual['state'] == 'live' and actual['startIdentity'] != health['startIdentity']):
+                    # A failed process-only restart left an inactive epoch.
+                    # Retain the SAVE as a barrier until an explicit continuation.
+                    return saved['result']
         require(number(continued) and continued > saved['result'].get('at', 0),
                 'SAVE requires a newer continuation transition')
         require(continued <= time.time(), 'continuation cannot be in future')
     latest = base / 'latest.json'
     if latest.exists():
-        result = read(latest)
-        require(type(result) is dict, 'invalid latest sample')
+        try:
+            result = read(latest)
+            require(type(result) is dict, 'invalid latest sample')
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+            # The authoritative SAVE file was checked above. An unreadable
+            # derived sample cannot be used as a decision in either direction.
+            return None
         if result.get('action') == 'SAVE_AND_STOP':
             epoch = result.get('policy', {}).get('epoch')
             if control is None or epoch == control['epoch'] or not (control.get('continuationQuote') or
@@ -710,20 +793,35 @@ def status(base, now=None):
     now = time.time() if now is None else now
     control = load_control(base) if (base / 'control.json').exists() else None
     worker = marker_state(base, now)
-    result = latched_result(base, control)
+    result = latched_result(base, control, allow_stopped_recovery=True)
+    authoritative_save = result is not None
     if result is None:
-        result = read(base / 'latest.json') if (base / 'latest.json').exists() else {'action': 'READ_USAGE'}
-        require(type(result) is dict, 'invalid latest sample')
-        result = dict(result)
+        try:
+            result = read(base / 'latest.json') if (base / 'latest.json').exists() else {'action': 'READ_USAGE'}
+            require(type(result) is dict, 'invalid latest sample')
+            result = dict(result)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+            result = {'action': 'HOLD', 'diagnosticCode': 'latest_sample_invalid'}
     at = result.get('at')
     due = result.get('next_check_at')
     same_epoch = bool(control and result.get('policy', {}).get('epoch') == control['epoch'] and
                       result.get('policy', {}).get('runId') == control['runId'])
+    if authoritative_save and control and not same_epoch:
+        result['recoveryBarrier'] = True
     same_policy = bool(control and result.get('policy', {}).get('decisionWindows') ==
                        policy_card(control, now)['decisionWindows'])
     sample_fresh = bool(same_epoch and same_policy and number(at) and number(due) and
                         0 <= now - at <= 300 and now < due)
-    if not sample_fresh and result.get('action') != 'SAVE_AND_STOP':
+    if sample_fresh and result.get('action') != 'SAVE_AND_STOP':
+        try:
+            source = read(base / 'usage-source.json')
+            sample_fresh = (source['runId'] == control['runId'] and source['epoch'] == control['epoch']
+                            and source['observedAt'] == at and source['sourceId'] == result.get('usageSourceId'))
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+            sample_fresh = False
+    if not authoritative_save and not same_epoch and result.get('action') == 'SAVE_AND_STOP':
+        result = {'action': 'READ_USAGE'}
+    elif not sample_fresh and result.get('action') not in {'SAVE_AND_STOP', 'HOLD'}:
         result['action'] = 'READ_USAGE'
     if worker['identityState'] == 'unknown' and result.get('action') != 'SAVE_AND_STOP':
         result['action'] = 'HOLD'
@@ -732,6 +830,7 @@ def status(base, now=None):
                         worker.get('marker', {}).get('runId') == control['runId'])
     result['health'] = {key: worker[key] for key in ('identityState', 'liveIdentity', 'heartbeatFresh')}
     result['health'].update({'leaseValid': lease_valid, 'sampleFresh': sample_fresh,
+                            'leaseExpiresAt': control['expiresAt'] if lease_valid else None,
                             'workerEpochMatches': worker_epoch,
                             'healthy': worker['liveIdentity'] and worker['heartbeatFresh'] and worker_epoch and lease_valid and
                             sample_fresh and result.get('action') != 'SAVE_AND_STOP'})
@@ -808,10 +907,14 @@ def run(base, expected_epoch=None, worker_token=None):
         schedule = workflow_schedule()
         event(base, worker, 'running', control=control)
         pulse.start()
-        previous = read(base / 'latest.json') if (base / 'latest.json').exists() else None
-        if previous and previous.get('policy', {}).get('epoch') != control['epoch']:
+        try:
+            previous = read(base / 'latest.json') if (base / 'latest.json').exists() else None
+        except (OSError, ValueError, RuntimeError):
             previous = None
-        due = previous.get('next_check_at', 0) if previous and number(previous.get('at')) and 0 <= time.time() - previous['at'] <= 300 else 0
+        if type(previous) is not dict or previous.get('policy', {}).get('epoch') != control['epoch']:
+            previous = None
+        # A new worker must evaluate the receipt it inherited before granting readiness.
+        due = 0
         last_source = usage_token(base)
         while True:
             control = load_control(base)
@@ -864,8 +967,29 @@ def claim_start(base):
 
 def configure(base, args, now):
     existing = load_control(base) if (base / 'control.json').exists() else None
-    saved = latched_result(base, existing)
-    if args.new_epoch:
+    saved = latched_result(base, existing, allow_stopped_recovery=args.new_epoch)
+    resource = getattr(args, 'resource_recovery', False)
+    if getattr(args, 'process_recovery', False):
+        require(args.command == 'start' and args.usage_input and existing and existing['active']
+                and existing['runId'] == args.run_id and not saved,
+                'process recovery requires an active same-run watcher without a SAVE latch')
+        require(marker_state(base)['identityState'] not in ('matched', 'unknown'),
+                'old worker exit must be verified before process recovery')
+        previous = read(base / 'usage-source.json')
+        control = default_control(args.run_id, now)
+        control['policyException'] = existing.get('policyException')
+        # The previous epoch already validated this continuation against the
+        # retained SAVE latch. Copy the evidence without advancing its time.
+        for key in ('continuationQuote', 'continuedAt', 'nativeTransition', 'usageRecovery'):
+            if key in existing:
+                control[key] = existing[key]
+        control['usageAfter'] = previous['observedAt']
+        fresh = normalize_usage(control, read(Path(args.usage_input)), now)
+        require(fresh['observedAt'] > previous['observedAt'] and fresh['sourceId'] != previous['sourceId'],
+                'fresh native receipt after the lost worker is required')
+        require(not previous.get('accountKey') or fresh.get('accountKey') == previous['accountKey'],
+                'process recovery cannot carry authorization across account change', 'usage_receipt_identity')
+    elif args.new_epoch:
         native = args.native_transition_at is not None or args.native_receipt is not None
         recovery_at = getattr(args, 'usage_recovery_at', None)
         recovery_receipt = getattr(args, 'usage_recovery_receipt', None)
@@ -876,8 +1000,9 @@ def configure(base, args, now):
             require(number(args.native_transition_at) and args.native_receipt and args.native_receipt.strip()
                     and args.native_transition_at <= now, 'complete, past native transition required')
         if telemetry:
-            require(saved is not None and expired_telemetry(saved) and existing is not None
-                    and args.run_id == existing['runId'], 'same-run expired telemetry required')
+            recoverable = saved is not None and (resource_wait_windows(saved) if resource else expired_telemetry(saved))
+            require(recoverable and existing is not None and args.run_id == existing['runId'],
+                    'same-run quota stop required' if resource else 'same-run expired telemetry required')
             require(number(recovery_at) and recovery_at <= now and recovery_receipt
                     and recovery_receipt.strip(), 'complete, past telemetry recovery observation required')
         require(marker_state(base)['identityState'] not in ('matched', 'unknown'),
@@ -889,14 +1014,19 @@ def configure(base, args, now):
             control['usageAfter'] = saved['at']
         if telemetry:
             control['usageRecovery'] = {'observedAt': recovery_at, 'sourceId': recovery_receipt}
+            if resource:
+                control['usageRecovery']['resource'] = True
             # A technical refresh must not silently change an authorized window policy.
             control['policyException'] = existing.get('policyException')
         elif native:
             control['nativeTransition'] = {'updatedAt': args.native_transition_at,
                                            'sourceId': args.native_receipt}
+            if existing and args.run_id == existing['runId'] and policy_card(existing, now)['exceptionActive']:
+                control['policyException'] = existing['policyException']
         else:
             control.update({'continuationQuote': args.continuation_quote, 'continuedAt': now})
     else:
+        require(not resource, 'resource recovery requires a new epoch')
         require(not (args.continuation_quote or args.native_transition_at is not None or args.native_receipt
                      or getattr(args, 'usage_recovery_at', None) is not None
                      or getattr(args, 'usage_recovery_receipt', None)),
@@ -919,11 +1049,23 @@ def configure(base, args, now):
         require(args.exception_expires_at is None, 'exception expiry requires user quote')
     control['active'], control['expiresAt'] = True, now + LEASE_SECONDS
     validate_control(control)
+    if resource:
+        require(telemetry and args.usage_input, 'resource recovery requires fresh native usage evidence')
+        path = Path(args.usage_input)
+        require(path.is_file() and path.stat().st_size <= 1024 * 1024, 'bounded native usage input required')
+        fresh = normalize_usage(control, read(path), now)
+        require(getattr(args, 'account_changed', False) or
+                all(fresh['observedAt'] >= reset and fresh['windows'][key]['resetsAt'] > reset
+                    for key, reset in resource_wait_windows(saved).items()),
+                'blocking Codex usage window has not reset')
+        reading = UsageReading({int(key): window for key, window in fresh['windows'].items()}, fresh['observedAt'])
+        decision = sample(control=control, measurer=lambda: reading, now=now, schedule=workflow_schedule())
+        require(decision['action'] != 'SAVE_AND_STOP', 'reset observed but usage still requires SAVE_AND_STOP')
     write(base / 'control.json', control)
     return control, None
 
 
-def main(argv=None, runtime=None):
+def main(argv=None, runtime=None, *, resource_recovery=False, account_changed=False, process_recovery=False):
     global _runtime
     _runtime = runtime
     if runtime is None and (Path(__file__).resolve().parents[3] / 'candidate-profile.json').exists():
@@ -948,6 +1090,11 @@ def main(argv=None, runtime=None):
     parser.add_argument('--worker-epoch', help=argparse.SUPPRESS)
     parser.add_argument('--worker-token', help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    args.resource_recovery = resource_recovery
+    require(not account_changed or (runtime is not None and resource_recovery and args.command == 'start'),
+            'account recovery requires the pinned quota recovery runtime')
+    args.account_changed = account_changed
+    args.process_recovery = process_recovery
     if runtime is not None and args.command in ('start', 'renew', 'once', 'ingest'):
         require(args.run_id is None, 'candidate owns run ID')
         args.run_id = runtime.args.run_id
@@ -986,7 +1133,8 @@ def main(argv=None, runtime=None):
             control = load_control(base) if (base / 'control.json').exists() else default_control(run_id)
             control['active'], control['expiresAt'] = False, 0
             write(base / 'control.json', control)
-            result = {'stopRequested': True, 'saveLatched': latched_result(base, control) is not None,
+            result = {'stopRequested': True, 'saveLatched': latched_result(
+                base, control, allow_stopped_recovery=True) is not None,
                       'worker': marker_state(base)['identityState']}
         elif args.command == 'run':
             result = run(base, args.worker_epoch, args.worker_token)
@@ -1001,6 +1149,9 @@ def main(argv=None, runtime=None):
             try:
                 if args.command in ('start', 'once'):
                     worker = marker_state(base)
+                    if process_recovery:
+                        require(worker['identityState'] not in ('matched', 'unknown'),
+                                'old worker exit must be verified before process recovery')
                     if worker['identityState'] == 'matched' and args.command == 'start' and not args.new_epoch:
                         # Start is idempotent for a verified worker, but cannot mutate its policy.
                         require(not (args.ignore_weekly_quote or args.clear_exception or (args.run_id and runtime is None)),
@@ -1032,19 +1183,33 @@ def main(argv=None, runtime=None):
                     if preflight['action'] == 'SAVE_AND_STOP':
                         latch(base, preflight, control)
                         write(base / 'latest.json', preflight)
-                    require(preflight['action'] != 'SAVE_AND_STOP', 'native usage preflight requested SAVE_AND_STOP')
+                        control.update(active=False, expiresAt=0)
+                        write(base / 'control.json', control)
+                        print(json.dumps(preflight, ensure_ascii=False))
+                        return 2
                     worker_token = uuid.uuid4().hex
                     worker_argv = runtime.worker_prefix() + ['run'] if runtime is not None else [sys.executable, '-B', str(Path(__file__).resolve()), 'run', '--state-dir', str(base)]
                     worker_argv += ['--worker-epoch', control['epoch'], '--worker-token', worker_token]
                     # Keep a local traceback for an unexpected worker exit. The
                     # health receipt intentionally stores only the error class.
+                    process_path = base / 'startup-process.json'
+                    process = dict(runId=control['runId'], epoch=control['epoch'], launcherPid=os.getpid(),
+                                   requestedAt=time.time(), firstMissing='process_launch')
+                    write(process_path, process)
                     error_log = (base / 'worker-stderr.log').open('ab', buffering=0)
                     try:
                         owned = OwnedProcess(worker_argv, stdin=subprocess.DEVNULL,
                                              stdout=subprocess.DEVNULL, stderr=error_log)
+                    except (OSError, ValueError, RuntimeError) as error:
+                        process.update(errorType=type(error).__name__, winerror=getattr(error, 'winerror', None))
+                        write(process_path, process)
+                        raise
                     finally:
                         error_log.close()
                     try:
+                        process.update(launchedAt=time.time(), workerLauncherPid=owned.proc.pid,
+                                       parentJob=owned.parent_job, firstMissing='worker_identity_or_heartbeat')
+                        write(process_path, process)
                         deadline = time.monotonic() + 5
                         while time.monotonic() < deadline:
                             live = marker_state(base)
@@ -1061,7 +1226,14 @@ def main(argv=None, runtime=None):
                                 (terminal.get('state') == 'stopped' and terminal.get('epoch') == control['epoch'] and
                                  terminal.get('workerToken') == worker_token),
                                 'worker startup identity or terminal receipt unavailable')
+                        evidence = live.get('marker') or terminal
+                        process.update(observedAt=time.time(), workerPid=evidence.get('pid'),
+                                       workerStartIdentity=evidence.get('startIdentity'),
+                                       firstMissing=None if terminal.get('state') == 'stopped' else 'usable_sample',
+                                       firstHealthState=terminal.get('state'), firstExitReason=terminal.get('exitReason'))
                         owned.detach()
+                        process['detachedAt'] = time.time()
+                        write(process_path, process)
                     except Exception:
                         control['active'], control['expiresAt'] = False, 0
                         write(base / 'control.json', control)

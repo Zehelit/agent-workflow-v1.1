@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from unittest import mock
 import zipfile
@@ -18,6 +20,50 @@ PYTHON=[sys.executable,'-X','utf8','-B']
 
 def hashes(root):
     return {path.relative_to(root).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in root.rglob('*') if path.is_file()}
+
+class AutomaticListenerLaunchTests(unittest.TestCase):
+    def test_forty_selected_launches_overlap_without_reordering_or_losing_receipts(self):
+        spec = importlib.util.spec_from_file_location('automatic_launch_router', ROOT/'skills/agent-workflow-current/scripts/route.py')
+        router = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(router)
+        selected = [dict(project='isolated-project', run_id=f'run-{i:02d}', thread_id=f'thread-{i:02d}',
+                         selection_id=f'{i:032x}', manifest_sha256='a'*64) for i in range(40)]
+        running, high_water = 0, 0
+        visited = []
+        lock = threading.Lock()
+
+        def child(arguments, **_kwargs):
+            nonlocal running, high_water
+            with lock:
+                running += 1
+                high_water = max(high_water, running)
+                visited.append(arguments[-1])
+            try:
+                time.sleep(.02)
+                if arguments[-1] == selected[19]['selection_id']:
+                    raise subprocess.TimeoutExpired(arguments, 60)
+                if arguments[-1] == selected[20]['selection_id']:
+                    return subprocess.CompletedProcess(arguments, 0, stdout=json.dumps({
+                        'listener': 'transport_unavailable', 'reason': 'isolated client unavailable'}))
+                return subprocess.CompletedProcess(arguments, 0, stdout='{"listener":"connected"}')
+            finally:
+                with lock:
+                    running -= 1
+
+        with (mock.patch.object(router, 'discover_automatic_selections',
+                                return_value={'selected': selected, 'rejected': []}),
+              mock.patch.object(router, 'resolve', return_value={'selection': 'bound', 'manifest_sha256': 'a'*64}),
+              mock.patch.object(router, 'account_wake_command', return_value=['fixture-bridge']),
+              mock.patch.object(router.subprocess, 'run', side_effect=child)):
+            result = router.start_automatic_listeners(Path('isolated-store'), 'ws://127.0.0.1:4480', 'AGWF_TEST_TOKEN')
+        self.assertEqual(sorted(visited), sorted(row['selection_id'] for row in selected))
+        self.assertEqual([r['thread_id'] for r in result['listeners']], [row['thread_id'] for row in selected])
+        self.assertEqual(result['listeners'][19]['listener'], 'command_unavailable')
+        self.assertEqual(result['listeners'][20]['listener'], 'transport_unavailable')
+        self.assertEqual(result['listeners'][20]['reason'], 'isolated client unavailable')
+        self.assertEqual(sum(row['listener'] == 'connected' for row in result['listeners']), 38)
+        self.assertGreater(high_water, 1)
+        self.assertLessEqual(high_water, 4)
 
 class CandidatePackageTests(unittest.TestCase):
     def test_version_11_manifest_profile_and_runtime_agree(self):

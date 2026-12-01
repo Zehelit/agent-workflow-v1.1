@@ -41,7 +41,7 @@ class LifecycleCheckTests(unittest.TestCase):
                        goal_created_at=1, observed_at=now)
         activation = dict(native_binding=binding, app_goal_observation=obs, objective='test',
                           interpretation='Isolated fixture', procedural_check='Synthetic test only',
-                          models={'gpt-6.1-sol':['high']}, slot_limit=4, inventory=[], observed_at=now)
+                          models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=now)
         windows = dict(primary=dict(usedPercent=used, windowDurationMins=300, resetsAt=now+1000),
                        secondary=dict(usedPercent=10, windowDurationMins=10080, resetsAt=now+10000))
         return dict(activation=activation, app_goal_observation=obs, inventory=[], checkpoint_files=['work.txt'],

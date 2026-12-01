@@ -64,6 +64,12 @@ When you want to start real work in Codex, explicitly select `$agent-workflow-v1
 
 The example is an invocation pattern. Starting a workflow requires fresh native usage and the appropriate authorization evidence. [Native receipt contract](skills/agent-workflow-v1-1/references/native-usage.md).
 
+## Version selection and continuation
+
+With the selector installed, invoke `$agent-workflow-current` for the current approved package. Existing runs keep their pinned build. `SAVE_AND_STOP` preserves a verified checkpoint and lets the active turn finish. Automatic Goal continuation is opt-in and has been exercised with a shared App Server in controlled tests. Live continuation from the standard desktop launcher remains open.
+
+[Version selection](docs/installation.md#install-the-per-user-selector) · [Automatic continuation](skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Technical guides
 
 | Guide | Use it to |

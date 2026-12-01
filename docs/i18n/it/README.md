@@ -78,6 +78,12 @@ L’esempio mostra come formulare l’invocazione. Per avviare un flusso di lavo
 
 <a name="technical-guides"></a>
 
+## Selezione della versione e ripresa
+
+Con il selettore installato, invoca `$agent-workflow-current` per usare il pacchetto approvato corrente. Le esecuzioni esistenti restano vincolate alla propria build. `SAVE_AND_STOP` conserva un checkpoint verificato e lascia terminare il turno attivo. La ripresa automatica di un Goal richiede un’attivazione esplicita ed è stata provata in condizioni controllate con un App Server condiviso. La ripresa dall’avvio standard dell’app desktop resta da verificare in uso reale.
+
+[Selezione della versione](../../../docs/installation.md#install-the-per-user-selector) · [Ripresa automatica](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Guide tecniche
 
 | Guida | Usala per |

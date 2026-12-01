@@ -5,7 +5,7 @@ description: For prepared AGWF assignments only, design, implement or repair a b
 
 # Implementer
 
-Internal AGWF role: execute only the prepared role assignment from an explicitly authorized run. If the assignment or actual model/effort evidence is missing, or the settings differ from the assignment, report the gap and stop. Do not activate AGWF or start a watcher.
+Internal AGWF role: execute only the prepared role assignment from an explicitly authorized run. Stop for a missing assignment or a mismatch against observed native model/effort. If the host exposes no effective settings, report them as unknown and keep work within the prepared assignment. The requested settings never prove effective settings. Do not activate AGWF or start a watcher.
 
 Own the assigned domain and acceptance criteria. Work only within the supplied write scope, preserve unrelated changes and coordinate shared interfaces through the main agent. Reuse applicable project skills and existing scripts.
 

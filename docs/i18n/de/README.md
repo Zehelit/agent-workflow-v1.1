@@ -78,6 +78,12 @@ Das Beispiel zeigt die Form des Aufrufs. Für den tatsächlichen Start sind ein 
 
 <a name="technical-guides"></a>
 
+## Versionsauswahl und Fortsetzung
+
+Ist der Selektor installiert, ruft `$agent-workflow-current` das aktuell freigegebene Paket auf. Bestehende Läufe behalten ihren festgelegten Build. `SAVE_AND_STOP` bewahrt einen verifizierten Checkpoint und lässt den laufenden Turn regulär enden. Die automatische Fortsetzung eines Goals muss ausdrücklich aktiviert werden und wurde mit einem gemeinsamen App Server kontrolliert getestet. Der Nachweis für den regulären Desktop-Start steht noch aus.
+
+[Versionsauswahl](../../../docs/installation.md#install-the-per-user-selector) · [Automatische Fortsetzung](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Technische Anleitungen
 
 | Anleitung | Hilft dir dabei |

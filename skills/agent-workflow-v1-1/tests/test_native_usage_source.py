@@ -82,6 +82,29 @@ class NativeUsageTests(unittest.TestCase):
                 m.publish_usage(self.base, self.control, value, self.now + 2)
         self.assertEqual((self.base / 'usage-source.json').read_bytes(), old)
 
+    def test_process_recovery_carries_only_previously_authorized_transition(self):
+        result = m.sample(control=self.control, measurer=lambda: {300: {'usedPercent': 85},
+                          10080: {'usedPercent': 20}}, now=self.now - 100, schedule=core.usage_schedule)
+        m.latch(self.base, result, self.control)
+        old_epoch = self.control['epoch']
+        previous = m.default_control('unit-run', self.now - 601)
+        previous.update(continuationQuote='Continue this run', continuedAt=self.now - 90)
+        m.write(self.base / 'control.json', previous)
+        m.publish_usage(self.base, previous, self.receipt(at=self.now - 1), self.now)
+        path = self.base / 'incoming.json'
+        m.write(path, self.receipt(source_id='after-loss'))
+        args = SimpleNamespace(command='start', usage_input=str(path), run_id='unit-run',
+                               process_recovery=True, resource_recovery=False, new_epoch=False,
+                               clear_exception=False, ignore_weekly_quote=None, exception_expires_at=None)
+        with patch.object(m, 'marker_state', return_value={'identityState': 'absent'}):
+            control, saved = m.configure(self.base, args, self.now)
+        self.assertIsNone(saved)
+        self.assertNotIn(control['epoch'], (old_epoch, previous['epoch']))
+        self.assertEqual(control['continuedAt'], previous['continuedAt'])
+        self.assertEqual(control['continuationQuote'], previous['continuationQuote'])
+        self.assertEqual(control['usageAfter'], self.now - 1)
+        self.assertIsNone(m.latched_result(self.base, control))
+
     def test_receipt_is_bound_to_run_and_epoch(self):
         self.publish()
         for key in ('runId', 'epoch'):
@@ -224,11 +247,13 @@ class NativeUsageTests(unittest.TestCase):
         candidate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(candidate)
         from types import SimpleNamespace
-        runtime = SimpleNamespace(core=SimpleNamespace(read_json=lambda path: {'observedAt': self.now}))
+        runtime = SimpleNamespace(base=self.base, core=SimpleNamespace(read_json=lambda path: {
+            'observedAt': self.now, 'sourceId': 'native-usage-receipt'}))
         for command, payload in [('activate', {}), ('resume', {'native_ui_resume': True,
                 'app_goal_observation': {'updated_at': self.now, 'source_id': 'native-goal-receipt'}})]:
             with self.subTest(command=command), patch.object(candidate, 'watcher_command',
-                    side_effect=[{}, {'at': self.now, 'action': 'CONTINUE', 'health': {'healthy': True}}]) as command_call:
+                    side_effect=[{}, {'at': self.now, 'usageSourceId': 'native-usage-receipt',
+                                      'action': 'CONTINUE', 'health': {'healthy': True}}]) as command_call:
                 candidate.watcher_ready(runtime, command, payload, 'current-usage.json')
                 arguments = command_call.call_args_list[0].args
                 self.assertEqual(arguments[-2:], ('--usage-input', 'current-usage.json'))

@@ -78,6 +78,12 @@ Codex에서 실제 작업을 시작하려면 `$agent-workflow-v1-1`을 명시적
 
 <a name="technical-guides"></a>
 
+## 버전 선택과 재개
+
+선택기를 설치했다면 `$agent-workflow-current`를 호출해 현재 승인된 패키지를 사용합니다. 기존 실행은 고정된 빌드를 그대로 사용합니다. `SAVE_AND_STOP`은 검증된 체크포인트를 보존하고 활성 턴이 정상적으로 끝나게 합니다. Goal 자동 재개는 명시적으로 켜야 하며, 공유 App Server를 사용하는 통제된 환경에서 검증했습니다. 표준 데스크톱 실행 경로의 실제 자동 재개는 추가 검증이 필요합니다.
+
+[버전 선택](../../../docs/installation.md#install-the-per-user-selector) · [자동 재개](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## 기술 안내서
 
 | 안내서 | 찾을 수 있는 내용 |

@@ -34,7 +34,7 @@ class AuthorizationTests(unittest.TestCase):
 
     def activate(self, evidence=None):
         return self.call('activate', objective='deliver', **(evidence or self.evidence()),
-                         models={'gpt-6.1-sol': ['high']}, slot_limit=4, inventory=[], observed_at=self.now)
+                         models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=self.now)
 
     def usage(self):
         return self.call('usage', observed_at=self.now, rateLimits={
@@ -212,7 +212,9 @@ class AuthorizationTests(unittest.TestCase):
         self.halt()
         evidence=self.evidence('explicit_goal_continuation', 'Continue goal-a now.')
         self.assertEqual(self.call('resume', **evidence)['status'], 'active')
-        self.assertEqual(m.read_json(self.engine.path)['tasks']['old_work']['state'], 'rejected')
+        old_work = m.read_json(self.engine.path)['tasks']['old_work']
+        self.assertEqual(old_work['state'], 'ready')
+        self.assertNotIn('session_id', old_work)
         self.call('task', id='fresh_work', role='implementer', objective='deliver', criteria=['done'])
         prepared=self.call('prepare', id='fresh_work')
         self.assertEqual(prepared['tool'], 'collaboration.spawn_agent')
@@ -227,14 +229,14 @@ class AuthorizationTests(unittest.TestCase):
         self.call('task', id='boundary', role='implementer', objective='deliver', criteria=['done'])
         self.assertEqual(self.call('prepare', id='boundary')['tool'], 'collaboration.spawn_agent')
 
-    def test_stored_app_goal_revalidated_before_task_and_prepare(self):
+    def test_stored_app_goal_identity_revalidated_before_task_and_prepare(self):
         self.activate(); self.usage()
         self.call('task', id='ready', role='implementer', objective='deliver', criteria=['done'])
         self.now += 61
         self.usage()
         self.call('inventory', observed_at=self.now, inventory=[])
         saved = self.engine.path.read_bytes()
-        for field, value in [('observed_at', 10000), ('observed_at', self.now + 1),
+        for field, value in [('observed_at', self.now + 1),
                              ('goal_id', 'other-goal'), ('thread_id', 'other-thread')]:
             with self.subTest(field=field, value=value):
                 self.engine.path.write_bytes(saved)
@@ -246,6 +248,8 @@ class AuthorizationTests(unittest.TestCase):
                                          ('prepare', dict(id='ready'))]:
                     self.rejected_unchanged(command, payload)
         self.engine.path.write_bytes(saved)
+        self.call('task', id='pending_goal_refresh', role='implementer', objective='deliver', criteria=['done'])
+        self.rejected_unchanged('prepare', dict(id='pending_goal_refresh'))
         self.call('app-goal', app_goal_observation=self.evidence()['app_goal_observation'])
         self.assertEqual(self.call('prepare', id='ready')['tool'], 'collaboration.spawn_agent')
 

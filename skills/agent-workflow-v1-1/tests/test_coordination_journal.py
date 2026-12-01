@@ -95,7 +95,7 @@ def matched_local_trace():
         for mode in ('serial', 'batch'):
             root = Path(temporary)/mode; root.mkdir(); (root/'source.txt').write_text('same small job')
             now = m.time.time(); engine = m.Workflow(root, Path(temporary)/'home')
-            engine.execute('activate', dict(objective='test', **fixtures.authorization(now), models={'gpt-6.1-sol':['high']}, slot_limit=4, inventory=[], observed_at=now))
+            engine.execute('activate', dict(objective='test', **fixtures.authorization(now), models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=now))
             engine.execute('usage', dict(observed_at=now, rateLimits={'primary':{'usedPercent':10,'windowDurationMins':300},'secondary':{'usedPercent':10,'windowDurationMins':10080}}))
             steps = [step('inventory', 'inventory', inventory=[], observed_at=now),
                      step('one', 'task', id='one', role='researcher', objective='same small job one', criteria=['checked'], file_inputs=[dict(path='source.txt', revision='r1')]),

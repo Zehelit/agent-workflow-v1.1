@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 
 
@@ -66,13 +67,17 @@ class RecoveryIntegrityTests(unittest.TestCase):
         self.counter += 1
         path = self.root / ('project-' + str(self.counter))
         path.mkdir()
+        base = None
         if pinned:
-            command = self.candidate_command(path, 'status')
-            result = subprocess.run(command, input='{}', capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
-        base = path / '.agent-workflow-v1-1/runs/run-old' if pinned else None
+            spec = importlib.util.spec_from_file_location('fault_test_candidate', self.package / 'scripts/candidate.py')
+            candidate = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(candidate)
+            runtime = candidate.Runtime(SimpleNamespace(manifest=str(self.manifest), manifest_sha256=self.pin,
+                version='1.1', project=str(path), run_id='run-old', mode='workflow'))
+            runtime.bind()
+            base = runtime.base
         engine = self.m.Workflow(path, self.home, lambda: self.now, state_base=base)
-        engine.execute('activate', dict(objective='deliver', **self.evidence(), models={'gpt-6.1-sol': ['high']},
+        engine.execute('activate', dict(objective='deliver', **self.evidence(), models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']},
                                         slot_limit=4, inventory=[], observed_at=self.now))
         engine.execute('usage', dict(observed_at=self.now, rateLimits={
             'primary': dict(usedPercent=10, windowDurationMins=300),
@@ -180,6 +185,27 @@ class RecoveryIntegrityTests(unittest.TestCase):
             engine.execute('snapshot', dict(writers_quiescent=True, files=['artifact.txt'], next_action='next'))
         self.assert_recoverable(engine, before, False)
         self.assertEqual(list(engine.base.glob('state.json.tmp-*')), [])
+
+    def test_completion_checkpoint_commits_with_status_and_retains_previous_on_failure(self):
+        for point in ('checkpoint.pointer.before', 'checkpoint.pointer.after'):
+            with self.subTest(point=point):
+                engine = self.project(checkpoints=1)
+                previous = self.m.read_json(engine.path)
+                engine.fault = self.m.FaultControl(self.root, dict(point=point, action='error'))
+                with self.assertRaises(OSError):
+                    engine.execute('complete', {})
+                promoted = point.endswith('after')
+                self.assert_recoverable(engine, previous, promoted)
+                current = self.m.read_json(engine.path)
+                self.assertEqual(current['status'], 'complete' if promoted else 'active')
+                checkpoint, _ = engine.verify_checkpoint(current)
+                if promoted:
+                    self.assertEqual(self.m.read_json(checkpoint / 'state.json')['status'], 'complete')
+                    recorded = (checkpoint / 'state.json').read_bytes()
+                    (checkpoint / 'state.json').write_bytes(recorded + b' ')
+                    with self.assertRaisesRegex(self.m.Error, 'checkpoint state changed'):
+                        engine.execute('restore', {'destination': str(self.root / 'tampered-restore')})
+                    engine.verify_checkpoint({'checkpoint': current['previous_checkpoint']})
 
 
     def test_fault_controls_reject_live_package_unknown_points_and_missing_marker(self):
@@ -294,8 +320,9 @@ class RecoveryIntegrityTests(unittest.TestCase):
                     self.assertTrue((engine.base / 'coordinator.lock').exists())
                     promoted = point in {'replace.after', 'checkpoint.pointer.after', 'prune.before', 'prune.after'}
                     self.assert_recoverable(engine, before, promoted)
+                    self.assertEqual(engine.execute('status', {})['status'], 'active')
                     with self.assertRaisesRegex(self.m.Error, 'stale lock'):
-                        engine.execute('status', {})
+                        engine.execute('inventory', {'inventory': [], 'observed_at': 1})
                     # Explicit operator inspection, confined to this terminated disposable child.
                     self.assertEqual((engine.base / 'coordinator.lock').read_text(), str(child.pid))
                     (engine.base / 'coordinator.lock').unlink()

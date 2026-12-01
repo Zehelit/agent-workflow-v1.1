@@ -78,6 +78,12 @@ Cet exemple illustre la forme de la demande. Le démarrage d’un flux de travai
 
 <a name="technical-guides"></a>
 
+## Sélection de version et reprise
+
+Une fois le sélecteur installé, invoquez `$agent-workflow-current` pour utiliser le paquet approuvé courant. Les exécutions existantes gardent leur version épinglée. `SAVE_AND_STOP` conserve un point de reprise vérifié et permet au tour actif de se terminer. La reprise automatique d’un Goal s’active explicitement et a été testée en conditions contrôlées avec un App Server partagé. La reprise réelle depuis le lancement standard de l’application reste à vérifier.
+
+[Sélection de version](../../../docs/installation.md#install-the-per-user-selector) · [Reprise automatique](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Guides techniques
 
 | Guide | Il vous aide à |

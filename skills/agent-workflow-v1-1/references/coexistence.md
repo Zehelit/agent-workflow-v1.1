@@ -1,6 +1,8 @@
 # Pinned runtime binding and installation
 
-Technical identity: `agent-workflow-v1-1`; visible name: `agent-workflow-v1.1`; implicit invocation: false. Only explicit selection adopts this candidate. Main-client model selection remains the user's; workflow roles permit only `gpt-6.1-sol`, `gpt-6-astra`, or `gpt-6.1-terra`, with reasoning at least `medium`. The private watcher is pinned to Terra/medium. No fallback is permitted.
+Technical identity: `agent-workflow-v1-1`; visible name: `agent-workflow-v1.1`; implicit invocation: false. Only explicit selection adopts this candidate. Main-client model selection remains the user's; specialist roles use `gpt-6.2-sol` or `gpt-6.2-astra`, with reasoning at least `medium`. The private watcher is pinned to Terra/medium. No fallback is permitted.
+
+For parallel release lifetimes, use the separate `$agent-workflow-current` selector and its release store. It publishes approved packages into new manifest-addressed directories and changes only the pointer for future runs. Starting a run records the exact mapping as before. Continuing a run reads that mapping and uses the original package, with the original receipt. Keep every package used by a live or recoverable run. Use the in-place installer only where that path has no remaining run dependency.
 
 Current explicit selection requires the main agent to start and verify the selected scoped run in the same turn. It is sufficient to re-enable that run after an earlier disablement; old selections and package maintenance are not. When full activation evidence is absent or native goal creation is forbidden, use the manual watcher startup described in [operations](operations.md). Do not proceed with substantive work before verified startup or silently replace it with unmonitored direct work. Later stop instructions still take precedence.
 

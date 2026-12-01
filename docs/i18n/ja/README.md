@@ -78,6 +78,12 @@ Codex で実際の作業を開始するときは `$agent-workflow-v1-1` を明�
 
 <a name="technical-guides"></a>
 
+## バージョン選択と再開
+
+セレクターをインストールした場合は、`$agent-workflow-current` で現在の承認済みパッケージを呼び出します。進行中のランは固定済みのビルドを保持します。`SAVE_AND_STOP` は検証済みのチェックポイントを保持し、実行中のターンを通常どおり終了させます。Goal の自動再開は明示的な有効化が必要で、共有 App Server を使った制御下のテストで確認しました。標準のデスクトップ起動からの実環境での再開は検証が残っています。
+
+[バージョン選択](../../../docs/installation.md#install-the-per-user-selector) · [自動再開](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## 技術ガイド
 
 | ガイド | 内容 |

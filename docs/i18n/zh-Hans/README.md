@@ -78,6 +78,12 @@ flowchart TD
 
 <a name="technical-guides"></a>
 
+## 版本选择与继续运行
+
+安装选择器后，调用 `$agent-workflow-current` 使用当前获准的软件包。既有运行继续使用各自锁定的构建。`SAVE_AND_STOP` 保留已验证的检查点，并让当前轮次正常结束。Goal 自动继续需要显式启用，且已在共享 App Server 的受控测试中验证。标准桌面启动器的实际自动继续仍待验证。
+
+[版本选择](../../../docs/installation.md#install-the-per-user-selector) · [自动继续](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## 技术指南
 
 | 指南 | 用途 |

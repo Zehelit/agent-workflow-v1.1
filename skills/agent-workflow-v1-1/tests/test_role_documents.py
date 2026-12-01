@@ -51,7 +51,7 @@ class RoleDocumentTests(unittest.TestCase):
         memory.write_text('Verified project fact: use the existing parser.', encoding='utf-8')
         engine = self.engine()
         engine.execute('activate', dict(objective='test', **authorization(10000),
-            models={'gpt-6.1-sol': ['high']}, slot_limit=4, inventory=[], observed_at=10000))
+            models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=10000))
         engine.execute('usage', dict(observed_at=10000, rateLimits={
             'primary': {'usedPercent': 10, 'windowDurationMins': 300},
             'secondary': {'usedPercent': 10, 'windowDurationMins': 10080}}))

@@ -22,6 +22,15 @@ VERSION = '1.1'
 class CandidateError(ValueError):
     pass
 
+
+class LifecycleBusy(CandidateError):
+    pass
+
+
+class SaveAndStop(CandidateError):
+    code = 'SAVE_AND_STOP'
+
+
 def require(condition, message):
     if not condition:
         raise CandidateError(message)
@@ -121,10 +130,12 @@ class Runtime:
             require(read(binding) == self.binding, 'immutable run binding mismatch')
         else:
             require(not self.base.exists() or not any(self.base.iterdir()), 'unbound nonempty run namespace')
-        state = self.base / 'state.json'
-        if state.exists():
-            require(self.core.read_json(state).get('run_id', self.args.run_id) == self.args.run_id, 'stored workflow run mismatch')
+        state_path = self.base / 'state.json'
+        state = self.core.read_json(state_path) if state_path.exists() else None
+        if state is not None:
+            require(state.get('run_id', self.args.run_id) == self.args.run_id, 'stored workflow run mismatch')
         watcher = self.base / 'watcher'
+        ownership = watcher / 'ownership.json'
         # The worker replaces health.json every second. Ownership is pinned by
         # control/running/ownership; monitor.status validates health separately
         # and holds on read errors without blocking stop or recovery commands.
@@ -132,8 +143,20 @@ class Runtime:
             path = watcher / name
             unlinked(path)
             if path.exists():
-                require(self.core.read_json(path).get('runId') == self.args.run_id, 'watcher ownership run mismatch')
-        ownership = watcher / 'ownership.json'
+                try:
+                    record = self.core.read_json(path)
+                except self.core.Error as error:
+                    halted_status = (name == 'running.json' and error.code == 'JSON_SYNTAX'
+                                     and state is not None and state.get('status') in {'stopping', 'halted'}
+                                     and (watcher / 'control.json').is_file() and ownership.is_file()
+                                     and getattr(self.args, 'mode', None) == 'workflow'
+                                     and getattr(self.args, 'command', None) == 'status'
+                                     and not getattr(self.args, 'usage_input', None))
+                    if halted_status:
+                        # Let watcher status report an unknown owner without using this marker.
+                        continue
+                    raise
+                require(record.get('runId') == self.args.run_id, 'watcher ownership run mismatch')
         if ownership.exists():
             require(self.core.read_json(ownership) == self.binding, 'watcher dependency ownership mismatch')
 
@@ -148,8 +171,9 @@ class Runtime:
             except FileExistsError:
                 require(read(path) == self.binding, 'concurrent run binding mismatch')
 
-    def workflow(self):
-        self.bind()
+    def workflow(self, *, bind=True):
+        if bind:
+            self.bind()
         w = self.core
         sys.modules['workflow'] = w
         catalog = self.catalog
@@ -240,7 +264,8 @@ def stage_install(runtime, destination, update=False):
     return dict(installed=str(dest), changed=True, activated=False)
 
 
-def watcher_command(runtime, command, *options):
+def watcher_command(runtime, command, *options, resource_recovery=False, account_changed=False,
+                    process_recovery=False):
     """Call the pinned private sampler without mixing its JSON with workflow output."""
     runtime.bind()
     base = runtime.base / 'watcher'
@@ -254,18 +279,23 @@ def watcher_command(runtime, command, *options):
     monitor = load_module('candidate_monitor', runtime.paths['private/limit-watcher/scripts/monitor.py'])
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
-        code = monitor.main([command, *options, '--state-dir', str(base)], runtime=runtime)
+        flags = dict(resource_recovery=resource_recovery, account_changed=account_changed)
+        if process_recovery:
+            flags['process_recovery'] = True
+        code = monitor.main([command, *options, '--state-dir', str(base)], runtime=runtime, **flags)
     result = json.loads(output.getvalue())
+    if code != 0 and result.get('action') == 'SAVE_AND_STOP':
+        raise SaveAndStop('integrated watcher requested SAVE_AND_STOP: ' + str(result.get('exitReason')))
     require(code == 0, 'integrated watcher ' + command + ' failed: ' +
             str(result.get('reason') or result.get('errorType') or 'unknown'))
     return result
 
 
-def watcher_ready(runtime, command, payload, usage_input=None, startup_options=()):
-    expected_at = runtime.core.read_json(Path(usage_input))['observedAt'] if usage_input else None
+def watcher_ready(runtime, command, payload, usage_input=None, startup_options=(), *, account_changed=False):
     options = startup_options
+    resource = command == 'resume' and payload.get('resource_recovery') is True
     if command == 'resume':
-        if payload.get('usage_recovery') is True:
+        if payload.get('usage_recovery') is True or resource:
             observation = payload['app_goal_observation']
             options = ('--new-epoch', '--usage-recovery-at', str(observation['observed_at']),
                        '--usage-recovery-receipt', observation['source_id'])
@@ -277,12 +307,30 @@ def watcher_ready(runtime, command, payload, usage_input=None, startup_options=(
             options = ('--new-epoch', '--continuation-quote', payload['authorization']['exact_quote'])
     if usage_input:
         options += ('--usage-input', str(usage_input))
-    watcher_command(runtime, 'start', *options)
-    deadline = time.monotonic() + 45
+    if resource:
+        if account_changed:
+            watcher_command(runtime, 'start', *options, resource_recovery=True, account_changed=True)
+        else:
+            watcher_command(runtime, 'start', *options, resource_recovery=True)
+    else:
+        watcher_command(runtime, 'start', *options)
+    return await_watcher_sample(runtime, usage_input, timeout=45)
+
+
+def await_watcher_sample(runtime, usage_input, *, timeout):
+    receipt = runtime.core.read_json(Path(usage_input)) if usage_input else None
+    deadline = time.monotonic() + timeout
     while True:
         sample = watcher_command(runtime, 'status')
-        require(sample.get('action') != 'SAVE_AND_STOP', 'integrated watcher requested SAVE_AND_STOP')
-        if sample.get('health', {}).get('healthy') and (expected_at is None or sample.get('at') == expected_at):
+        require_work_open(sample)
+        if sample.get('health', {}).get('healthy') and (receipt is None or
+                (sample.get('at') == receipt['observedAt'] and sample.get('usageSourceId') == receipt['sourceId'])):
+            path = runtime.base / 'watcher/startup-process.json'
+            if path.is_file():
+                original = read(path)
+                if original.get('epoch') == sample.get('policy', {}).get('epoch') and original.get('firstMissing') == 'usable_sample':
+                    original.update(firstMissing=None, firstSampleAt=sample['at'])
+                    runtime.core.write_json(path, original)
             return sample
         require(sample.get('health', {}).get('liveIdentity') is True,
                 'integrated watcher exited before a healthy sample')
@@ -305,14 +353,15 @@ def watcher_stop_verified(runtime):
         time.sleep(0.2)
 
 
-RECOVERY_COMMANDS = {'status', 'usage', 'usage-due', 'stop', 'snapshot', 'halt', 'complete',
-                     'inventory', 'observe-authorization', 'app-goal', 'restore', 'compact'}
+DISPATCH_COMMANDS = {'prepare', 'dispatch-start'}
+NEW_WORK_COMMANDS = DISPATCH_COMMANDS | {'task', 'plan', 'capabilities', 'accept-local'}
+
+
+def require_work_open(sample):
+    if sample.get('action') == 'SAVE_AND_STOP':
+        raise SaveAndStop('integrated watcher requested SAVE_AND_STOP: ' + str(sample.get('exitReason')))
 ACTIVATION_COMMANDS = {'activate', 'bind-active-goal', 'resume'}
 TERMINAL_COMMANDS = {'halt', 'complete'}
-
-
-def active_state(engine):
-    return engine.path.exists() and read(engine.path).get('status') == 'active'
 
 
 def preflight_activation(w, engine, command, payload):
@@ -323,14 +372,25 @@ def preflight_activation(w, engine, command, payload):
     engine.apply(current, command, payload)
 
 
-def renew_for_work(runtime, command):
+def renew_for_work(runtime, command, usage_input=None):
+    if usage_input and command in DISPATCH_COMMANDS:
+        await_watcher_sample(runtime, usage_input, timeout=8)
     sample = watcher_command(runtime, 'status')
+    require_work_open(sample)
     healthy = sample.get('health', {}).get('healthy') and sample.get('action') != 'SAVE_AND_STOP'
-    if not healthy:
-        require(command in RECOVERY_COMMANDS,
-                'integrated watcher unhealthy; only recovery commands are allowed')
-        return sample
-    return watcher_command(runtime, 'renew')
+    require(healthy, 'integrated watcher unhealthy; dispatch blocked')
+    renewed = watcher_command(runtime, 'renew')
+    require_work_open(renewed)
+    # The worker may have decided to stop between the precheck and renewal.
+    if command in DISPATCH_COMMANDS:
+        require(renewed.get('health', {}).get('healthy') and renewed.get('action') != 'SAVE_AND_STOP',
+                'integrated watcher unhealthy after renewal; do not dispatch')
+        if usage_input:
+            receipt = read(Path(usage_input))
+            require(renewed.get('at') == receipt['observedAt']
+                    and renewed.get('usageSourceId') == receipt['sourceId'],
+                    'renewed watcher sample does not match current native receipt')
+    return renewed
 
 
 def watcher_summary(sample):
@@ -338,13 +398,17 @@ def watcher_summary(sample):
     valid = all(type(value) in (int, float) for value in (at, due, interval))
     if valid and sample.get('policy', {}).get('exceptionActive'):
         due = min(due, sample['policy']['exception']['validUntil'])
+    lease = sample.get('health', {}).get('leaseExpiresAt')
+    refresh = refresh_by(at, max(0, due-at)) if valid else None
+    if refresh is not None and type(lease) in (int, float):
+        refresh = min(refresh, lease - 15)
     return {'action': sample.get('action'), 'remaining': sample.get('remaining'),
             'healthy': sample.get('health', {}).get('healthy', False),
             'exitReason': sample.get('health', {}).get('exitReason'),
             'errorType': sample.get('health', {}).get('errorType'),
             'diagnosticCode': sample.get('diagnosticCode'),
             'sample_at': at, 'next_check_at': due, 'check_interval_seconds': interval,
-            'refresh_by': refresh_by(at, max(0, due-at)) if valid else None}
+            'lease_expires_at': lease, 'refresh_by': refresh}
 
 
 def refresh_by(observed_at, interval):
@@ -371,7 +435,7 @@ def native_decision_policy(runtime):
 def telemetry_failure(runtime):
     """Capture the actual pinned watcher result; caller input cannot name the stop cause."""
     sample = watcher_command(runtime, 'status')
-    if (sample.get('action') == 'SAVE_AND_STOP'
+    if (not sample.get('recoveryBarrier') and sample.get('action') == 'SAVE_AND_STOP'
             and sample.get('exitReason') == 'measurement_failure'
             and sample.get('diagnosticCode') == 'usage_receipt_expired'):
         control = read(runtime.base / 'watcher/control.json')
@@ -383,10 +447,105 @@ def telemetry_failure(runtime):
     return None
 
 
-def restore_failed_telemetry_start(runtime, engine, before):
+def resource_wait(runtime, sample):
+    if sample.get('recoveryBarrier'):
+        return None  # The prior epoch's SAVE still gates work but is not this stop's cause.
+    monitor = load_module('candidate_resource_wait', runtime.paths['private/limit-watcher/scripts/monitor.py'])
+    windows = monitor.resource_wait_windows(sample)
+    if not windows:
+        return None
+    control = read(runtime.base / 'watcher/control.json')
+    policy = sample['policy']
+    require(policy['epoch'] == control['epoch'] and policy['runId'] == runtime.args.run_id,
+            'resource stop ownership mismatch')
+    failure = dict(at=sample['at'], run_id=runtime.args.run_id, epoch=control['epoch'],
+                   diagnostic_code='rate_limit_wait', exit_reason=sample['exitReason'])
+    return dict(failure=failure, check_after=max(windows.values()), blocking_windows=windows)
+
+
+def renewed_quota_check(runtime, state, wait):
+    usage = state.get('usage', {})
+    observed = usage.get('at', 0)
+    if (usage.get('action') != 'SAVE_AND_STOP' or observed <= state['halted_at']
+            or observed < wait['check_after']
+            or any((usage['windows'].get(key, {}).get('resetsAt') or 0) <= reset
+                   for key, reset in wait['blocking_windows'].items())):
+        return {}
+    policy = usage.get('decision_policy', {})
+    if policy and policy['epoch'] != wait['failure']['epoch']:
+        return {}
+    monitor = load_module('candidate_renewed_quota', runtime.paths['private/limit-watcher/scripts/monitor.py'])
+    reason = 'usage_threshold' if usage['remaining'] <= 20 else 'early_reserve'
+    blocking = monitor.resource_wait_windows(dict(usage, exitReason=reason,
+        policy={'decisionWindows': policy.get('decision_windows', [300, 10080])}))
+    if not blocking:
+        return {}
+    return dict(not_before=max(blocking.values()), observed_at=observed, blocking_windows=blocking)
+
+
+def stop_report(w, engine, state, sample, wait=None, *, verify_checkpoint=False):
+    failure = state.get('usage_failure', {})
+    goal_status = (state.get('app_goal_observation') or {}).get('status')
+    watcher = (sample or {}).get('health', {})
+    sample_exit = watcher.get('exitReason') if (sample or {}).get('recoveryBarrier') else (sample or {}).get('exitReason')
+    exit_reason = failure.get('exit_reason') or sample_exit or watcher.get('exitReason')
+    diagnostic = failure.get('diagnostic_code') or (sample or {}).get('diagnosticCode')
+    if w.user_stop_pending(state):
+        trigger = 'user_stop'
+    elif goal_status in {'paused', 'stopped', 'complete'}:
+        trigger = 'goal_' + goal_status
+    elif exit_reason in {'early_reserve', 'usage_threshold'}:
+        trigger = 'quota_wait'
+    elif diagnostic == 'usage_receipt_expired':
+        trigger = 'usage_receipt_expired'
+    elif exit_reason in {'worker_error', 'measurement_failure', 'lease_expired'}:
+        trigger = exit_reason
+    elif goal_status == 'blocked':
+        trigger = 'goal_blocked'
+    else:
+        trigger = 'workflow_stop'
+
+    pointer = state.get('checkpoint') or {}
+    checkpoint = dict(id=pointer.get('id'), status='recorded' if pointer.get('verified') else 'missing',
+                      next_action=state.get('next_action'), error=state.get('recovery_error'))
+    if checkpoint['error']:
+        checkpoint['status'] = 'unverified'
+    elif verify_checkpoint:
+        try:
+            engine.verify_checkpoint(state, current=True)
+            checkpoint['status'] = 'verified'
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+            checkpoint.update(status='unverified', error=str(error))
+
+    at = None
+    if checkpoint['status'] == 'unverified':
+        reason, next_check = 'checkpoint_unverified', 'repair_checkpoint'
+    elif watcher.get('identityState') in {'matched', 'unknown'}:
+        reason, next_check = 'worker_exit_unverified', 'verify_worker_exit'
+    elif state['status'] == 'stopping':
+        reason, next_check = trigger, 'finish_checkpoint_and_halt'
+    elif trigger == 'quota_wait':
+        reason = trigger
+        next_check = 'activate_goal_after_reset' if goal_status == 'blocked' else 'refresh_usage_after_reset'
+        at = (wait or {}).get('check_after')
+    elif trigger == 'usage_receipt_expired':
+        reason, next_check = trigger, 'refresh_usage'
+    elif trigger == 'goal_complete':
+        reason, next_check = trigger, 'none'
+    elif trigger == 'user_stop' or trigger in {'goal_paused', 'goal_blocked', 'goal_stopped'}:
+        reason, next_check = trigger, 'observe_goal_authorization'
+    else:
+        reason, next_check = trigger, 'inspect_stop_cause'
+    return dict(reason=reason, trigger=trigger, goal_status=goal_status, watcher_exit_reason=exit_reason,
+                diagnostic_code=diagnostic,
+                stopped_at=state.get('stopped_at'), checkpoint=checkpoint,
+                next_check=dict(kind=next_check, not_before=at))
+
+
+def restore_failed_telemetry_start(runtime, engine, before, *, status='halted'):
     # A malformed receipt/failed startup must not consume the recovery basis.
     # A new SAVE (especially a real quota observation) always takes precedence.
-    if before is None or read(engine.path).get('status') != 'halted':
+    if before is None or read(engine.path).get('status') != status:
         return
     latch = runtime.base / 'watcher/save-latch.json'
     current_latch = read(latch) if latch.exists() else None
@@ -399,6 +558,8 @@ def restore_failed_telemetry_start(runtime, engine, before):
     require(monitor.marker_state(runtime.base / 'watcher')['identityState'] not in ('matched', 'unknown'),
             'cannot restore recovery control while worker is live or unknown')
     monitor.write(runtime.base / 'watcher/control.json', before['control'])
+    if 'usage' in before:
+        monitor.write(runtime.base / 'watcher/usage-source.json', before['usage'])
 
 
 @contextlib.contextmanager
@@ -409,7 +570,7 @@ def lifecycle_lock(runtime):
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        raise CandidateError('lifecycle operation already owned; inspect owner before recovery')
+        raise LifecycleBusy('lifecycle operation already owned; inspect owner before recovery') from None
     try:
         os.write(fd, encoded(owner))
         yield
@@ -460,11 +621,16 @@ def startup_retry_options(runtime, engine, command, payload, pin=None):
             'only recorded expired telemetry permits startup retry')
     require(sample.get('health', {}).get('identityState') not in {'matched', 'unknown'},
             'startup retry worker must be confirmed absent')
-    observation = payload['app_goal_observation']
-    require(observation['status'] == 'active' and observation['observed_at'] > failure['at'],
-            'fresh post-failure active goal required')
-    return ('--new-epoch', '--usage-recovery-at', str(observation['observed_at']),
-            '--usage-recovery-receipt', observation['source_id'])
+    observation = payload.get('app_goal_observation')
+    if observation is None:
+        authorization = payload['authorization']
+        require(authorization['observed_at'] > failure['at'], 'fresh post-failure authorization observation required')
+        at, receipt_id = authorization['observed_at'], authorization['source_id']
+    else:
+        require(observation['status'] == 'active' and observation['observed_at'] > failure['at'],
+                'fresh post-failure active goal required')
+        at, receipt_id = observation['observed_at'], observation['source_id']
+    return ('--new-epoch', '--usage-recovery-at', str(at), '--usage-recovery-receipt', receipt_id)
 
 
 def watcher_control_snapshot(runtime):
@@ -488,25 +654,118 @@ def restore_failed_initial_start(runtime, engine, before, pre_state):
     monitor.write(runtime.base / 'watcher/control.json', before['control'])
 
 
-def execute_workflow_command(runtime, w, engine, command, payload, usage_input=None, startup_pin=None):
-    guarded = command in ACTIVATION_COMMANDS | TERMINAL_COMMANDS | {'stop', 'observe-authorization', 'app-goal'}
+def execute_workflow_command(runtime, w, engine, command, payload, usage_input=None, startup_pin=None,
+                             *, account_recheck=None):
+    guarded = command in ACTIVATION_COMMANDS | TERMINAL_COMMANDS | NEW_WORK_COMMANDS | {
+        'stop', 'observe-authorization', 'app-goal', 'recover-watcher', 'usage'}
     with lifecycle_lock(runtime) if guarded else contextlib.nullcontext():
+        if command == 'recover-watcher':
+            require(not payload and usage_input and startup_pin is None,
+                    'watcher process recovery requires fresh native usage and no other input')
+            current = read(engine.path)
+            engine.authorized(current)
+            require(not w.user_stop_pending(current), 'user stop preserves the recovery gate')
+            if current['goal_id'] is not None:
+                engine.app_goal(current, current.get('authorization', current.get('native_binding')))
+            if current.get('checkpoint'):
+                engine.verify_checkpoint(current, current=True)
+            before = watcher_control_snapshot(runtime)
+            if before is not None:
+                before['usage'] = read(runtime.base / 'watcher/usage-source.json')
+            try:
+                watcher_command(runtime, 'start', '--usage-input', usage_input, process_recovery=True)
+                sample = await_watcher_sample(runtime, usage_input, timeout=8)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+                restore_failed_telemetry_start(runtime, engine, before, status='active')
+                raise
+            return {'status': current['status'], 'watcher': watcher_summary(sample)}
         if command == 'halt':
             require('usage_failure' not in payload, 'watcher stop cause is supplied by candidate only')
             failure = telemetry_failure(runtime)
             current = read(engine.path)
+            if failure is None and 'native_binding' in current:
+                wait = resource_wait(runtime, watcher_command(runtime, 'status'))
+                failure = wait['failure'] if wait else None
             if failure is not None and failure['at'] <= current.get('stopped_at', -1):
                 payload['usage_failure'] = failure
         if command not in ACTIVATION_COMMANDS:
             require(startup_pin is None, 'startup attempt pin only applies to initial activation')
-            if usage_input:
+            require(command != 'status' or not usage_input, 'status is read-only; use ingest to publish usage')
+            sample = None
+            renew_observation = None
+            if command == 'usage' and usage_input:
+                require(not payload, 'native usage refresh takes --usage-input without a separate payload')
+                document = read(Path(usage_input))
+                control = read(runtime.base / 'watcher/control.json')
+                monitor = load_module('candidate_usage_refresh', runtime.paths['private/limit-watcher/scripts/monitor.py'])
+                receipt = monitor.normalize_usage(control, document)
+                source = runtime.base / 'watcher/usage-source.json'
+                previous = read(source) if source.is_file() else None
+                current = read(engine.path)
+                if (current['status'] == 'active' and not w.user_stop_pending(current)
+                        and (previous is None or previous['epoch'] != control['epoch']
+                             or receipt['observedAt'] > previous['observedAt'])):
+                    renew_observation = receipt
                 watcher_command(runtime, 'ingest', '--usage-input', usage_input)
-            sample = renew_for_work(runtime, command) if active_state(engine) else None
-            result = engine.execute(command, payload)
-            if command in TERMINAL_COMMANDS and result.get('status') in {'halted', 'complete'}:
-                sample = watcher_stop_verified(runtime)
-            if sample is not None and command in {'status', 'complete', 'halt'}:
+                sample = await_watcher_sample(runtime, usage_input, timeout=8)
+                payload = {'observed_at': receipt['observedAt'], 'rateLimits': {
+                    'primary': receipt['windows']['300'], 'secondary': receipt['windows']['10080']}}
+            elif usage_input:
+                watcher_command(runtime, 'ingest', '--usage-input', usage_input)
+            if command in DISPATCH_COMMANDS:
+                sample = renew_for_work(runtime, command, usage_input)
+            elif command == 'status' and (runtime.base / 'watcher/ownership.json').is_file():
+                sample = watcher_command(runtime, 'status')
+            elif command in NEW_WORK_COMMANDS and (runtime.base / 'watcher/control.json').is_file():
+                require_work_open(watcher_command(runtime, 'status'))
+            try:
+                result = engine.execute(command, payload)
+                if renew_observation is not None and result.get('action') in {'CONTINUE', 'CHECKPOINT_SOON'}:
+                    renewed = watcher_command(runtime, 'renew')
+                    require_work_open(renewed)
+                    require(renewed.get('health', {}).get('healthy') is True
+                            and renewed.get('at') == renew_observation['observedAt']
+                            and renewed.get('usageSourceId') == renew_observation['sourceId'],
+                            'lease renewal requires the same healthy native receipt')
+                    sample = renewed
+                if command in TERMINAL_COMMANDS and result.get('status') in {'halted', 'complete'}:
+                    sample = watcher_stop_verified(runtime)
+            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+                if command == 'halt' and engine.path.exists():
+                    current = w.read_json(engine.path)
+                    if current.get('status') in {'stopping', 'halted'}:
+                        if sample is None and (runtime.base / 'watcher/control.json').is_file():
+                            try:
+                                sample = watcher_command(runtime, 'status')
+                            except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+                                sample = {'health': {'identityState': 'unknown'}}
+                        error.stop_report = stop_report(w, engine, current, sample, verify_checkpoint=True)
+                raise
+            if sample is not None and command in {'usage', 'status', 'complete', 'halt'}:
                 result['watcher'] = watcher_summary(sample)
+            if command == 'status' and result['status'] == 'active' and (sample is None or not result['watcher']['healthy']):
+                watcher = result.get('watcher') or {}
+                blocker = watcher.get('diagnosticCode') or watcher.get('exitReason') or 'watcher_process_unavailable'
+                readiness = result['readiness']
+                readiness['blockers'].append(blocker)
+                readiness['ready_tasks'] = []
+                for waiting in readiness['tasks'].values():
+                    waiting.append(blocker)
+            if command in {'halt', 'status', 'stop'} and engine.path.exists():
+                current = w.read_json(engine.path)
+                if current['status'] in {'stopping', 'halted'}:
+                    if sample is None and (runtime.base / 'watcher/control.json').is_file():
+                        sample = watcher_command(runtime, 'status')
+                    wait = resource_wait(runtime, sample) if sample else None
+                    report = stop_report(w, engine, current, sample, wait,
+                                         verify_checkpoint=current['status'] == 'halted')
+                    result['stop_report'] = report
+                    if (report['reason'] == 'quota_wait' and wait and current.get('usage_failure') == wait['failure']
+                            and w.can_wait_for_resources(current)):
+                        result['resource_wait'] = {**wait, 'goal_id': current['goal_id'],
+                                                   'thread_id': current['thread_id']}
+                        if current['status'] == 'halted':
+                            report['next_check'].update(renewed_quota_check(runtime, current, wait))
             return result
         preflight_activation(w, engine, command, payload)
         initial = command in {'activate', 'bind-active-goal'}
@@ -524,8 +783,25 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
             current = read(engine.path)
             require(current.get('usage_failure') is not None and current['usage_failure'] == telemetry_failure(runtime),
                     'recorded and current expired telemetry must match')
+        if command == 'resume' and payload.get('resource_recovery') is True:
+            current = read(engine.path)
+            wait = resource_wait(runtime, watcher_command(runtime, 'status'))
+            require(usage_input and wait and current.get('usage_failure') == wait['failure'],
+                    'recorded and current resource stop must match with a fresh usage receipt')
+        account_changed = False
+        if account_recheck is not None:
+            require(command == 'resume' and payload.get('resource_recovery') is True,
+                    'account change only applies to an owned quota wait')
+            account_changed = account_recheck(current, wait, read(Path(usage_input)))
+            require(type(account_changed) is bool, 'automatic recovery account check must be conclusive')
         try:
-            sample = watcher_ready(runtime, command, payload, usage_input, startup_options=options)
+            if account_recheck is None:
+                sample = watcher_ready(runtime, command, payload, usage_input, startup_options=options)
+            else:
+                sample = watcher_ready(runtime, command, payload, usage_input, startup_options=options,
+                                       account_changed=account_changed)
+                require(account_recheck(current, wait, read(Path(usage_input))) == account_changed,
+                        'automatic recovery account changed during startup')
             result = engine.execute(command, payload)
             sample = watcher_command(runtime, 'status')
             require(sample.get('health', {}).get('healthy') is True,
@@ -542,7 +818,7 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
                 record.update(phase='failed', failure=telemetry_failure(runtime), updated_at=time.time())
                 pin = record_activation_attempt(runtime, record)
                 error.startup_retry = dict(attempt_sha256=pin, command=command)
-            elif payload.get('usage_recovery') is True:
+            elif payload.get('usage_recovery') is True or payload.get('resource_recovery') is True:
                 restore_failed_telemetry_start(runtime, engine, before)
             raise
 
@@ -578,8 +854,18 @@ def main(argv=None):
             mutation = args.watcher_args[0] in {'start', 'stop', 'renew', 'ingest', 'once'}
             with lifecycle_lock(runtime) if mutation else contextlib.nullcontext():
                 result = watcher_command(runtime, args.watcher_args[0], *args.watcher_args[1:])
+            watcher_action = args.watcher_args[0]
+            terminal = result.get('health', {}).get('exitReason')
+            if watcher_action in {'status', 'stop'} and not (runtime.base / 'state.json').exists() and (
+                    watcher_action == 'stop' or result.get('action') == 'SAVE_AND_STOP' or terminal):
+                sample = result if watcher_action == 'status' else {'health': {'identityState': result.get('worker')}}
+                wait = resource_wait(runtime, sample) if result.get('action') == 'SAVE_AND_STOP' else None
+                report = stop_report(runtime.core, None, {'status': 'watcher_only', 'stopped_at': result.get('at')},
+                                     sample, wait)
+                report['checkpoint']['status'] = 'not_managed'
+                result['stop_report'] = report
         else:
-            w, engine = runtime.workflow()
+            w, engine = runtime.workflow(bind=not (args.mode == 'workflow' and args.command == 'status'))
             if args.mode == 'coordination':
                 request = w.read_json(Path(args.input))
                 w.require(type(request) is dict and set(request) <= {'batch_id', 'steps', 'seen'} and {'batch_id', 'steps'} <= set(request), 'batch_id and steps required')
@@ -588,16 +874,16 @@ def main(argv=None):
                 commands = {step.get('command') for step in request['steps'] if type(step) is dict}
                 require(not commands & (ACTIVATION_COMMANDS | TERMINAL_COMMANDS),
                         'lifecycle transitions require direct workflow command')
+                if commands & NEW_WORK_COMMANDS and (runtime.base / 'watcher/control.json').is_file():
+                    require_work_open(watcher_command(runtime, 'status'))
                 if args.usage_input:
                     watcher_command(runtime, 'ingest', '--usage-input', args.usage_input)
-                if active_state(engine):
-                    sample = renew_for_work(runtime, 'status' if commands <= RECOVERY_COMMANDS else 'coordination')
-                else:
-                    sample = None
                 adapter = load_module('candidate_coordination', runtime.paths['scripts/coordination.py'])
-                result = adapter.Coordination(engine).batch(request['batch_id'], request['steps'], request.get('seen'))
-                if sample is not None:
-                    result['watcher'] = watcher_summary(sample)
+                def execute_step(command, payload):
+                    return execute_workflow_command(runtime, w, engine, command, payload,
+                                                    args.usage_input if command in DISPATCH_COMMANDS else None)
+                result = adapter.Coordination(engine, execute=execute_step).batch(
+                    request['batch_id'], request['steps'], request.get('seen'))
                 print(json.dumps(result, ensure_ascii=False))
                 return 1 if result['blocker'] else 0
             if args.command == 'validate':
@@ -605,13 +891,18 @@ def main(argv=None):
                 result = dict(identity=IDENTITY, version=VERSION, run_id=args.run_id, state_base=str(engine.base), manifest_sha256=runtime.pin,
                     roles={name: engine.settings(name, None) for name in engine.catalog}, missing_dependencies=[])
             else:
-                require(args.command in w.COMMAND_FIELDS, 'unsupported candidate workflow command')
+                require(args.command in w.COMMAND_FIELDS or args.command == 'recover-watcher',
+                        'unsupported candidate workflow command')
                 payload = w.read_json(Path(args.input)) if args.input else w.strict_json(sys.stdin.read() or '{}')
                 result = execute_workflow_command(runtime, w, engine, args.command, payload, args.usage_input, args.startup_attempt_sha256)
         print(json.dumps(result, ensure_ascii=False))
         return 0
     except (CandidateError, OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
-        print(json.dumps(dict(error=str(exc), code=getattr(exc, 'code', 'CANDIDATE_REFUSED'), field=getattr(exc, 'field', '$'), **({'invalidation': exc.receipt} if hasattr(exc, 'receipt') else {}), **({'startup_retry': exc.startup_retry} if hasattr(exc, 'startup_retry') else {})), ensure_ascii=False), file=sys.stderr)
+        failure = dict(error=str(exc), code=getattr(exc, 'code', 'CANDIDATE_REFUSED'), field=getattr(exc, 'field', '$'))
+        for key, attr in (('invalidation', 'receipt'), ('startup_retry', 'startup_retry'), ('stop_report', 'stop_report')):
+            if hasattr(exc, attr):
+                failure[key] = getattr(exc, attr)
+        print(json.dumps(failure, ensure_ascii=False), file=sys.stderr)
         return 2
 
 if __name__ == '__main__':
