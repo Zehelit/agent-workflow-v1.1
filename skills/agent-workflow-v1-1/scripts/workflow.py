@@ -18,7 +18,7 @@ import zipfile
 
 WRITE_RETRY_SECONDS = 0.5
 WRITE_RETRY_INTERVAL = 0.01
-ALLOWED_ROLE_MODELS = {'gpt-6.1-sol', 'gpt-6-astra', 'gpt-6.1-terra'}
+ALLOWED_ROLE_MODELS = {'gpt-6.2-sol', 'gpt-6.2-astra'}
 ALLOWED_ROLE_EFFORTS = {'medium', 'high', 'xhigh', 'max', 'ultra'}
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -125,6 +125,9 @@ def object_fields(value, required, optional, path):
         check_field(item, (required | optional)[key], field_path(path, key))
 
 
+AUTHORIZATION_KIND = 'authorization'
+
+
 def check_field(value, kind, path):
     if kind.endswith('?'):
         if value is None:
@@ -175,10 +178,27 @@ def check_field(value, kind, path):
                 ('receipt' not in value and all(k in value for k in ('evidence_path', 'sha256'))), 'one raw receipt or pinned evidence path required', path)
         if 'sha256' in value:
             require(re.fullmatch('[a-f0-9]{64}', value['sha256']), 'inventory evidence SHA-256 required', path + '.sha256')
-    elif kind == 'authorization':
-        object_fields(value, {**{key: 'text' for key in ('event_id', 'exact_quote', 'kind', 'source_kind', 'source_id', 'goal_id', 'thread_id', 'run_id')},
+    elif kind == 'capability_observation':
+        object_fields(value, dict(source_kind='text', source_id='text', at='timestamp', receipt='receipt'), {}, path)
+        require(value['source_kind'] == 'model/list', 'native model/list observation required', path)
+    elif kind == 'orchestration_plan':
+        object_fields(value, dict(reason='text', assignments='role_assignments'), {}, path)
+    elif kind == 'local_acceptance':
+        object_fields(value, dict(evidence='text', at='timestamp'), {}, path)
+    elif kind == 'role_assignments':
+        require(type(value) is dict, 'task-keyed role plan required', path)
+        for key, entry in value.items():
+            check_field(key, 'task_id', path)
+            object_fields(entry, dict(role='text', reason='text', depends_on='task_ids',
+                                      independent_review='bool'), {}, field_path(path, key))
+    elif kind == 'effective_observation':
+        object_fields(value, dict(source_kind='text', source_id='text', session_id='text',
+                                  model='text', reasoning_effort='text'), {}, path)
+        require(value['source_kind'] == 'native_session_metadata', 'native session metadata required', path)
+    elif kind == AUTHORIZATION_KIND:
+        object_fields(value, {**{key: 'text' for key in ('event_id', 'exact_quote', 'kind', 'source_kind', 'source_id', 'thread_id', 'run_id')}, 'goal_id': 'text?',
                               'scope': 'scope', 'observed_at': 'timestamp', 'source_created_at': 'timestamp',
-                              'original_turn_id': 'text', 'observed_turn_id': 'text'}, {}, path)
+                              'original_turn_id': 'text', 'observed_turn_id': 'text'}, {'project': 'text'}, path)
     elif kind == 'scope':
         object_fields(value, dict(kind='text', id='text', objective='text'), {}, path)
     elif kind == 'native_binding':
@@ -187,9 +207,14 @@ def check_field(value, kind, path):
     elif kind == 'usage_failure':
         object_fields(value, dict(at='timestamp', run_id='text', epoch='text',
                                   diagnostic_code='text', exit_reason='text'), {}, path)
-        require(value['diagnostic_code'] == 'usage_receipt_expired'
-                and value['exit_reason'] == 'measurement_failure',
-                'only expired telemetry is recoverable without new continuation', path)
+        require((value['exit_reason'], value['diagnostic_code']) in {
+                    ('measurement_failure', 'usage_receipt_expired'),
+                    ('early_reserve', 'rate_limit_wait'), ('usage_threshold', 'rate_limit_wait')},
+                'unrecognized recoverable usage stop', path)
+    elif kind == 'native_resume_event':
+        object_fields(value, dict(source_kind='text', source_id='text', goal_id='text', thread_id='text',
+                                  goal_created_at='timestamp', updated_at='timestamp'), dict(turn_id='text'), path)
+        require(value['source_kind'] == 'user_goal', 'host user goal event required', path)
     elif kind == 'decision_windows':
         require(type(value) is list and value == [300], 'only a bounded weekly exception is supported', path)
     elif kind == 'usage_policy':
@@ -213,7 +238,7 @@ def check_field(value, kind, path):
         validate_hashes(value, path)
     elif kind == 'app_goal':
         object_fields(value, {**{key: 'text' for key in ('goal_id', 'thread_id', 'status', 'source_kind', 'source_id')}, 'observed_at': 'timestamp'},
-                      dict(objective='text', goal_created_at='timestamp', updated_at='timestamp'), path)
+                      dict(objective='text', goal_created_at='timestamp', updated_at='timestamp', observed_turn_id='text'), path)
     elif kind == 'arguments':
         # Missing fields still reach the exact prepared-arguments equality guard.
         object_fields(value, {}, dict(task_name='task_id', fork_turns='text', message='string', model='text', reasoning_effort='text'), path)
@@ -241,11 +266,11 @@ def check_field(value, kind, path):
         raise RuntimeError('unknown contract kind: ' + kind)
 
 
-AUTH_FIELDS = dict(authorization='authorization', interpretation='string', source_message='source')
+AUTH_FIELDS = {AUTHORIZATION_KIND: AUTHORIZATION_KIND, 'interpretation': 'string', 'source_message': 'source'}
 INV_FIELDS = dict(inventory='inventory', observed_at='timestamp')
 # Required, optional. Optional flags retain safe false defaults; absence is not a typed value.
 COMMAND_FIELDS = {
-    'activate': ({**AUTH_FIELDS, **INV_FIELDS, 'app_goal_observation': 'app_goal', 'objective': 'text', 'models': 'models', 'slot_limit': 'count'}, {'session_limit': 'count?'}),
+    'activate': ({**AUTH_FIELDS, **INV_FIELDS, 'objective': 'text', 'models': 'models', 'slot_limit': 'count'}, {'session_limit': 'count?', 'app_goal_observation': 'app_goal'}),
     'bind-active-goal': ({**INV_FIELDS, 'native_binding': 'native_binding', 'interpretation': 'text', 'procedural_check': 'text',
                           'app_goal_observation': 'app_goal', 'objective': 'text', 'models': 'models', 'slot_limit': 'count'}, {'session_limit': 'count?'}),
     'observe-authorization': (AUTH_FIELDS, {'app_goal_observation': 'app_goal'}),
@@ -253,20 +278,26 @@ COMMAND_FIELDS = {
     'usage': ({}, {'observed_at': 'timestamp', 'rateLimits': 'rate_limits?'}),
     'usage-due': ({}, {'substantial_work': 'bool'}),
     'inventory': (INV_FIELDS, dict(observation='inventory_observation')),
-    'task': (dict(id='task_id', role='text', objective='text', criteria='criteria'), dict(file_inputs='file_inputs', context_refs='strings', review_targets='review_targets', revision='text', writes='strings', depends_on='task_ids', independent_review='bool')),
+    'capabilities': (dict(observation='capability_observation'), {}),
+    'plan': (dict(plan='orchestration_plan'), {}),
+    'accept-local': (dict(evidence='text'), {}),
+    'task': (dict(id='task_id', role='text', objective='text', criteria='criteria'), dict(file_inputs='file_inputs', context_refs='strings', review_targets='review_targets', revision='text', writes='strings', depends_on='task_ids', independent_review='bool', retry_of='text')),
     'prepare': ({'id': 'task_id'}, {'effort': 'text', 'current_context': 'context_pin'}),
     'dispatch-start': (dict(id='task_id', intent_id='text'), {'current_context': 'context_pin'}),
     'record': (dict(id='task_id', submitted_arguments='arguments', session_id='text', receipt='receipt'), dict(effective_model='text?', effective_effort='text?')),
     'dispatch_failed': (dict(id='task_id', evidence='text'), {'certain_not_started': 'bool'}),
     'reconcile': (dict(id='task_id', evidence='text', no_owned_work_running='bool'),
                   dict(session_id='text', submitted_arguments='arguments', receipt='receipt', effective_model='text?', effective_effort='text?')),
+    'observe-effective': (dict(id='task_id', observation='effective_observation'), {}),
     'finish': (dict(id='task_id', accepted='bool', evidence='text'), {'review_task': 'task_id'}),
     'cancel': (dict(id='task_id', reason='text'), {}),
     'stop': ({}, {}),
     'snapshot': (dict(writers_quiescent='bool', next_action='text'), {'files': 'strings'}),
     'restore': ({'destination': 'text'}, {}),
-    'halt': ({**INV_FIELDS, 'owned_processes_stopped': 'bool', 'stop_evidence': 'text'}, dict(degraded='bool', reason='text', next_action='text', usage_failure='usage_failure')),
-    'resume': ({'app_goal_observation': 'app_goal'}, {**AUTH_FIELDS, 'native_ui_resume': 'bool', 'usage_recovery': 'bool'}),
+    'halt': ({**INV_FIELDS, 'owned_processes_stopped': 'bool', 'stop_evidence': 'text'}, dict(degraded='bool', reason='text', next_action='text', usage_failure='usage_failure', observation='inventory_observation')),
+    'resume': ({}, {**AUTH_FIELDS, 'app_goal_observation': 'app_goal', 'native_ui_resume': 'bool', 'usage_recovery': 'bool',
+               'resource_recovery': 'bool', 'native_resume_event': 'native_resume_event',
+               'retain_completed_producers': 'task_ids'}),
     'compact': ({}, {}), 'complete': ({}, {}), 'status': ({}, {}),
 }
 
@@ -595,15 +626,17 @@ def validate_state(s):
     version = s.get('schema_version')
     if type(version) is not int or version != SCHEMA_VERSION:
         invalid('STATE_VERSION', '$.schema_version', 'schema_version 2 required; create a fresh approved AGWF run')
-    kinds = dict(status='text', objective='text', authorization='authorization', scope='scope', goal_id='text',
-                 thread_id='text', run_id='text', app_goal_observation='app_goal', models='models',
+    kinds = dict(status='text', objective='text', **{AUTHORIZATION_KIND: AUTHORIZATION_KIND}, scope='scope', goal_id='text?',
+                 thread_id='text', run_id='text', app_goal_observation='app_goal?', models='models',
                  slot_limit='count', session_limit='count?', created_at='timestamp', stopped_at='timestamp',
                  halted_at='timestamp', completed_at='timestamp', stop_evidence='text', next_action='text',
                  recovery_error='text', authorization_event_ids='strings', reserved_run_ids='strings', reserved_scope_ids='strings',
-                 native_binding='native_binding', native_binding_ids='strings', usage_failure='usage_failure')
+                 native_binding='native_binding', native_binding_ids='strings', usage_failure='usage_failure',
+                 capability_observation='capability_observation', orchestration_plan='orchestration_plan',
+                 local_acceptance='local_acceptance')
     compound = {'schema_version', 'tasks', 'inventory', 'usage', 'usage_errors', 'authorization_events',
                 'checkpoint', 'previous_checkpoint', 'source_watermark', 'invalidations', 'native_binding_events',
-                'native_resume_events', 'usage_recovery'}
+                'native_resume_events', 'usage_recovery', 'halt_inventory'}
     for key in s:
         path = field_path('$', key)
         if key not in kinds and key not in compound:
@@ -625,12 +658,13 @@ def validate_state(s):
         required = dict(role='text', objective='text', criteria='criteria', state='text')
         optional = dict(depends_on='task_ids', independent_review='bool', session_id='text',
                         prepared='arguments', effective_model='text?', effective_effort='text?', evidence='text',
-                        receipt_hash='text', receipt='receipt', review='text')
+                        receipt_hash='text', receipt='receipt', review='text',
+                        effective_observation='effective_observation', retained_output='bool')
         optional.update(revision='text', file_inputs='pinned_files', context_refs='strings', review_targets='pinned_targets', contract_invalid='bool', assignment_hash='text',
                         dispatch_intent='text', dispatch_prepared_at='timestamp', dispatch_failure='text', reconciliation='text')
         if type(task) is not dict:
             invalid('FIELD_TYPE', path, 'task object required')
-        structural = {k: v for k, v in task.items() if k not in {'writes', 'output_hashes', 'reviewed_hashes', 'requested'}}
+        structural = {k: v for k, v in task.items() if k not in {'writes', 'output_hashes', 'reviewed_hashes', 'requested', 'rejected_attempts'}}
         object_fields(structural, required, optional, path)
         require(task['state'] in {'ready', 'prepared', 'running', 'uncertain', 'accepted', 'rejected'}, 'invalid stored task status', path)
         require('writes' in task, 'stored write hashes required', path + '.writes')
@@ -642,6 +676,10 @@ def validate_state(s):
             require(re.fullmatch('[a-f0-9]{64}', task['receipt_hash']), 'invalid receipt hash', path)
         if 'requested' in task:
             object_fields(task['requested'], dict(model='text', reasoning_effort='text'), {}, path + '.requested')
+        observed = task.get('effective_observation')
+        if observed:
+            require(observed['session_id'] == task.get('session_id'),
+                    'effective observation belongs to another session', path)
         if 'reviewed_hashes' in task:
             require(type(task['reviewed_hashes']) is dict, 'review hash map required', path)
             for reviewed, values in task['reviewed_hashes'].items():
@@ -650,6 +688,16 @@ def validate_state(s):
         require(all(dep in s['tasks'] for dep in task.get('depends_on', [])), 'unknown stored dependency', path)
         require(all(k in task for k in ('revision', 'file_inputs', 'context_refs', 'review_targets', 'depends_on', 'independent_review', 'assignment_hash')), 'incomplete current task', path)
         require(re.fullmatch('[a-f0-9]{64}', task['assignment_hash']), 'invalid assignment hash', path)
+        attempts = task.get('rejected_attempts', [])
+        require(type(attempts) is list, 'rejected attempt history must be a list', path)
+        revisions = {task['revision']}
+        for attempt in attempts:
+            object_fields(attempt, dict(revision='text', assignment_hash='text', replaced_at='timestamp'),
+                          dict(session_id='text', receipt_hash='text', evidence='text'), path + '.rejected_attempts')
+            require(attempt['revision'] not in revisions and re.fullmatch('[a-f0-9]{64}', attempt['assignment_hash'])
+                    and ('receipt_hash' not in attempt or re.fullmatch('[a-f0-9]{64}', attempt['receipt_hash'])),
+                    'invalid rejected attempt history', path)
+            revisions.add(attempt['revision'])
         paths = [item['path'].casefold() for item in task['file_inputs']]
         targets = [item['producer_id'] for item in task['review_targets']]
         require(len(paths) == len(set(paths)) and len(targets) == len(set(targets)), 'duplicate typed input', path)
@@ -661,6 +709,10 @@ def validate_state(s):
         require(task['state'] != 'prepared' or 'prepared' in task, 'prepared arguments required', path)
         require(task['state'] != 'running' or all(k in task for k in ('session_id', 'requested', 'receipt_hash')), 'running receipt identity required', path)
         require(task['state'] != 'accepted' or all(k in task for k in ('evidence', 'output_hashes')), 'accepted output evidence required', path)
+        if task.get('retained_output'):
+            require(task['state'] in {'running', 'accepted'} and task['independent_review']
+                    and task['writes'] and task.get('session_id') and task.get('output_hashes', {}).keys() == task['writes'].keys(),
+                    'retained producer requires pinned output and an exact session', path)
     visited, visiting = set(), set()
     def visit(key):
         require(key not in visiting, 'cyclic stored task references')
@@ -679,8 +731,9 @@ def validate_state(s):
         targets = {pin['producer_id'] for pin in task['review_targets']}
         require(not targets.intersection(acceptance_dependencies(s['tasks'], key)),
                 'review cannot depend on the acceptance it reviews', field_path('$.tasks', key))
-    if 'inventory' in s:
-        object_fields(s['inventory'], dict(items='inventory', at='timestamp'), dict(observation='inventory_observation'), '$.inventory')
+    for name in ('inventory', 'halt_inventory'):
+        if name in s:
+            object_fields(s[name], dict(items='inventory', at='timestamp'), dict(observation='inventory_observation'), '$.' + name)
     if 'usage_errors' in s:
         require(type(s['usage_errors']) is int and s['usage_errors'] >= 0, 'nonnegative usage error integer required')
     if 'usage' in s:
@@ -732,18 +785,27 @@ def validate_state(s):
     require(type(native_resumes) is list and (not native_resumes or len(bindings) == 1),
             'native resume requires original native binding history')
     resume_sources = set()
+    host_event_ids = set()
     previous_transition = -1
     for index, entry in enumerate(native_resumes):
-        object_fields(entry, dict(observation='app_goal', prior_observation='app_goal', halted_at='timestamp'), {}, f'$.native_resume_events[{index}]')
+        object_fields(entry, dict(observation='app_goal', halted_at='timestamp'),
+                      dict(prior_observation='app_goal', host_event='native_resume_event'), f'$.native_resume_events[{index}]')
         observation = entry['observation']
-        prior = entry['prior_observation']
         validate_native_binding(bindings[0]['binding'], observation)
-        validate_native_binding(bindings[0]['binding'], prior)
-        transition = observation.get('updated_at')
-        require(prior['status'] in {'paused', 'blocked'} and prior['observed_at'] > entry['halted_at']
-                and prior['observed_at'] < observation['observed_at']
-                and prior['source_id'] != observation['source_id']
-                and observation['status'] == 'active' and type(transition) in (int, float)
+        require(('prior_observation' in entry) != ('host_event' in entry), 'native resume evidence is ambiguous')
+        if 'host_event' in entry:
+            host_event = entry['host_event']
+            validate_host_resume(host_event, observation)
+            require(host_event['source_id'] not in host_event_ids, 'native user event replay')
+            host_event_ids.add(host_event['source_id'])
+        else:
+            prior = entry['prior_observation']
+            validate_native_binding(bindings[0]['binding'], prior)
+            require(prior['status'] in {'paused', 'blocked'} and prior['observed_at'] > entry['halted_at']
+                    and prior['observed_at'] < observation['observed_at']
+                    and prior['source_id'] != observation['source_id'], 'native resume prior observation invalid')
+        transition = entry.get('host_event', observation).get('updated_at')
+        require(observation['status'] == 'active' and type(transition) in (int, float)
                 and transition > entry['halted_at'] and transition <= observation['observed_at']
                 and transition > previous_transition and observation['source_id'] not in resume_sources,
                 'native resume transition or replay ledger invalid')
@@ -781,7 +843,7 @@ def validate_state(s):
         for item in s['invalidations']:
             object_fields(item, dict(task_id='task_id', revision='text', reason='text', path='string', expected='string?', actual='string?', affected_task_ids='task_ids', at='timestamp'), {}, '$.invalidations')
             require(all(key in s['tasks'] and s['tasks'][key].get('contract_invalid') for key in item['affected_task_ids']), 'invalidation task mismatch')
-    if 'app_goal_observation' in s:
+    if s.get('app_goal_observation') is not None:
         require(s['app_goal_observation']['status'] in {'active', 'paused', 'blocked', 'complete', 'stopped'}
                 and s['app_goal_observation']['source_kind'] == 'get_goal', 'invalid stored app goal observation')
     if s['status'] != 'inactive':
@@ -791,6 +853,10 @@ def validate_state(s):
         basis = s.get('authorization', s.get('native_binding'))
         require(type(basis) is dict and all(basis[key] == s[key] for key in ('goal_id', 'thread_id', 'run_id'))
                 and basis['scope'] == s['scope'], 'stored authorization identity or replay ledger mismatch')
+        require((s['goal_id'] is None) == (s['app_goal_observation'] is None),
+                'native observation must belong to a native-bound run')
+        if s['goal_id'] is None:
+            require('authorization' in s and basis.get('project'), 'Goal-less project authorization required')
         recovery = s.get('usage_recovery')
         if 'usage_failure' in s:
             failure = s['usage_failure']
@@ -810,7 +876,8 @@ def validate_state(s):
         if s['status'] == 'active':
             authorized_at = basis['source_created_at'] if 'authorization' in s else basis['observed_at']
             if 'native_binding' in s and native_resumes:
-                authorized_at = native_resumes[-1]['observation']['updated_at']
+                entry = native_resumes[-1]
+                authorized_at = entry.get('host_event', entry['observation'])['updated_at']
             # A delayed but accepted stop consumes the current basis when observed.
             # Preserve its original source timestamp separately for replay checks.
             user_stops = [entry['event']['observed_at'] for entry in events
@@ -830,6 +897,39 @@ def validate_state(s):
             require(s['authorization']['event_id'] in ids and any(entry['event'] == s['authorization'] for entry in events), 'active authorization must match current provenance ledger')
         else:
             require(s['objective'] == basis['objective'], 'native binding helper objective mismatch')
+
+
+def validate_host_resume(event, observation):
+    observed = observation.get('updated_at')
+    turn = event.get('turn_id')
+    require(event['source_id'] != observation['source_id']
+            and all(event[key] == observation.get(key) for key in
+                    ('goal_id', 'thread_id', 'goal_created_at'))
+            and type(observed) in (int, float) and event['updated_at'] <= observed <= observation['observed_at']
+            and ((turn is None and observation.get('observed_turn_id') is None and event['updated_at'] == observed)
+                 or (turn is not None and turn == observation.get('observed_turn_id'))),
+            'host continuation must match the current native goal observation')
+
+
+def user_stop_pending(state):
+    basis = state.get('authorization', state.get('native_binding'))
+    if not basis:
+        return False
+    resumes = state.get('native_resume_events', [])
+    authorized_at = basis.get('source_created_at', basis['observed_at'])
+    if 'native_binding' in state and resumes:
+        entry = resumes[-1]
+        authorized_at = entry.get('host_event', entry['observation'])['updated_at']
+    return any(event['kind'] == 'explicit_stop' and event['observed_at'] >= authorized_at
+               and all(event[key] == state[key] for key in ('goal_id', 'thread_id', 'run_id', 'scope'))
+               for event in (entry['event'] for entry in state['authorization_events']))
+
+
+def can_wait_for_resources(state):
+    """An automatic check inherits the existing native goal's authorization."""
+    return bool(state.get('native_binding') and state.get('app_goal_observation', {}).get('status') == 'active'
+                and not state.get('recovery_error') and state.get('checkpoint', {}).get('verified')
+                and not user_stop_pending(state))
 
 
 def validate_native_binding(binding, observation):
@@ -907,14 +1007,63 @@ class Workflow:
         projected = native_inventory(receipt)
         require(sorted(projected, key=lambda item: item['id']) == sorted(inv['items'], key=lambda item: item['id']), 'raw native inventory disagrees with normalized items')
 
+    def child_statuses(self, s, rows):
+        items = {row['id']: row['status'] for row in rows}
+        # The coordinator occupies the slot already reserved by slot_limit - 1.
+        # Keep it in raw evidence and preserve an explicit legacy task binding.
+        if not any(task.get('session_id') == '/root' for task in s['tasks'].values()):
+            items.pop('/root', None)
+        return items
+
     def live(self, s):
         inv = s['inventory']
         require(0 <= self.clock() - inv['at'] <= 60, 'refresh inventory')
         self.check_inventory_observation(inv)
-        items = {a['id']: a['status'] for a in inv['items']}
+        items = self.child_statuses(s, inv['items'])
         for task in s['tasks'].values():
-            if task.get('session_id') and task['state'] not in TERMINAL:
-                items.setdefault(task['session_id'], 'unknown')
+            session = task.get('session_id')
+            if session and task.get('retained_output'):
+                items.setdefault(session, 'done')
+            elif session and task['state'] not in TERMINAL:
+                items.setdefault(session, 'unknown')
+        return items
+
+    def active_children_at_closure(self, s):
+        return any(status in ACTIVE for status in self.live(s).values())
+
+    def session_already_recorded(self, s, session_id):
+        return any(record.get('session_id') == session_id for task in s['tasks'].values()
+                   for record in (task, *task.get('rejected_attempts', [])))
+
+    def children_at_resume(self, s, checkpoint_directory):
+        items = self.live(s)
+        snapshot = read_json(checkpoint_directory / 'state.json')
+        evidence = snapshot.get('inventory', {})
+        if (snapshot.get('status') == 'stopping' and snapshot.get('run_id') == s.get('run_id')
+                and snapshot.get('thread_id') == s.get('thread_id')
+                and s['stopped_at'] <= evidence.get('at', -1) <= s['halted_at']):
+            terminal = {row['id']: row['status'] for row in evidence['items'] if row['status'] in {'done', 'stopped'}}
+            current_ids = {row['id'] for row in s['inventory']['items']}
+            recovered = {}
+            for key, task in s['tasks'].items():
+                session = task.get('session_id')
+                recorded = snapshot['tasks'].get(key, {})
+                # The host may unload exited sessions. Only the exact attempt's
+                # pinned terminal evidence can fill an omission in fresh inventory.
+                if (session in terminal and session not in current_ids and task.get('receipt_hash')
+                        and all(task.get(field) == recorded.get(field) for field in
+                                ('session_id', 'receipt_hash', 'revision', 'assignment_hash'))):
+                    recovered[session] = terminal[session]
+            if recovered:
+                self.check_inventory_observation(evidence)
+                items.update(recovered)
+        halt = s.get('halt_inventory')
+        if halt and s['stopped_at'] <= halt['at'] <= s['halted_at']:
+            self.check_inventory_observation(halt)
+            current_ids = {row['id'] for row in s['inventory']['items']}
+            for session, status in self.child_statuses(s, halt['items']).items():
+                if session not in current_ids and status in {'done', 'stopped'}:
+                    items[session] = status
         return items
 
     def independent_acceptance(self, s, key):
@@ -995,8 +1144,9 @@ class Workflow:
         basis = s.get('authorization', s.get('native_binding'))
         if not basis: block('AUTHORITY_MISSING')
         goal = s.get('app_goal_observation')
-        if not goal or not 0 <= as_of - goal['observed_at'] <= 60: block('GOAL_OBSERVATION_STALE_OR_MISSING')
-        elif goal['status'] != 'active': block('GOAL_NOT_ACTIVE')
+        if s.get('goal_id') is not None:
+            if not goal or not 0 <= as_of - goal['observed_at'] <= 60: block('GOAL_OBSERVATION_STALE_OR_MISSING')
+            elif goal['status'] != 'active': block('GOAL_NOT_ACTIVE')
         if s['status'] != 'active': block('RUN_NOT_ACTIVE')
         usage = s.get('usage', {})
         if not (0 <= as_of - usage.get('at', -math.inf) <= 300
@@ -1081,24 +1231,107 @@ class Workflow:
         require(not summary['blockers'], 'current context has unresolved blockers')
         return pin
 
-    def usable(self, s):
+    def authorized(self, s):
         require(s['status'] == 'active', 'run is not active')
         basis = s.get('authorization', s.get('native_binding'))
-        require(isinstance(basis, dict) and s.get('app_goal_observation', {}).get('status') == 'active',
-                'typed authorization and active app goal observation required')
+        require(isinstance(basis, dict), 'typed authorization or native binding required')
         require(all(basis.get(k) == s.get(k) for k in ('goal_id', 'thread_id', 'run_id')),
                 'stored authorization identity mismatch')
-        self.app_goal(s, basis)
+        if basis.get('project'):
+            require(Path(basis['project']).is_absolute() and Path(basis['project']).resolve() == self.root,
+                    'authorized project mismatch')
+        if s['goal_id'] is not None:
+            observation = self.app_goal(s, basis, fresh=False)
+            require(observation['status'] == 'active', 'active app goal observation required')
+        return basis
+
+    def usable(self, s):
+        basis = self.authorized(s)
+        if s['goal_id'] is not None:
+            self.app_goal(s, basis)
         u = s.get('usage', {})
         require(0 <= self.clock() - u.get('at', 0) <= 300 and self.clock() < u.get('next_check_at', u.get('at', 0) + 300) and u.get('remaining', 0) > 20, 'fresh usage above threshold required')
         require(not any(t['state'] == 'uncertain' for t in s['tasks'].values()), 'reconcile uncertain dispatch first')
+
+    def dispatch_model(self, s, settings):
+        observation = s.get('capability_observation')
+        if observation:
+            require(0 <= self.clock() - observation['at'] <= 300, 'refresh native model/effort catalogue')
+        require(settings['model'] in s['models'] and settings['reasoning_effort'] in s['models'][settings['model']],
+                'exact model/effort unavailable; no fallback')
+
+    def readiness(self, s):
+        if s['status'] != 'active':
+            return {'blockers': ['run_not_active'], 'ready_tasks': [], 'tasks': {}}
+        observation = s.get('capability_observation')
+        global_blocks = []
+        if not s['models']:
+            global_blocks.append('empty_model_catalogue')
+        if observation and not 0 <= self.clock() - observation['at'] <= 300:
+            global_blocks.append('model_catalogue_stale')
+        inventory = s.get('inventory', {})
+        children = self.child_statuses(s, inventory.get('items', []))
+        slots = max(0, min(5, s['slot_limit'] - 1) -
+                    sum(status in ACTIVE for status in children.values()) -
+                    sum(task['state'] == 'prepared' for task in s['tasks'].values()))
+        if not slots or (s.get('session_limit') is not None and
+                         len(children) + sum(task['state'] == 'prepared' for task in s['tasks'].values()) >= s['session_limit']):
+            global_blocks.append('no_available_slot')
+        if not 0 <= self.clock() - inventory.get('at', -math.inf) <= 60:
+            global_blocks.append('inventory_stale')
+        usage = s.get('usage', {})
+        if (not 0 <= self.clock() - usage.get('at', -math.inf) <= 300
+                or self.clock() >= usage.get('next_check_at', -math.inf) or usage.get('remaining', 0) <= 20):
+            global_blocks.append('usage_not_ready')
+        if any(task['state'] == 'uncertain' for task in s['tasks'].values()):
+            global_blocks.append('dispatch_uncertain')
+        app = s.get('app_goal_observation')
+        if app and not 0 <= self.clock() - app['observed_at'] <= 60:
+            global_blocks.append('goal_observation_stale')
+        tasks = {}
+        for key, task in s['tasks'].items():
+            if task['state'] != 'ready':
+                continue
+            setting = self.settings(task['role'], None)
+            blocks = list(global_blocks)
+            if s['models'] and setting['reasoning_effort'] not in s['models'].get(setting['model'], []):
+                blocks.append('default_model_effort_unavailable')
+            if any(not self.dependency_accepted(s, dep) for dep in task['depends_on']):
+                blocks.append('dependency_pending')
+            tasks[key] = blocks
+        return {'blockers': global_blocks, 'free_slots': slots, 'ready_tasks': [k for k, v in tasks.items() if not v],
+                'tasks': tasks, 'models': s['models']}
+
+    def delivery(self, s):
+        plan = s.get('orchestration_plan', {})
+        if 'local_acceptance' in s:
+            return {'status': 'accepted', 'basis': 'main_only', 'evidence': s['local_acceptance']['evidence'],
+                    'tasks': {}}
+        expected = set(plan.get('assignments', {})) | set(s['tasks'])
+        outcomes = {key: s['tasks'].get(key, {}).get('state', 'not_created') for key in sorted(expected)}
+        if not outcomes:
+            status = 'not_recorded'
+        elif any(value == 'rejected' for value in outcomes.values()):
+            status = 'rejected'
+        elif all(value == 'accepted' and self.dependency_accepted(s, key)
+                 for key, value in outcomes.items()):
+            status = 'accepted'
+        else:
+            status = 'pending'
+        return {'status': status, 'tasks': outcomes}
 
     def authorization_event(self, p, s, allowed, after=None, matching=False):
         """Validate supplied evidence structure; main authenticates and classifies the source."""
         event = p.get('authorization')
         require(isinstance(event, dict), 'typed authorization event required')
-        for key in ('event_id', 'exact_quote', 'source_id', 'goal_id', 'thread_id', 'run_id'):
+        for key in ('event_id', 'exact_quote', 'source_id', 'thread_id', 'run_id'):
             require(isinstance(event.get(key), str) and bool(event[key].strip()), 'authorization ' + key + ' required')
+        if event['goal_id'] is None:
+            require(event['source_kind'] == 'user_message' and event.get('project'),
+                    'Goal-less work requires a direct user message and project')
+        if event.get('project'):
+            require(Path(event['project']).is_absolute() and Path(event['project']).resolve() == self.root,
+                    'authorized project mismatch', '$.authorization.project')
         require(isinstance(event.get('kind'), str) and event['kind'] in AUTH_KINDS and event['kind'] in allowed, 'event kind cannot authorize this transition')
         require(isinstance(event.get('source_kind'), str) and event['source_kind'] in {'user_message', 'user_goal_continuation'}, 'direct user source required')
         require(isinstance(p.get('interpretation'), str), 'separate main interpretation required')
@@ -1128,7 +1361,7 @@ class Workflow:
                     'authorization does not match halted objective identity and scope')
         return json.loads(json.dumps(event))
 
-    def app_goal(self, p, event, after=None):
+    def app_goal(self, p, event, after=None, *, fresh=True):
         observation = p.get('app_goal_observation')
         require(isinstance(observation, dict), 'separate app goal observation required')
         if 'binding_id' in event:
@@ -1139,9 +1372,15 @@ class Workflow:
                 and observation['source_id'].strip(), 'app goal tool observation provenance required')
         at = observation.get('observed_at')
         require(isinstance(at, (int, float)) and not isinstance(at, bool) and math.isfinite(at)
-                and 0 <= self.clock() - at <= 60 and at >= event['observed_at']
+                and at <= self.clock() and (not fresh or self.clock() - at <= 60) and at >= event['observed_at']
                 and (after is None or at > after), 'fresh app goal observation required')
         return json.loads(json.dumps(observation))
+
+    def authorized_goal(self, p, event, after=None):
+        if event['goal_id'] is not None:
+            return self.app_goal(p, event, after=after)
+        require('app_goal_observation' not in p, 'Goal-less work cannot use a native Goal observation')
+        return None
 
     def remember_authorization(self, s, event, interpretation, source):
         s.setdefault('authorization_event_ids', []).append(event['event_id'])
@@ -1170,7 +1409,7 @@ class Workflow:
             require(item['revision'] == target['revision'] and not target.get('contract_invalid'), 'review target revision invalid')
             require(target.get('session_id') and live.get(target['session_id']) in {'idle', 'done', 'stopped'}, 'review target must stop writing first')
             expected = None
-            if target['state'] == 'accepted':
+            if target['state'] == 'accepted' or target.get('retained_output'):
                 expected = target.get('output_hashes')
                 require(isinstance(expected, dict), 'accepted producer output pin required')
             result.append(dict(producer_id=key, revision=item['revision'],
@@ -1307,6 +1546,47 @@ class Workflow:
                 require(digest(self.file(name)) == expected, 'project changed after checkpoint: ' + name)
         return directory, manifest
 
+    def save_checkpoint(self, s, names, next_action, expected_files=None):
+        names = set(names) | {name for task in s['tasks'].values() for name in task['writes']}
+        checked = {name: self.file(name) for name in sorted(names)}
+        checkpoint_id = uuid.uuid4().hex
+        directory = self.internal('checkpoints', checkpoint_id)
+        directory.mkdir(parents=True)
+        write_json(directory / 'owner.json', {'owner': 'agent-workflow-v1-1', 'project': str(self.root)}, self.fault)
+        write_json(directory / 'state.json', s, self.fault)
+        files = {}
+        for name, path in checked.items():
+            before = digest(path)
+            if expected_files is not None and name in expected_files:
+                require(before == expected_files[name], 'project changed after checkpoint: ' + name)
+            if before is not None:
+                dest = directory / 'files' / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, dest)
+                require(digest(dest) == before and digest(path) == before, 'file changed during snapshot: ' + name)
+            files[name] = before
+        manifest = {'files': files, 'next_action': next_action, 'state_hash': digest(directory / 'state.json')}
+        write_json(directory / 'manifest.json', manifest, self.fault)
+        with tempfile.TemporaryDirectory(prefix='restore-check-', dir=self.base) as temp:
+            restored = Path(temp)
+            for name, expected in files.items():
+                if expected is not None:
+                    dest = restored / 'files' / name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(directory / 'files' / name, dest)
+                require(digest(restored / 'files' / name) == expected, 'restore verification failed')
+            shutil.copy2(directory / 'state.json', restored / 'state.json')
+            require(digest(restored / 'state.json') == manifest['state_hash'], 'state restore failed')
+        # Promote only after verifying the new image. The atomic run state
+        # write publishes the pointer and the final status together.
+        previous = s.get('checkpoint')
+        s['checkpoint'] = {'id': checkpoint_id, 'verified': True, 'manifest_hash': digest(directory / 'manifest.json')}
+        self.verify_checkpoint(s, current=True)
+        if previous:
+            s['previous_checkpoint'] = previous
+        s['next_action'] = next_action
+        return {'checkpoint': s['checkpoint'], 'files': len(files), 'restore_verified': True}
+
     def prune_checkpoints(self, s):
         keep = {s.get(k, {}).get('id') for k in ('checkpoint', 'previous_checkpoint')}
         root = self.internal('checkpoints')
@@ -1335,6 +1615,11 @@ class Workflow:
             if self.path.exists():
                 require(read_json(self.path).get('run_id', self.run_id) == self.run_id, 'candidate stored run mismatch')
         self.internal('state.json')
+        if command == 'status':
+            state = read_json(self.path) if self.path.exists() else {
+                'schema_version': SCHEMA_VERSION, 'status': 'inactive', 'tasks': {}}
+            validate_state(state)
+            return self._apply(state, command, p)
         if self.path.exists():
             validate_state(read_json(self.path))
         self.internal().mkdir(parents=True, exist_ok=True)
@@ -1353,12 +1638,12 @@ class Workflow:
             except InputInvalidation:
                 write_json(self.path, s, self.fault)
                 raise
-            if command == 'snapshot':
+            if 'checkpoint' in result and command in {'snapshot', 'complete', 'compact'}:
                 cut(self.fault, 'checkpoint.pointer.before', self.path)
             write_json(self.path, s, self.fault)
-            if command == 'snapshot':
+            if 'checkpoint' in result and command in {'snapshot', 'complete', 'compact'}:
                 cut(self.fault, 'checkpoint.pointer.after', self.path)
-            if command in {'snapshot', 'compact'}:
+            if command in {'snapshot', 'compact', 'complete'}:
                 # Commit the new checkpoint pointer before removing old owned copies.
                 try:
                     result['pruned_checkpoints'] = self.prune_checkpoints(s)
@@ -1403,7 +1688,8 @@ class Workflow:
             require(app['status'] == 'active' and app['observed_at'] == binding['observed_at'], 'initial binding requires matching active native observation')
             require(p['objective'] == binding['objective'], 'objective must match native binding scope')
             inv = self.inventory(p)
-            require(not any(a['status'] in ACTIVE for a in inv['items']), 'unresolved active children before binding')
+            require(not any(status in ACTIVE for status in self.child_statuses(s, inv['items']).values()),
+                    'unresolved active children before binding')
             s.update(status='active', objective=p['objective'], native_binding=binding, scope=binding['scope'],
                      goal_id=binding['goal_id'], thread_id=binding['thread_id'], run_id=binding['run_id'], app_goal_observation=app,
                      models=p['models'], slot_limit=p['slot_limit'], session_limit=p.get('session_limit'), inventory=inv,
@@ -1417,10 +1703,11 @@ class Workflow:
             require(p.get('objective') == event['scope']['objective'], 'objective must match authorized scope')
             require(event['run_id'] not in s.get('reserved_run_ids', []) and event['scope']['id'] not in s.get('reserved_scope_ids', [])
                     and event['run_id'] != s.get('run_id') and event['scope']['id'] != s.get('scope', {}).get('id'), 'new activation requires separate run and scope')
-            app = self.app_goal(p, event)
-            require(app['status'] == 'active', 'app goal must be observed active before activation')
+            app = self.authorized_goal(p, event)
+            require(app is None or app['status'] == 'active', 'app goal must be observed active before activation')
             inv = self.inventory(p)
-            require(not any(a['status'] in ACTIVE for a in inv['items']), 'unresolved active children before activation')
+            require(not any(status in ACTIVE for status in self.child_statuses(s, inv['items']).values()),
+                    'unresolved active children before activation')
             require(isinstance(p['slot_limit'], int) and p['slot_limit'] >= 1, 'invalid capacity')
             history = {k: s.get(k, []) for k in ('authorization_event_ids', 'authorization_events', 'reserved_run_ids', 'reserved_scope_ids', 'native_binding_ids', 'native_binding_events', 'native_resume_events')}
             s.clear()
@@ -1438,7 +1725,13 @@ class Workflow:
                     'tasks': {k: t['state'] for k, t in s['tasks'].items()},
                     'task_observations': self.task_observations(s),
                     'app_goal_observation': s.get('app_goal_observation'), 'usage': s.get('usage'),
-                    'checkpoint': s.get('checkpoint'), 'next_action': s.get('next_action')}
+                    'checkpoint': s.get('checkpoint'), 'next_action': s.get('next_action'),
+                    'readiness': self.readiness(s), 'delivery': self.delivery(s),
+                    'orchestration_plan': s.get('orchestration_plan'),
+                    'role_execution': {key: {'requested': task.get('requested'), 'tool_receipt_sha256': task.get('receipt_hash'),
+                                             'effective': task.get('effective_observation'),
+                                             'effective_status': 'observed' if task.get('effective_observation') else 'unknown'}
+                                       for key, task in s['tasks'].items()}}
         require(s['status'] != 'inactive', 'activate first')
         if command == 'observe-authorization':
             event = self.authorization_event(p, s, {'future_goal_intent', 'policy_change', 'independent_report_request', 'explicit_stop'})
@@ -1451,7 +1744,14 @@ class Workflow:
         if command == 'app-goal':
             basis = s.get('authorization', s.get('native_binding'))
             require(isinstance(basis, dict), 'typed authorization or native binding required')
+            require(s['goal_id'] is not None, 'Goal-less work has no native Goal to observe')
             app = self.app_goal(p, basis)
+            prior = s.get('app_goal_observation') or {}
+            require(app['observed_at'] >= prior.get('observed_at', 0),
+                    'app goal observation predates the accepted observation')
+            if app.get('updated_at') is not None and prior.get('updated_at') is not None:
+                require(app['updated_at'] >= prior['updated_at'],
+                        'native goal update predates the accepted update')
             s['app_goal_observation'] = app
             if app['status'] != 'active' and s['status'] == 'active':
                 s.update(status='stopping', stopped_at=now)
@@ -1498,15 +1798,79 @@ class Workflow:
             return {'action': 'READ_USAGE' if due else 'REUSE_MEASUREMENT',
                     'next_check_at': u.get('next_check_at'), 'remaining': u.get('remaining')}
         if command == 'inventory':
+            if (s['status'] == 'halted' and 'halt_inventory' not in s
+                    and s['stopped_at'] <= s['inventory']['at'] <= s['halted_at']):
+                s['halt_inventory'] = s['inventory']
             s['inventory'] = self.inventory(p)
             return {'recorded': True}
-        if command == 'task':
+        if command == 'capabilities':
+            self.authorized(s)
+            observation = p['observation']
+            require(0 <= now - observation['at'] <= 60, 'fresh model/list observation required')
+            prior = s.get('capability_observation')
+            require(not prior or (observation['at'] > prior['at'] and observation['source_id'] != prior['source_id']),
+                    'native capability observation replay or rollback')
+            data = observation['receipt'].get('data')
+            require(type(data) is list, 'native model/list data required')
+            models = {}
+            for item in data:
+                require(type(item) is dict, 'invalid native model row')
+                model = item.get('model') or item.get('id')
+                choices = item.get('supportedReasoningEfforts')
+                if model not in ALLOWED_ROLE_MODELS:
+                    continue
+                require(model not in models and type(choices) is list and all(
+                    type(option) is dict and type(option.get('reasoningEffort')) is str for option in choices),
+                    'invalid or ambiguous native model/effort row')
+                models[model] = sorted({option['reasoningEffort'] for option in choices} & ALLOWED_ROLE_EFFORTS)
+            s.update(models=models, capability_observation=observation)
+            return {'models': models}
+        if command == 'plan':
+            self.authorized(s)
+            require(not s['tasks'] and 'orchestration_plan' not in s, 'record orchestration before creating tasks')
+            assignments = p['plan']['assignments']
+            for key, entry in assignments.items():
+                deps = entry['depends_on']
+                require(entry['role'] in self.catalog and key not in deps and set(deps) <= set(assignments)
+                        and len(set(deps)) == len(deps), 'invalid orchestration role or dependency', '$.plan.assignments')
+            remaining = set(assignments)
+            while remaining:
+                next_tasks = {key for key in remaining if not (set(assignments[key]['depends_on']) & remaining)}
+                require(next_tasks, 'orchestration plan contains a cycle')
+                remaining -= next_tasks
+            s['orchestration_plan'] = p['plan']
+            return {'recorded': True, 'specialist_tasks': len(assignments)}
+        if command == 'accept-local':
             self.usable(s)
+            require(s.get('orchestration_plan', {}).get('assignments') == {} and not s['tasks']
+                    and 'local_acceptance' not in s,
+                    'record an empty main-only plan and an unused local delivery')
+            s['local_acceptance'] = {'evidence': p['evidence'], 'at': now}
+            return self.delivery(s)
+        if command == 'task':
+            self.authorized(s)
             key = p['id']
-            require(re.fullmatch(r'[a-z][a-z0-9_]{0,63}', key) and key not in s['tasks'], 'unique short task id required', '$.id')
+            old = s['tasks'].get(key)
+            retry = p.get('retry_of')
+            require(re.fullmatch(r'[a-z][a-z0-9_]{0,63}', key) and (old is None) == (retry is None),
+                    'unique short task id or explicit rejected revision required', '$.id')
+            revision = p.get('revision', uuid.uuid4().hex)
+            if retry is not None:
+                require(old['state'] == 'rejected' and old['revision'] == retry
+                        and revision not in {retry, *(a['revision'] for a in old.get('rejected_attempts', []))},
+                        'retry must name the current rejected revision and create a new revision', '$.retry_of')
+                require(not any(pin['producer_id'] == key for task in s['tasks'].values() for pin in task['review_targets']),
+                        'a review already pins the rejected revision', '$.retry_of')
+                require(self.live(s).get(old.get('session_id')) not in ACTIVE | {'idle'},
+                        'previous session must be quiescent before retry', '$.retry_of')
             require(p['role'] in self.catalog, 'unknown subagent role', '$.role')
             require(p.get('objective') and p.get('criteria'), 'objective and criteria required')
             deps = p.get('depends_on', [])
+            if 'orchestration_plan' in s:
+                planned = s['orchestration_plan']['assignments'].get(key)
+                require(planned and planned['role'] == p['role'] and planned['depends_on'] == deps
+                        and planned['independent_review'] == p.get('independent_review', False),
+                        'task differs from recorded orchestration plan')
             require(all(d in s['tasks'] for d in deps), 'unknown dependency', '$.depends_on')
             require(len(deps) == len(set(deps)), 'duplicate dependency', '$.depends_on')
             claims = {}
@@ -1523,10 +1887,18 @@ class Workflow:
             file_inputs = self.pin_files(p.get('file_inputs', []))
             review_targets = self.pin_targets(s, p.get('review_targets', []))
             require(not {item['path'].casefold() for item in file_inputs} & {name.casefold() for name in claims}, 'immutable file inputs cannot overlap owned writes')
-            s['tasks'][key] = dict(role=p['role'], objective=p['objective'], revision=p.get('revision', uuid.uuid4().hex),
+            task = dict(role=p['role'], objective=p['objective'], revision=revision,
                 file_inputs=file_inputs, context_refs=p.get('context_refs', []), review_targets=review_targets,
                 criteria=p['criteria'], writes=claims, depends_on=deps, state='ready', independent_review=p.get('independent_review', False))
-            s['tasks'][key]['assignment_hash'] = assignment_hash(s['tasks'][key])
+            if retry is not None:
+                require(all(task[field] == old[field] for field in ('role', 'objective', 'criteria', 'depends_on', 'independent_review', 'context_refs'))
+                        and task['writes'].keys() == old['writes'].keys()
+                        and {item['path'] for item in file_inputs} == {item['path'] for item in old['file_inputs']}
+                        and review_targets == old['review_targets'], 'retry must preserve the existing task contract', '$.retry_of')
+                attempt = {field: old[field] for field in ('revision', 'assignment_hash', 'session_id', 'receipt_hash', 'evidence') if field in old}
+                task['rejected_attempts'] = [*old.get('rejected_attempts', []), dict(attempt, replaced_at=now)]
+            task['assignment_hash'] = assignment_hash(task)
+            s['tasks'][key] = task
             return {'id': key, 'state': 'ready'}
         if command == 'prepare':
             self.usable(s)
@@ -1545,7 +1917,7 @@ class Workflow:
             require(s.get('session_limit') is None or len(live) + pending < s['session_limit'], 'open session capacity exhausted')
             require(s['usage']['remaining'] > 20 or count == 0, 'caution: parallel work disabled')
             settings = self.settings(t['role'], p.get('effort'))
-            require(settings['model'] in s['models'] and settings['reasoning_effort'] in s['models'][settings['model']], 'exact model/effort unavailable; no fallback')
+            self.dispatch_model(s, settings)
             for name, expected in t['writes'].items():
                 require(digest(self.file(name)) == expected, 'file changed since assignment: ' + name)
             if t['role'] == 'verifier':
@@ -1564,7 +1936,11 @@ class Workflow:
                 context['current_context_manifest'] = {k: p['current_context'][k] for k in ('manifest_path', 'manifest_sha256')}
             context['project_instructions'] = str(self.root / 'AGENTS.md') if (self.root / 'AGENTS.md').is_file() else None
             prompt = self.catalog[t['role']]['developer_instructions'] + '\n' + json.dumps(context, ensure_ascii=False)
-            args = dict(task_name=p['id'], fork_turns='none', message=prompt, **settings)
+            name = p['id']
+            if t.get('rejected_attempts'):
+                revision_suffix = hashlib.sha256(t['revision'].encode('utf-8')).hexdigest()[:10]
+                name = f'{name[:46]}_retry_{revision_suffix}'
+            args = dict(task_name=name, fork_turns='none', message=prompt, **settings)
             t.update(state='prepared', prepared=args, dispatch_intent=uuid.uuid4().hex, dispatch_prepared_at=now)
             return {'tool': 'collaboration.spawn_agent', 'arguments': args, 'intent_id': t['dispatch_intent']}
         if command == 'record':
@@ -1573,7 +1949,7 @@ class Workflow:
             self.usable(s)
             self.check_inputs(s, p['id'], 'record')
             require(p.get('session_id') and p.get('receipt'), 'real tool receipt required')
-            require(not any(x.get('session_id') == p['session_id'] for x in s['tasks'].values()), 'session reused', '$.session_id')
+            require(not self.session_already_recorded(s, p['session_id']), 'session reused', '$.session_id')
             args = t.pop('prepared')
             t.update(state='running', session_id=p['session_id'], requested={k: args[k] for k in ('model', 'reasoning_effort')},
                 effective_model=p.get('effective_model'), effective_effort=p.get('effective_effort'),
@@ -1583,7 +1959,7 @@ class Workflow:
                 s['status'] = 'stopping'
             # A pre-spawn inventory cannot establish the child's current status.
             s['inventory']['at'] = 0
-            return {'state': t['state'], 'run_status': s['status'], 'effective_verified': bool(p.get('effective_model') and p.get('effective_effort'))}
+            return {'state': t['state'], 'run_status': s['status'], 'effective_verified': False}
         if command == 'dispatch-start':
             # Durable uncertainty BEFORE the caller invokes the native tool.
             # A crash on either side of that boundary never permits blind retry.
@@ -1608,8 +1984,8 @@ class Workflow:
                 require(self.dependency_accepted(s, dependency), 'dependency not accepted')
                 self.output_hashes(s, dependency, 'dispatch-start: dependency artifacts', s['tasks'][dependency]['output_hashes'])
             settings = self.settings(t['role'], t['prepared']['reasoning_effort'])
-            require(all(t['prepared'][key] == value for key, value in settings.items()) and
-                    settings['model'] in s['models'] and settings['reasoning_effort'] in s['models'][settings['model']], 'dispatch policy or exact capability changed')
+            require(all(t['prepared'][key] == value for key, value in settings.items()), 'dispatch policy changed')
+            self.dispatch_model(s, settings)
             require(s['usage']['remaining'] > 20 or count == 0, 'caution: parallel work disabled')
             for name, expected in t['writes'].items():
                 require(digest(self.file(name)) == expected, 'file changed before native dispatch: ' + name)
@@ -1624,6 +2000,20 @@ class Workflow:
             t['dispatch_failure'] = p['evidence']
             t['state'] = 'rejected' if p.get('certain_not_started') else 'uncertain'
             return {'state': t['state']}
+        if command == 'observe-effective':
+            task = s['tasks'][p['id']]
+            observation = p['observation']
+            live = self.live(s)
+            require(task.get('requested') and observation['session_id'] == task.get('session_id')
+                    and live.get(observation['session_id'], 'unknown') != 'unknown'
+                    and 'observation' in s['inventory'], 'fresh native inventory and exact session required')
+            require(not task.get('effective_observation') or task['effective_observation'] == observation,
+                    'observed effective setting cannot be replaced')
+            task['effective_observation'] = observation
+            matches = all(task['requested'][key] == observation[key] for key in ('model', 'reasoning_effort'))
+            if not matches and s['status'] == 'active':
+                s.update(status='stopping', stopped_at=now)
+            return {'effective_verified': matches, 'status': s['status']}
         if command == 'reconcile':
             t = s['tasks'][p['id']]
             require(t['state'] == 'uncertain' and p.get('evidence'), 'uncertain task and evidence required')
@@ -1638,7 +2028,7 @@ class Workflow:
                 require(p['session_id'] in observed and observed[p['session_id']] != 'unknown', 'late session must be freshly observed')
                 receipt = p['receipt']
                 require(type(receipt) is dict and any(receipt.get(key) == p['session_id'] for key in ('id', 'agent_id', 'session_id', 'task_name')), 'actual receipt identity must match observed session')
-                require(not any(x.get('session_id') == p['session_id'] for x in s['tasks'].values()), 'session reused')
+                require(not self.session_already_recorded(s, p['session_id']), 'session reused')
                 self.check_inputs(s, p['id'], 'reconcile')
                 args = t.pop('prepared')
                 t.update(state='running', session_id=p['session_id'], requested={k: args[k] for k in ('model', 'reasoning_effort')},
@@ -1661,6 +2051,7 @@ class Workflow:
                 # bytes or review. Preserve invalidation receipts but release
                 # this task's ownership; acceptance keeps every guard below.
                 t.update(state='rejected', evidence=p['evidence'])
+                t.pop('retained_output', None)
                 return {'state': t['state']}
             self.check_inputs(s, p['id'], 'finish')
             if t['role'] == 'verifier':
@@ -1689,42 +2080,13 @@ class Workflow:
             return {'action': 'SAVE_AND_STOP', 'writers': [t['session_id'] for t in s['tasks'].values() if t.get('session_id') and t['writes'] and t['state'] not in TERMINAL]}
         if command == 'snapshot':
             require(p.get('writers_quiescent') is True and p.get('next_action'), 'quiescent writers and next action required', '$.writers_quiescent')
-            names = set(p.get('files', [])) | {n for t in s['tasks'].values() for n in t['writes']}
-            checked = {n: self.file(n) for n in sorted(names)}
-            checkpoint_id = uuid.uuid4().hex
-            directory = self.internal('checkpoints', checkpoint_id)
-            directory.mkdir(parents=True)
-            write_json(directory / 'owner.json', {'owner': 'agent-workflow-v1-1', 'project': str(self.root)}, self.fault)
-            write_json(directory / 'state.json', s, self.fault)
-            files = {}
-            for name, path in checked.items():
-                before = digest(path)
-                if before is not None:
-                    dest = directory / 'files' / name
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(path, dest)
-                    require(digest(dest) == before and digest(path) == before, 'file changed during snapshot: ' + name)
-                files[name] = before
-            manifest = {'files': files, 'next_action': p['next_action'], 'state_hash': digest(directory / 'state.json')}
-            write_json(directory / 'manifest.json', manifest, self.fault)
-            with tempfile.TemporaryDirectory(prefix='restore-check-', dir=self.base) as temp:
-                restored = Path(temp)
-                for name, expected in files.items():
-                    if expected is not None:
-                        dest = restored / 'files' / name
-                        dest.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(directory / 'files' / name, dest)
-                    require(digest(restored / 'files' / name) == expected, 'restore verification failed')
-                shutil.copy2(directory / 'state.json', restored / 'state.json')
-                require(digest(restored / 'state.json') == manifest['state_hash'], 'state restore failed')
-            # Only promote after successful restore; leave the previous good copy intact.
-            previous = s.get('checkpoint')
-            s['checkpoint'] = {'id': checkpoint_id, 'verified': True, 'manifest_hash': digest(directory / 'manifest.json')}
-            self.verify_checkpoint(s, current=True)
-            if previous:
-                s['previous_checkpoint'] = previous
-            s['next_action'] = p['next_action']
-            return {'checkpoint': s['checkpoint'], 'files': len(files), 'restore_verified': True}
+            writers = {t['session_id'] for t in s['tasks'].values()
+                       if t.get('session_id') and t['writes'] and t['state'] not in TERMINAL}
+            if writers:
+                live = self.live(s)
+                require(all(live[writer] not in ACTIVE for writer in writers),
+                        'owned writers still running or unknown', '$.writers_quiescent')
+            return self.save_checkpoint(s, p.get('files', []), p['next_action'])
         if command == 'restore':
             directory, manifest = self.verify_checkpoint(s)
             dest = Path(p['destination']).resolve()
@@ -1743,7 +2105,7 @@ class Workflow:
         if command == 'halt':
             require(s['status'] == 'stopping', 'stop first')
             s['inventory'] = self.inventory(p)
-            require(not any(v in ACTIVE for v in self.live(s).values()), 'owned agents not observed stopped')
+            require(not self.active_children_at_closure(s), 'owned agents not observed stopped')
             require(p.get('owned_processes_stopped') is True and p.get('stop_evidence'), 'observed process-stop evidence required', '$.owned_processes_stopped')
             if p.get('degraded'):
                 require(p.get('reason') and p.get('next_action'), 'degraded recovery reason and next action required')
@@ -1760,18 +2122,27 @@ class Workflow:
                         'telemetry failure must belong to this run and precede stop')
                 s['usage_failure'] = failure
             s.update(status='halted', halted_at=now, stop_evidence=p['stop_evidence'])
+            s['halt_inventory'] = s['inventory']
             return {'status': 'halted', 'recovery_verified': not p.get('degraded', False)}
         if command == 'resume':
             require(s['status'] == 'halted', 'halted run and new continuation required')
             native = p.get('native_ui_resume') is True
             telemetry = p.get('usage_recovery') is True
+            resource = p.get('resource_recovery') is True
+            host_event = p.get('native_resume_event')
             direct = 'authorization' in p or 'interpretation' in p or 'source_message' in p
-            require(sum((native, telemetry, direct)) == 1,
-                    'choose exactly one telemetry recovery, native UI or direct user continuation basis')
-            if telemetry:
-                require('usage_failure' in s, 'recorded expired telemetry required for technical recovery')
+            require(sum((native, telemetry, resource, direct)) == 1,
+                    'choose exactly one usage recovery, native UI or direct user continuation basis')
+            require(host_event is None or native, 'host event requires native UI resume')
+            if telemetry or resource:
+                failure = s.get('usage_failure')
+                cause = 'rate_limit_wait' if resource else 'usage_receipt_expired'
+                require(failure and failure['diagnostic_code'] == cause, 'recorded matching usage stop required for recovery')
                 basis = s.get('authorization', s.get('native_binding'))
                 app = self.app_goal(p, basis, after=s['halted_at'])
+                if resource:
+                    require(can_wait_for_resources(s),
+                            'resource recovery requires continuously active goal authority')
                 # This restores existing authority; it never invents a user/UI event.
                 s['usage_recovery'] = dict(observation=app, failure=s['usage_failure'],
                                            stopped_at=s['stopped_at'], halted_at=s['halted_at'])
@@ -1780,12 +2151,17 @@ class Workflow:
                 basis = s['native_binding']
                 app = self.app_goal(p, basis, after=s['halted_at'])
                 prior = s.get('app_goal_observation', {})
-                require(prior.get('status') in {'paused', 'blocked'}
-                        and prior.get('observed_at', 0) > s['halted_at']
-                        and prior['observed_at'] < app['observed_at']
-                        and prior.get('source_id') != app['source_id'],
-                        'native resume requires an observed post-halt inactive goal before active')
-                transition = app.get('updated_at')
+                if host_event is not None:
+                    validate_host_resume(host_event, app)
+                    require(all(entry.get('host_event', {}).get('source_id') != host_event['source_id']
+                                for entry in s.get('native_resume_events', [])), 'native user event replay')
+                else:
+                    require(prior.get('status') in {'paused', 'blocked'}
+                            and prior.get('observed_at', 0) > s['halted_at']
+                            and prior['observed_at'] < app['observed_at']
+                            and prior.get('source_id') != app['source_id'],
+                            'native resume requires an observed post-halt inactive goal before active')
+                transition = (host_event if host_event is not None else app).get('updated_at')
                 boundary = max(s['halted_at'], s.get('stopped_at', 0))
                 require(type(transition) in (int, float) and transition > boundary
                         and transition <= app['observed_at'],
@@ -1796,35 +2172,59 @@ class Workflow:
             else:
                 require(p.get('native_ui_resume') is not False, 'native_ui_resume false is not a continuation')
                 event = self.authorization_event(p, s, {'explicit_goal_continuation'}, after=max(s['halted_at'], s.get('stopped_at', 0)), matching=True)
-                app = self.app_goal(p, event, after=s['halted_at'])
-            require(app['status'] == 'active', 'helper resume cannot substitute for app goal continuation')
+                app = self.authorized_goal(p, event, after=s['halted_at'])
+            require(app is None or app['status'] == 'active', 'helper resume cannot substitute for app goal continuation')
             require(s.get('usage', {}).get('at', 0) > s['halted_at'] and 0 <= now - s['usage']['at'] <= 300 and s['usage']['remaining'] > 20 and s['usage'].get('action') != 'SAVE_AND_STOP' and now < s['usage'].get('next_check_at', 0), 'fresh post-halt usage required')
-            self.verify_checkpoint(s, current=True)
+            checkpoint_directory, manifest = self.verify_checkpoint(s, current=True)
             require(s.get('inventory', {}).get('at', 0) > s['halted_at'], 'fresh post-halt inventory required')
-            require(not any(v in ACTIVE for v in self.live(s).values()), 'live children before resume')
+            children = self.children_at_resume(s, checkpoint_directory)
+            require(not any(v in ACTIVE for v in children.values()), 'live children before resume')
+            retain = set(p.get('retain_completed_producers', []))
+            checkpoint_tasks = read_json(checkpoint_directory / 'state.json')['tasks'] if retain else {}
+            for key in retain:
+                task = s['tasks'].get(key, {})
+                pinned = checkpoint_tasks.get(key, {})
+                require(task.get('state') == 'running' and task.get('independent_review')
+                        and task.get('writes') and children.get(task.get('session_id')) == 'done'
+                        and all(task.get(field) == pinned.get(field) for field in ('revision', 'session_id', 'receipt_hash', 'assignment_hash'))
+                        and all(name in manifest['files'] for name in task['writes']),
+                        'retained producer must have completed and match the checkpoint', '$.retain_completed_producers')
             # Old sessions/results are never resumed implicitly.
-            for task in s['tasks'].values():
-                if task['state'] not in TERMINAL:
+            for key, task in s['tasks'].items():
+                if key in retain:
+                    task['retained_output'] = True
+                    task['output_hashes'] = {name: manifest['files'][name] for name in task['writes']}
+                elif task['state'] not in TERMINAL | {'ready'}:
                     task['state'] = 'rejected'
                     task.pop('prepared', None)
+                    task.pop('retained_output', None)
             s.update(status='active', app_goal_observation=app)
             if native:
                 s.pop('usage_recovery', None)
-                s.setdefault('native_resume_events', []).append(dict(observation=app, prior_observation=prior,
-                                                                      halted_at=s['halted_at']))
-            elif not telemetry:
+                evidence = {'host_event': host_event} if host_event is not None else {'prior_observation': prior}
+                s.setdefault('native_resume_events', []).append(dict(observation=app, halted_at=s['halted_at'], **evidence))
+            elif not (telemetry or resource):
                 s.pop('usage_recovery', None)
                 s['authorization'] = event
                 s.pop('native_binding', None)
                 self.remember_authorization(s, event, p['interpretation'], p['source_message'])
             s.pop('recovery_error', None)
-            return {'status': 'active', 'basis': 'usage_recovery' if telemetry else 'native_ui_transition' if native else 'user_message',
+            result_basis = ('resource_recovery' if resource else 'usage_recovery' if telemetry else
+                            'native_ui_transition' if native else 'user_message')
+            return {'status': 'active', 'basis': result_basis,
                     'next_action': s.get('next_action')}
         if command in {'compact', 'complete'}:
             require(all(t['state'] in TERMINAL for t in s['tasks'].values()), 'unfinished tasks remain')
-            require(not any(v in ACTIVE for v in self.live(s).values()), 'active children remain')
-            self.verify_checkpoint(s, current=True)
+            require(not self.active_children_at_closure(s), 'active children remain')
+            directory, manifest = self.verify_checkpoint(s, current=True)
+            delivery = self.delivery(s)
+            archive = {}
             if command == 'compact':
+                require('orchestration_plan' not in s or s['status'] == 'complete',
+                        'complete the planned run before archiving its task evidence')
+                saved = read_json(directory / 'state.json')
+                if s['tasks'] and any(s.get(key) != saved.get(key) for key in ('tasks', 'invalidations', 'status')):
+                    archive = self.save_checkpoint(s, manifest['files'], s['next_action'], manifest['files'])
                 s['tasks'] = {}
                 # The verified checkpoint above retains both task records and
                 # their invalidation receipts. Current state must not retain
@@ -1833,11 +2233,9 @@ class Workflow:
             else:
                 require(s['status'] == 'active', 'only active run can complete')
                 s.update(status='complete', completed_at=now)
-            return {'status': s['status'], 'tasks': len(s['tasks'])}
-        if command == 'status':
-            return {'status': s['status'], 'objective': s.get('objective'), 'tasks': {k: t['state'] for k, t in s['tasks'].items()},
-                    'app_goal_observation': s.get('app_goal_observation'),
-                    'usage': s.get('usage'), 'checkpoint': s.get('checkpoint'), 'next_action': s.get('next_action')}
+                s['next_action'] = 'Restore or inspect the completed delivery.'
+                archive = self.save_checkpoint(s, manifest['files'], s['next_action'], manifest['files'])
+            return {'status': s['status'], 'tasks': len(s['tasks']), 'delivery': delivery, **archive}
         raise Error('unknown command')
 
     def settings(self, role, effort):

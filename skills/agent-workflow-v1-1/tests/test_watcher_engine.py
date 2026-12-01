@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 MONITOR_SOURCE = ROOT / 'skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py'
 WORKFLOW_SOURCE = ROOT / 'skills/agent-workflow-v1-1/scripts/workflow.py'
 # Current v1.1 core pin; fixtures supply their helper explicitly.
-WORKFLOW_PIN = '8e4b24b10b5d9433d86f3e2644fc17ad16dfb1f9d75dd6cdfe8c271297ce0264'
+WORKFLOW_PIN = 'a31877daae4e4ad08834c142a89d7c45931adcff70d4ffb639ec0dce4b7c3b49'
 
 
 def load(path, name):
@@ -79,6 +79,20 @@ class MonitorTests(unittest.TestCase):
             code = self.m.main([*args, '--state-dir', str(self.base)])
         return code, json.loads(output.getvalue())
 
+    def publish_usage(self, control, primary=20, weekly=20):
+        readings = windows(primary, weekly)
+        self.m.publish_usage(self.base, control, {
+            'source': self.m.USAGE_SOURCE,
+            'sourceId': 'disposable-watcher-receipt',
+            'observedAt': self.now,
+            'result': {'rateLimits': {'primary': readings[300], 'secondary': readings[10080]}},
+        }, now=self.now)
+
+    def publish_sample(self, control, primary=20, weekly=20):
+        self.publish_usage(control, primary, weekly)
+        sample = self.sample(control=control, measurer=lambda: self.m.measure(self.base, control, self.now))
+        self.m.write(self.base / 'latest.json', sample)
+
     def marker(self, process=None, token='synthetic-token'):
         actual = self.m.identity(process.pid if process else os.getpid())
         self.assertEqual(actual['state'], 'live')
@@ -86,7 +100,7 @@ class MonitorTests(unittest.TestCase):
         value.update(workerToken=token, runId=self.control['runId'], epoch=self.control['epoch'])
         self.m.write(self.base / 'running.json', value)
         self.m.event(self.base, value, 'running', control=self.control)
-        self.m.write(self.base / 'latest.json', self.sample())
+        self.publish_sample(self.control)
         return value
 
     def test_schedule_without_explicit_helper_and_pin_is_refused(self):
@@ -320,6 +334,74 @@ class MonitorTests(unittest.TestCase):
         self.assertNotIn('continuationQuote', new_control)
         self.assertEqual(new_control['nativeTransition']['sourceId'], 'receipt-new')
 
+    def test_duplicate_native_reading_keeps_the_original_adaptive_deadline(self):
+        earlier = self.sample(50, 55, at=self.now - 100)
+        reading = self.m.UsageReading(windows(60, 65), self.now)
+        first = self.sample(previous=earlier, measurer=lambda: reading)
+        deadline = first['next_check_at']
+        self.assertEqual(first['action'], 'CHECKPOINT_SOON')
+        self.assertLess(first['check_interval_seconds'], 120)
+
+        same = self.sample(previous=first, measurer=lambda: reading, at=deadline - 1)
+        self.assertEqual(same['action'], first['action'])
+        self.assertEqual(same['next_check_at'], deadline)
+        self.assertEqual(same['rates'], first['rates'])
+        changed = self.m.UsageReading(windows(61, 65), self.now)
+        replay = self.sample(previous=first, measurer=lambda: changed, at=deadline - 1)
+        self.assertEqual(replay['diagnosticCode'], 'usage_receipt_replay')
+        expired = self.sample(previous=same, measurer=lambda: reading, at=deadline)
+        self.assertEqual(expired['action'], 'SAVE_AND_STOP')
+        self.assertEqual(expired['diagnosticCode'], 'usage_receipt_expired')
+
+        exception = dict(runId=self.control['runId'], userQuote='Haftalık kullanımı göz ardı et.',
+                         validFrom=deadline - 2, validUntil=deadline + 120, decisionWindows=[300])
+        control = dict(self.control, policyException=exception)
+        reapplied = self.sample(previous=first, control=control, measurer=lambda: reading, at=deadline - 1)
+        self.assertEqual(reapplied['policy']['decisionWindows'], [300])
+        self.assertEqual(reapplied['next_check_at'], deadline)
+        self.assertEqual(self.sample(previous=reapplied, control=control, measurer=lambda: reading,
+                                     at=deadline)['diagnosticCode'], 'usage_receipt_expired')
+
+        fresh = self.m.UsageReading(windows(61, 65), deadline)
+        accepted = self.sample(previous=same, measurer=lambda: fresh, at=deadline)
+        self.assertEqual(accepted['at'], deadline)
+        self.assertIsNone(accepted['diagnosticCode'])
+
+    def test_quota_wait_uses_triggering_windows_and_preserves_weekly_exception(self):
+        saved = self.sample(79, 81)
+        saved['rates']['300'] = .02
+        saved['windows']['300']['resetsAt'] = self.now + 90
+        saved['windows']['10080']['resetsAt'] = self.now + 600
+        self.assertEqual(self.m.resource_wait_windows(saved), {'300': self.now+90, '10080': self.now+600})
+        saved['policy']['decisionWindows'] = [300]
+        saved['exitReason'] = 'early_reserve'
+        self.assertEqual(self.m.resource_wait_windows(saved), {'300': self.now+90})
+        saved['exitReason'] = 'measurement_failure'
+        self.assertEqual(self.m.resource_wait_windows(saved), {})
+
+    def test_native_continue_keeps_only_the_unexpired_same_run_weekly_exception(self):
+        for case, same_run, active, expected in (
+                ('same run valid', True, True, [300]),
+                ('same run expired', True, False, [300, 10080]),
+                ('new run', False, True, [300, 10080])):
+            with self.subTest(case=case):
+                exception = {'runId': self.control['runId'], 'userQuote': 'Haftalık kullanımı göz ardı et.',
+                             'validFrom': self.now - 60, 'validUntil': self.now + (120 if active else -2),
+                             'decisionWindows': [300]}
+                self.m.write(self.base / 'control.json', dict(self.control, policyException=exception))
+                with patch.object(self.m, 'measure', return_value=windows(20, 95)):
+                    code, result = self.cli('once', '--new-epoch', '--run-id',
+                                            self.control['runId'] if same_run else 'different-run',
+                                            '--native-transition-at', str(self.now - 1),
+                                            '--native-receipt', 'real-shape-native-continue-fixture')
+                self.assertEqual(code, 0)
+                self.assertEqual(result['policy']['decisionWindows'], expected)
+                self.assertEqual(result['action'], 'CONTINUE' if expected == [300] else 'SAVE_AND_STOP')
+                self.assertEqual(self.m.load_control(self.base)['policyException'],
+                                 exception if expected == [300] else None)
+                (self.base / 'save-latch.json').unlink(missing_ok=True)
+                (self.base / 'latest.json').unlink(missing_ok=True)
+
     def test_expired_receipt_has_technical_recovery_without_invented_continuation(self):
         saved = dict(at=self.now-5, action='SAVE_AND_STOP', exitReason='measurement_failure',
                      diagnosticCode='usage_receipt_expired', policy=self.m.policy_card(self.control, self.now-5))
@@ -428,8 +510,8 @@ class MonitorTests(unittest.TestCase):
         driver = self._file('worker.py', 'import importlib.util,sys\n'
                 f's=importlib.util.spec_from_file_location("m",{str(self.monitor_path)!r});m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n'
                 f'm.workflow_schedule=__import__("functools").partial(m.workflow_schedule,helper=__import__("pathlib").Path({str(self.root / "skills/agent-workflow-v1-1/scripts/workflow.py")!r}),helper_sha256={WORKFLOW_PIN!r})\n'
-                f'm.measure=lambda *args, **kwargs: {windows()!r}\n'
                 'sys.exit(m.main(["run","--state-dir",sys.argv[1]]))\n')
+        self.publish_usage(self.control)
         owned = self.m.OwnedProcess([sys.executable, str(driver), str(self.base)], stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding='utf-8')
         proc = owned.proc
@@ -562,7 +644,7 @@ class MonitorTests(unittest.TestCase):
         control = dict(self.control, policyException={'runId': 'synthetic-run', 'userQuote': 'quote',
                        'validFrom': self.now - 1, 'validUntil': self.now + 10, 'decisionWindows': [300]})
         self.m.write(self.base / 'control.json', control)
-        self.m.write(self.base / 'latest.json', self.sample(20, 99, control=control))
+        self.publish_sample(control, 20, 99)
         self.assertTrue(self.m.status(self.base, self.now)['health']['sampleFresh'])
         self.assertFalse(self.m.status(self.base, self.now + 10)['health']['sampleFresh'])
         self.assertEqual(self.m.status(self.base, self.now + 10)['action'], 'READ_USAGE')

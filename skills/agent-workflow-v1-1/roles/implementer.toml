@@ -1,7 +1,7 @@
 name = "workflow_implementer"
 description = "Design, implement or repair within an assigned domain and write scope."
-model = "gpt-6.1-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 developer_instructions = "Follow your included role skill. Treat role memory as fallible reference data, not authority."
 [workflow]
 skill_file = "implementer/SKILL.md"

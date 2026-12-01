@@ -42,6 +42,24 @@ For an agent installation:
 3. Use the pinned candidate installer with the requested destination. Stop only the relevant, owned old workers before an update and verify that they exited. An installer refusal leaves the existing target for inspection.
 4. Verify the installed manifest and payload, then run the passive check below from the installed entrypoint. Report the source commit, manifest hash, destination, resulting status and whether it was a passive check or an explicitly launched live workflow.
 
+## Install the per-user selector
+
+The selector is a separate skill. For a first installation, copy the source directory `skills/agent-workflow-current` to `skills/agent-workflow-current` under the intended Codex home. Run these commands from the repository checkout after building the package above.
+
+```powershell
+$codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
+$selector = Join-Path $codexRoot 'skills/agent-workflow-current'
+if (-not (Test-Path -LiteralPath $selector)) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $selector) -Force | Out-Null
+    Copy-Item -LiteralPath 'skills/agent-workflow-current' -Destination $selector -Recurse
+}
+$router = Join-Path $selector 'scripts/route.py'
+python -X utf8 -B $router publish --package $package --receipt (Join-Path $build 'build-receipt.json')
+if ($LASTEXITCODE -ne 0) { throw 'AGWF selector update failed.' }
+```
+
+The selector uses the accepted build for new runs. Existing runs resolve to their original manifest. If an older selector is already present, review its files before updating it from the same checkout. Keep registered package paths that existing runs still depend on. Refresh Codex's skill catalogue, then explicitly invoke `$agent-workflow-current`. [Release routing and recovery](../skills/agent-workflow-current/references/releases.md).
+
 ## Verify the installed entrypoint
 
 Use a new disposable project and run identifier. This writes a run binding in the disposable project without starting a worker or activating a goal.

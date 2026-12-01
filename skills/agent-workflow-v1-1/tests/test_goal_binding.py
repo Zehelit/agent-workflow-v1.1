@@ -32,13 +32,28 @@ class GoalBindingTests(unittest.TestCase):
         return dict(native_binding=binding, app_goal_observation=observation, objective='deliver',
                     interpretation='Main binds only the existing objective.',
                     procedural_check='Main checked current goal context and newer human restrictions.',
-                    models={'gpt-6.1-sol': ['high']}, slot_limit=4, inventory=[], observed_at=self.now)
+                    models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=self.now)
 
     def call(self, command, **p):
         return self.engine.execute(command, p)
 
     def bind(self):
         return self.call('bind-active-goal', **self.payload())
+
+    def test_coordinator_root_keeps_evidence_and_does_not_consume_child_capacity(self):
+        root = {'id': '/root', 'status': 'running'}
+        self.reject('bind-active-goal', dict(self.payload(), inventory=[root, {'id': '/root/child', 'status': 'running'}]))
+        self.call('bind-active-goal', **dict(self.payload(), slot_limit=2, inventory=[root]))
+        self.usage()
+        self.call('inventory', inventory=[root], observed_at=self.now, observation={
+            'source_kind': 'collaboration.list_agents', 'source_id': 'native-inventory',
+            'receipt': {'agents': [{'agent_name': '/root', 'agent_status': 'running'}]},
+        })
+        self.call('task', id='work', role='implementer', objective='deliver', criteria=['done'])
+        self.assertNotIn('no_available_slot', self.call('status')['readiness']['blockers'])
+        prepared = self.call('prepare', id='work')
+        self.assertEqual(self.call('dispatch-start', id='work', intent_id=prepared['intent_id'])['state'], 'uncertain')
+        self.assertEqual(m.read_json(self.engine.path)['inventory']['items'], [root])
 
     def usage(self):
         return self.call('usage', observed_at=self.now, rateLimits={
@@ -91,7 +106,7 @@ class GoalBindingTests(unittest.TestCase):
                         self.bind()
                     else:
                         self.call('activate', objective='deliver', **self.human('explicit_task_authorization'),
-                                  models={'gpt-6.1-sol':['high']}, slot_limit=4, inventory=[], observed_at=self.now)
+                                  models={'gpt-6.2-sol': ['medium', 'xhigh'], 'gpt-6.2-astra': ['medium']}, slot_limit=4, inventory=[], observed_at=self.now)
                     self.usage()
                     self.call('task', id='pending', role='implementer', objective='deliver', criteria=['done'])
                     self.now += 1
@@ -159,7 +174,7 @@ class GoalBindingTests(unittest.TestCase):
                 input_bytes = source.read_bytes()
                 common = [*python, str(entry), '--manifest', str(package / 'manifest.json'),
                     '--manifest-sha256', pin, '--version', '1.1', '--project', str(self.root), '--run-id', run]
-                initialized = subprocess.run([*common, 'workflow', 'status'],
+                initialized = subprocess.run([*common, 'workflow', 'validate'],
                     capture_output=True, text=True, timeout=15)
                 self.assertEqual(initialized.returncode, 0, initialized.stderr)
                 # Supply fresh synthetic usage, as in the lifecycle fixtures;
@@ -258,7 +273,8 @@ class GoalBindingTests(unittest.TestCase):
 
     def test_refresh_rechecks_creation_objective_and_never_resumes_stop(self):
         self.bind(); self.usage(); self.now += 61
-        self.reject('task', dict(id='stale', role='implementer', objective='deliver', criteria=['done']))
+        self.call('task', id='stale', role='implementer', objective='deliver', criteria=['done'])
+        self.reject('prepare', dict(id='stale'))
         for field, value in [('objective', 'broader'), ('goal_created_at', 101), ('thread_id', 'other')]:
             p = self.payload()['app_goal_observation']; p[field] = value
             self.reject('app-goal', dict(app_goal_observation=p))
@@ -273,16 +289,17 @@ class GoalBindingTests(unittest.TestCase):
 
     def test_usage_uncertainty_and_inventory_gates_still_apply(self):
         self.bind()
-        self.reject('task', dict(id='work', role='implementer', objective='deliver', criteria=['done']))
-        self.usage()
         self.call('task', id='work', role='implementer', objective='deliver', criteria=['done'])
+        self.reject('prepare', dict(id='work'))
+        self.usage()
         self.now += 61
         self.call('app-goal', app_goal_observation=self.payload()['app_goal_observation'])
         self.reject('prepare', dict(id='work'))
         self.call('inventory', inventory=[], observed_at=self.now)
         self.call('prepare', id='work')
         self.call('dispatch_failed', id='work', evidence='unknown outcome', certain_not_started=False)
-        self.reject('task', dict(id='uncertain', role='implementer', objective='deliver', criteria=['done']))
+        self.call('task', id='uncertain', role='implementer', objective='deliver', criteria=['done'])
+        self.reject('prepare', dict(id='uncertain'))
 
     def test_stop_halt_accepts_new_human_continuation_once_and_keeps_native_history(self):
         self.bind(); self.usage()
@@ -343,6 +360,32 @@ class GoalBindingTests(unittest.TestCase):
         self.call('resume', native_ui_resume=True, app_goal_observation=observation)
         self.assertEqual(len(m.read_json(self.engine.path)['native_resume_events']), 2)
 
+    def test_delayed_pause_cannot_stop_a_resumed_goal(self):
+        self.bind()
+        self.usage()
+        self.halt()
+        self.now += 1
+        pause = self.payload()['app_goal_observation']
+        pause.update(status='paused', source_id='pause-before-continue', updated_at=self.now)
+        self.call('app-goal', app_goal_observation=pause)
+        self.now += 1
+        self.usage()
+        self.call('inventory', inventory=[], observed_at=self.now)
+        active = self.payload()['app_goal_observation']
+        active.update(source_id='valid-card-continue', updated_at=self.now)
+        self.assertEqual(self.call('resume', native_ui_resume=True,
+                                   app_goal_observation=active)['status'], 'active')
+        self.now += 1
+        self.reject('app-goal', {'app_goal_observation': pause})
+        self.reject('app-goal', {'app_goal_observation': dict(
+            pause, source_id='late-delivery', observed_at=self.now)})
+        self.assertEqual(self.call('status')['status'], 'active')
+        self.assertEqual(self.call('app-goal', app_goal_observation=dict(
+            active, source_id='new-active-observation', observed_at=self.now))['status'], 'active')
+        self.assertEqual(self.call('app-goal', app_goal_observation=dict(
+            pause, source_id='new-pause', observed_at=self.now, updated_at=self.now)),
+            {'status': 'stopping', 'app_goal_status': 'paused'})
+
     def test_native_resume_requires_new_transition_and_all_recovery_gates(self):
         self.bind(); self.usage(); self.halt()
         self.now += 2
@@ -367,6 +410,49 @@ class GoalBindingTests(unittest.TestCase):
         observation.update(observed_at=self.now, updated_at=self.now)
         self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
         self.call('resume', native_ui_resume=True, app_goal_observation=observation)
+
+    def test_host_continue_event_does_not_require_an_intermediate_inactive_read(self):
+        self.bind(); self.usage(); self.halt()
+        self.now += 2
+        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+        observation = self.payload()['app_goal_observation']
+        observation.update(source_id='actual-active-observation', updated_at=self.now)
+        host = {key: observation[key] for key in ('goal_id', 'thread_id', 'goal_created_at', 'updated_at')}
+        host.update(source_id='native-user-turn-1', source_kind='user_goal')
+        payload = dict(native_ui_resume=True, app_goal_observation=observation, native_resume_event=host)
+        for key, value in (('source_kind', 'goal'), ('goal_id', 'another'),
+                           ('source_id', observation['source_id']), ('updated_at', self.now-2)):
+            self.reject('resume', {**payload, 'native_resume_event': {**host, key: value}})
+        self.assertEqual(self.call('resume', **payload)['basis'], 'native_ui_transition')
+        state = m.read_json(self.engine.path)
+        self.assertEqual(state['native_resume_events'][-1]['host_event'], host)
+        self.assertEqual(state['authorization_events'], [])
+        self.halt(); self.now += 2
+        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+        self.reject('resume', {**payload, 'app_goal_observation': {**observation, 'observed_at': self.now,
+                    'updated_at': self.now}, 'native_resume_event': {**host, 'updated_at': self.now}})
+
+    def test_host_card_observation_can_advance_within_the_same_native_turn(self):
+        self.bind(); self.usage(); self.halt()
+        halted = m.read_json(self.engine.path)['halted_at']
+        self.now += 3
+        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+        observation = self.payload()['app_goal_observation']
+        observation.update(source_id='later-native-observation', updated_at=self.now, observed_turn_id='card-turn')
+        host = {key: observation[key] for key in ('goal_id', 'thread_id', 'goal_created_at')}
+        host.update(source_id='actual-card-event', source_kind='user_goal', turn_id='card-turn', updated_at=self.now-1)
+        payload = dict(native_ui_resume=True, app_goal_observation=observation, native_resume_event=host)
+        for changed in ({'turn_id': 'another-turn'}, {'updated_at': self.now+1}, {'updated_at': halted}):
+            self.reject('resume', {**payload, 'native_resume_event': {**host, **changed}})
+        self.reject('resume', {**payload, 'native_resume_event': {k: v for k, v in host.items() if k != 'turn_id'}})
+        self.assertEqual(self.call('resume', **payload)['basis'], 'native_ui_transition')
+        entry = m.read_json(self.engine.path)['native_resume_events'][-1]
+        self.assertEqual(entry['host_event']['updated_at'], self.now - 1)
+        self.assertEqual(entry['observation']['updated_at'], self.now)
+        self.halt(); self.now += 3
+        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+        self.reject('resume', {**payload, 'app_goal_observation': {
+            **observation, 'source_id': 'fresh-read-only', 'observed_at': self.now, 'updated_at': self.now}})
 
     def telemetry_halt(self, diagnostic='usage_receipt_expired'):
         self.bind(); self.usage()
@@ -396,6 +482,19 @@ class GoalBindingTests(unittest.TestCase):
         self.bind(); self.usage(); self.halt()
         self.now += 1; self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
         self.reject('resume', dict(usage_recovery=True,
+                                  app_goal_observation=self.payload()['app_goal_observation']))
+
+    def test_resource_wait_does_not_resume_an_explicitly_stopped_goal(self):
+        self.bind(); self.usage(); self.now += 1
+        stop = self.human('explicit_stop'); stop.pop('app_goal_observation')
+        self.call('observe-authorization', **stop)
+        self.call('snapshot', writers_quiescent=True, next_action='preserved work')
+        self.call('halt', inventory=[], observed_at=self.now, owned_processes_stopped=True,
+                  stop_evidence='test worker exited', usage_failure=dict(at=self.now, run_id='run-a',
+                      epoch='quota-epoch', diagnostic_code='rate_limit_wait', exit_reason='early_reserve'))
+        self.now += 2
+        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+        self.reject('resume', dict(resource_recovery=True,
                                   app_goal_observation=self.payload()['app_goal_observation']))
 
     def test_expired_telemetry_recovery_still_requires_all_recovery_checks(self):

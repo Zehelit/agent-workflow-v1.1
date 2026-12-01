@@ -4,6 +4,13 @@ The stdlib helper validates commands passing through `Workflow.execute` and `Wor
 
 State uses integer `schema_version: 2`. Unversioned, legacy, future and malformed state is rejected before mutation. There is no legacy migration/import utility. Start a new AGWF run with current typed authorization. Checkpoint snapshot and restore remain supported; historical evidence never authorizes work. Fault-injection tests use disposable fixture copies only.
 
+Use `workflow activate` without `app_goal_observation` for directly authorized Goal-less work. Set `authorization.goal_id` to null, supply the absolute `authorization.project`, and bind to the current thread and run. Resume after halt with a fresh typed continuation in the same scope. Existing Goal-bound records retain their original structure and package pin. `workflow status` reads state without initializing it or renewing the watcher.
+
+- `plan` accepts `plan: {reason, assignments}`. Each task-keyed assignment has `role`, `reason`, `depends_on` and `independent_review`. For a main-only task, use an empty assignments object and record the reason.
+- `capabilities` accepts `observation: {source_kind: "model/list", source_id, at, receipt}` from a new native model listing. Use the reported reasoning efforts and refresh child slots separately with `inventory`.
+- `observe-effective` takes `id` and `observation: {source_kind: "native_session_metadata", source_id, session_id, model, reasoning_effort}`. Use an actual same-session observation and fresh native inventory. Legacy caller fields may identify a mismatch, but do not certify observed settings.
+- `recover-watcher --usage-input USAGE.json` is candidate-only. It needs an active authorized run, verified old worker absence, a newer native receipt, and a matching healthy new epoch. Quota and explicit stop latches retain their normal continuation rules.
+
 ## JSON and error policy
 
 State files, `--input` files, stdin, checkpoint metadata and installer ownership JSON use the same strict parser. Duplicate keys are rejected at any depth, even when both values agree. `NaN`, `Infinity`, `-Infinity` and finite-looking literals that overflow to infinity (for example `1e999`) are rejected. Input files accept UTF-8 with an optional BOM. JSON root values must be objects for commands. Empty stdin supplies `{}`; it succeeds only where the command contract permits it. `write_json` validates and serializes with `allow_nan=False` before creating a directory or temporary file.
@@ -69,7 +76,7 @@ Required/optional lists are exhaustive. Where no optional field is listed, the p
 | `usage` | None | `observed_at`: timestamp; `rateLimits`: rate_limits?; omission denotes unavailable measurement |
 | `usage-due` | None | `substantial_work`: bool, false |
 | `inventory` | `inventory`: inventory; `observed_at`: timestamp | None |
-| `task` | `id`: task_id; `role`: text; `objective`: text; `criteria`: criteria | `file_inputs`: file_inputs, []; `context_refs`: strings, []; `review_targets`: review_targets, []; `revision`: text, generated UUID when absent; `writes`: strings, []; `depends_on`: task_ids, []; `independent_review`: bool, false |
+| `task` | `id`: task_id; `role`: text; `objective`: text; `criteria`: criteria | `file_inputs`: file_inputs, []; `context_refs`: strings, []; `review_targets`: review_targets, []; `revision`: text, generated UUID when absent; `writes`: strings, []; `depends_on`: task_ids, []; `independent_review`: bool, false; `retry_of`: the current rejected revision |
 | `prepare` | `id`: task_id | `effort`: text; absent uses role default; `current_context`: context_pin for the N06 protocol |
 | `record` | `id`: task_id; `submitted_arguments`: arguments; `session_id`: text; `receipt`: receipt | `effective_model`, `effective_effort`: text?; absent/null means unverified |
 | `dispatch_failed` | `id`: task_id; `evidence`: text | `certain_not_started`: bool, false; omission/false means uncertain, never certain |
@@ -80,12 +87,16 @@ Required/optional lists are exhaustive. Where no optional field is listed, the p
 | `snapshot` | `writers_quiescent`: bool; `next_action`: text | `files`: strings, []; requires true |
 | `restore` | `destination`: text | Must be a new destination outside project |
 | `halt` | `inventory`: inventory; `observed_at`: timestamp; `owned_processes_stopped`: bool; `stop_evidence`: text | `degraded`: bool, false; `reason`, `next_action`: text, both required when degraded is true; process flag requires true |
-| `resume` | `authorization`: authorization; `interpretation`: string; `source_message`: source; `app_goal_observation`: app_goal | None; matching post-halt continuation, fresh usage/inventory and current verified checkpoint required |
+| `resume` | `app_goal_observation`: app_goal | Choose one: `authorization` + `interpretation` + `source_message`; `native_ui_resume: true` with a stored inactive observation or `native_resume_event`; `usage_recovery: true` for expired telemetry; `resource_recovery: true` for a native-bound quota wait. Fresh usage/inventory and current verified checkpoint required. |
 | `compact` | None | None; accepted/rejected terminal tasks, no active children and current verified checkpoint required |
 | `complete` | None | None; compact's guards plus active run required |
 | `status` | None | None; existing activated state required |
 
 All path claims remain exact project-relative files under the existing Windows alias, boundary and symlink protections. Role names and effort strings retain the existing role catalogue and availability checks. Empty writes support read-only verifier/coordinator roles. Unknown task references fail; no implicit task creation occurs. `accepted: false` rejects quiescent work and `accepted: true` accepts it only after applicable review guards pass.
+
+Resume can use a verified stopping checkpoint to identify an exact completed or stopped dispatch that the fresh native inventory omits. An explicit current status takes precedence. Resuming releases unfinished attempts as rejected. Use `task` with the same planned task ID and `retry_of` to create a new revision with the original assignment and current file pins. The prior native receipt remains in the rejected attempt history. Dispatch and independent review still require their own evidence.
+
+The halt inventory is kept separately from subsequent observations. To retain a completed producer's delivery on resume, list its task ID in `retain_completed_producers`. The producer must have a terminal `done` observation, require independent review, and match the exact session, revision and output paths in the verified checkpoint. The producer remains pending until an independent verifier accepts its checkpoint-pinned output.
 
 ## Raw usage lifecycle
 

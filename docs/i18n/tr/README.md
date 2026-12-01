@@ -78,6 +78,12 @@ Bu metin örnek çağrıdır. Gerçek başlangıç taze kullanım gözlemi ve uy
 
 <a name="technical-guides"></a>
 
+## Sürüm seçimi ve devam
+
+Seçici kuruluysa güncel onaylı paket için `$agent-workflow-current` çağırın. Mevcut koşumlar kendi paketlerine bağlı kalır. `SAVE_AND_STOP`, doğrulanmış checkpoint’i korur ve aktif turun normal kapanmasını sağlar. Otomatik Goal devamı açık seçim gerektirir ve paylaşılan App Server ile kontrollü sınandı. Standart masaüstü açılışında canlı devamın kabulü açık.
+
+[Sürüm seçimi](../../../docs/installation.md#install-the-per-user-selector) · [Otomatik devam](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Teknik rehberler
 
 | Rehber | Konu |

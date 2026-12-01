@@ -78,6 +78,12 @@ Este es un ejemplo de invocación. El arranque real requiere un recibo reciente 
 
 <a name="technical-guides"></a>
 
+## Selección de versión y continuación
+
+Con el selector instalado, invoca `$agent-workflow-current` para usar el paquete aprobado actual. Cada ejecución existente conserva su compilación fijada. `SAVE_AND_STOP` conserva un punto de control verificado y permite que termine el turno activo. La continuación automática de Goal es opcional y se probó de forma controlada con un App Server compartido. Queda por verificar en vivo con el inicio normal de la aplicación de escritorio.
+
+[Selección de versión](../../../docs/installation.md#install-the-per-user-selector) · [Continuación automática](../../../skills/agent-workflow-v1-1/references/account-wake-controls.md)
+
 ## Guías técnicas
 
 | Guía | Para qué sirve |

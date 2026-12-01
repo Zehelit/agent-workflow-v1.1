@@ -38,10 +38,10 @@ class PolicyTests(unittest.TestCase):
         package = self.root / 'package'
         shutil.copytree(m.PACKAGE / 'roles', package / 'roles')
         path = package / 'roles' / 'architect.toml'
-        path.write_text(path.read_text(encoding='utf-8').replace('gpt-6.1-sol', 'gpt-6-astra'), encoding='utf-8')
+        path.write_text(path.read_text(encoding='utf-8').replace('gpt-6.2-sol', 'gpt-6.2-astra'), encoding='utf-8')
         with patch.object(m, 'PACKAGE', package):
-            self.assertEqual(m.roles(self.root / 'home')['architect']['model'], 'gpt-6-astra')
-            path.write_text(path.read_text(encoding='utf-8').replace('gpt-6-astra', 'gpt-6-luna'), encoding='utf-8')
+            self.assertEqual(m.roles(self.root / 'home')['architect']['model'], 'gpt-6.2-astra')
+            path.write_text(path.read_text(encoding='utf-8').replace('gpt-6.2-astra', 'gpt-6-luna'), encoding='utf-8')
             with self.assertRaises(m.Error): m.roles(self.root / 'home')
 
     def test_limit_role_is_terra_medium_and_rejects_catalog_tampering(self):
@@ -54,14 +54,14 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(engine.settings('limit_watcher', 'medium')['reasoning_effort'], 'medium')
         with self.assertRaises(m.Error): engine.settings('limit_watcher', 'high')
         with self.assertRaises(m.Error): engine.settings('limit_watcher', 'low')
-        engine.catalog['limit_watcher']['model'] = 'gpt-6.1-sol'
+        engine.catalog['limit_watcher']['model'] = 'gpt-6.2-sol'
         with self.assertRaises(m.Error): engine.settings('limit_watcher', None)
 
     def test_direct_core_cli_cannot_bypass_pinned_candidate(self):
         command = [sys.executable, '-B', str(m.PACKAGE / 'scripts' / 'workflow.py'), 'native',
                    '--project', str(self.root), '--codex-home', str(self.root / 'home'), '--role', 'coordinator']
         target = self.root / 'coordinator.toml'
-        result = subprocess.run(command + ['--output', str(target), '--available-model', 'gpt-6.1-sol'], capture_output=True)
+        result = subprocess.run(command + ['--output', str(target), '--available-model', 'gpt-6.2-sol'], capture_output=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(b'candidate requires scripts/candidate.py', result.stderr)
         self.assertFalse(target.exists())

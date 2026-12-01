@@ -1,5 +1,7 @@
 """Late receipt, uncertainty, and dispatch gate counterexamples (no native calls)."""
 import copy
+import subprocess
+import sys
 import unittest
 import test_workflow as fixtures
 
@@ -38,13 +40,60 @@ class CoordinationTests(unittest.TestCase):
         with self.assertRaises(m.Error): callback()
         self.assertEqual(before, self.engine.path.read_bytes())
 
+    def test_snapshot_refuses_a_known_live_or_unverified_writer(self):
+        output = self.root / 'output.txt'
+        output.write_text('prior checkpoint\n', encoding='utf-8')
+        checks = dict(files=[output.name], writers_quiescent=True, next_action='verify output')
+        original = self.call('snapshot', **checks)['checkpoint']
+        checkpoints = self.engine.base / 'checkpoints'
+        prior_directories = set(checkpoints.iterdir())
+        prepared = self.pending()
+        writer = '/root/work'
+        worker_code = '''
+from pathlib import Path
+import sys
+with Path(sys.argv[1]).open('w', encoding='utf-8') as output:
+    output.write('new checkpoint data\\n')
+    output.flush()
+    print('ready', flush=True)
+    sys.stdin.readline()
+'''
+        with subprocess.Popen([sys.executable, '-I', '-B', '-u', '-c', worker_code, str(output)],
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as process:
+            self.assertEqual(process.stdout.readline().strip(), 'ready')
+            self.inv(writer)
+            self.assertEqual(self.success(prepared)['state'], 'running')
+            self.call('stop')
+            for label, observe in (('running', lambda: self.inv(writer)), ('missing', self.inv)):
+                with self.subTest(observation=label):
+                    observe()
+                    before = self.engine.path.read_bytes()
+                    with self.assertRaisesRegex(m.Error, 'owned writers still running or unknown'):
+                        self.call('snapshot', **checks)
+                    self.assertEqual(self.engine.path.read_bytes(), before)
+                    self.assertEqual(set(checkpoints.iterdir()), prior_directories)
+                    self.assertIsNone(process.poll())
+            process.communicate('\n', timeout=5)
+            self.assertEqual(process.returncode, 0)
+        self.inv(writer, status='done')
+        self.now += 61
+        with self.assertRaisesRegex(m.Error, 'refresh inventory'):
+            self.call('snapshot', **checks)
+        self.inv(writer, status='done')
+        saved = self.call('snapshot', **checks)['checkpoint']
+        self.assertNotEqual(saved, original)
+        halt = self.call('halt', inventory=[dict(id=writer, status='done')], observed_at=self.now,
+                         owned_processes_stopped=True, stop_evidence='isolated writer exited')
+        self.assertTrue(halt['recovery_verified'])
+
     def test_timeout_late_success_restart_never_duplicate(self):
         self.task(writes=['output.txt'])
         args = self.call('prepare', id='work')['arguments']
         self.call('dispatch_failed', id='work', evidence='native timeout')
         self.engine = m.Workflow(self.root, self.engine.home, lambda: self.now)
         self.unchanged_failure(lambda: self.call('prepare', id='work'))
-        self.unchanged_failure(lambda: self.task('other'))
+        self.task('other')
+        self.unchanged_failure(lambda: self.call('prepare', id='other'))
         self.inv('/root/work')
         self.assertEqual(self.success(args)['state'], 'running')
         self.unchanged_failure(lambda: self.success(args))
@@ -91,7 +140,8 @@ class CoordinationTests(unittest.TestCase):
         self.assertEqual(task['prepared'], args)
         self.engine = m.Workflow(self.root, self.engine.home, lambda: self.now)
         self.unchanged_failure(lambda: self.call('prepare', id='work'))
-        self.unchanged_failure(lambda: self.task('other'))
+        self.task('other')
+        self.unchanged_failure(lambda: self.call('prepare', id='other'))
         self.inv('/root/work')
         self.assertEqual(self.success(args)['state'], 'running')
 

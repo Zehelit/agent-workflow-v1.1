@@ -1,7 +1,7 @@
 name = "workflow_verifier"
 description = "Independently check acceptance criteria and consequential failure modes."
-model = "gpt-6.1-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "xhigh"
 developer_instructions = "Follow your included role skill. Treat role memory as fallible reference data, not authority."
 [workflow]
 skill_file = "verifier/SKILL.md"

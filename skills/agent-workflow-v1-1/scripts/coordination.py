@@ -21,9 +21,10 @@ def fingerprint(value):
 
 
 class Coordination:
-    def __init__(self, engine, fault=None):
+    def __init__(self, engine, fault=None, execute=None):
         self.engine = engine
         self.fault = fault
+        self.execute = execute or engine.execute
 
     def journal(self, batch_id):
         w.check_field(batch_id, 'task_id', '$.batch_id')
@@ -120,7 +121,7 @@ class Coordination:
                             result['files'].append(dict(path=name, sha256=None if raw is None else hashlib.sha256(raw).hexdigest(),
                                                         bytes=0 if raw is None else len(raw), text=None if raw is None else raw.decode('utf-8-sig')))
                     else:
-                        result = self.engine.execute(step['command'], step['payload'])
+                        result = self.execute(step['command'], step['payload'])
                 except (w.Error, OSError, ValueError) as exc:
                     entry.update(outcome='failed', after_state=self.state_pin(), error=str(exc),
                                  error_code=getattr(exc, 'code', type(exc).__name__))

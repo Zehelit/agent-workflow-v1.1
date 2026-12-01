@@ -34,7 +34,7 @@ class WorkflowTests(unittest.TestCase):
         self.now = 10000
         self.engine = m.Workflow(self.root, Path(self.tmp.name) / 'home', lambda: self.now)
         self.call('activate', objective='test', **authorization(self.now), models={
-            'gpt-6.1-sol': ['medium','high','xhigh','max'], 'gpt-6-astra': ['low','medium','high']},
+            'gpt-6.2-sol': ['medium','high','xhigh','max'], 'gpt-6.2-astra': ['low','medium','high']},
             slot_limit=4, inventory=[], observed_at=self.now)
         self.usage()
 
@@ -74,7 +74,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.call('usage-due')['action'], 'REUSE_MEASUREMENT')
         self.now += 60
         self.app_goal()
-        with self.assertRaisesRegex(m.Error, 'fresh usage above threshold required'): self.task()
+        self.task()
+        with self.assertRaisesRegex(m.Error, 'fresh usage above threshold required'): self.call('prepare', id='work')
 
     def test_fast_drain_early_recovery(self):
         self.now += 60
@@ -107,12 +108,13 @@ class WorkflowTests(unittest.TestCase):
     def test_model_settings(self):
         self.task(role='researcher')
         args = self.call('prepare', id='work')['arguments']
-        self.assertEqual((args['model'], args['reasoning_effort'], args['fork_turns']), ('gpt-6.1-sol', 'high', 'none'))
+        self.assertEqual((args['model'], args['reasoning_effort'], args['fork_turns']), ('gpt-6.2-sol', 'medium', 'none'))
         for role in ('coordinator','architect','researcher','implementer','verifier'):
-            self.assertEqual(self.engine.settings(role,None), {'model':'gpt-6.1-sol','reasoning_effort':'high'})
+            expected_effort = 'medium' if role in ('implementer', 'researcher') else 'xhigh'
+            self.assertEqual(self.engine.settings(role,None), {'model': 'gpt-6.2-sol', 'reasoning_effort': expected_effort})
             for effort in ('none','minimal','low'):
                 with self.assertRaises(m.Error): self.engine.settings(role,effort)
-            for effort in ('medium','xhigh','max','ultra'):
+            for effort in ('medium','high','xhigh','max','ultra'):
                 self.assertEqual(self.engine.settings(role,effort)['reasoning_effort'],effort)
         with self.assertRaises(m.Error): self.engine.settings('astra_coordinator',None)
 
@@ -127,7 +129,7 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaises(m.Error): self.task('bad',role='coordinator',writes=['a.txt'])
         self.task('plan',role='coordinator')
         args=self.call('prepare',id='plan')['arguments']
-        self.assertEqual((args['model'],args['reasoning_effort'],args['fork_turns']),('gpt-6.1-sol','high','none'))
+        self.assertEqual((args['model'],args['reasoning_effort'],args['fork_turns']),('gpt-6.2-sol','xhigh','none'))
         for effort in ('none','minimal','low'):
             with self.assertRaises(m.Error):self.engine.settings('coordinator',effort)
 
@@ -137,7 +139,102 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaises(m.Error):self.call('prepare',id='implementation')
         self.start('plan');self.inv('plan',status='done')
         self.call('finish',id='plan',accepted=True,evidence='bounded plan reviewed')
-        self.assertEqual(self.call('prepare',id='implementation')['arguments']['model'],'gpt-6.1-sol')
+        self.assertEqual(self.call('prepare',id='implementation')['arguments']['model'],'gpt-6.2-sol')
+
+    def test_resume_from_checkpoint_can_retry_a_planned_task_after_native_inventory_unloads_it(self):
+        self.call('plan', plan=dict(reason='deliver and review', assignments={
+            'work': dict(role='implementer', reason='write the product', depends_on=[], independent_review=True)}))
+        self.task(writes=['product.txt'], independent_review=True, revision='attempt-one')
+        self.start()
+        (self.root / 'product.txt').write_text('preserved delivery', encoding='utf-8')
+        self.call('stop')
+        self.inv('work', status='stopped')
+        checkpoint = self.snap()['checkpoint']
+        self.call('halt', inventory=[{'id': 'work', 'status': 'stopped'}], observed_at=self.now,
+                  owned_processes_stopped=True, stop_evidence='confirmed terminal native writer')
+        self.now += 1
+        self.usage()
+        continuation = authorization(self.now, kind='explicit_goal_continuation', event_id='resume-work')
+        self.inv('/root', 'work')
+        before = self.engine.path.read_bytes()
+        with self.assertRaisesRegex(m.Error, 'live children before resume'):
+            self.call('resume', **continuation)
+        self.assertEqual(self.engine.path.read_bytes(), before)
+        self.inv('/root')
+        self.assertEqual(self.call('resume', **continuation)['status'], 'active')
+        self.assertEqual(m.read_json(self.engine.path)['checkpoint'], checkpoint)
+        before = self.engine.path.read_bytes()
+        for options in (dict(retry_of='wrong'), dict(retry_of='attempt-one', revision='attempt-one')):
+            with self.assertRaisesRegex(m.Error, 'retry must name'):
+                self.task(writes=['product.txt'], independent_review=True, **options)
+        with self.assertRaisesRegex(m.Error, 'retry must preserve'):
+            self.task(writes=['other.txt'], independent_review=True, retry_of='attempt-one')
+        self.assertEqual(self.engine.path.read_bytes(), before)
+        self.assertEqual(self.task(writes=['product.txt'], independent_review=True, retry_of='attempt-one',
+                                   revision='attempt-two')['state'], 'ready')
+        state = m.read_json(self.engine.path)
+        task = state['tasks']['work']
+        self.assertEqual(task['rejected_attempts'][0]['revision'], 'attempt-one')
+        self.assertEqual(task['rejected_attempts'][0]['session_id'], 'work')
+        self.assertNotIn('session_id', task)
+        self.assertEqual(task['writes']['product.txt'], m.digest(self.root / 'product.txt'))
+        self.assertEqual(state['checkpoint'], checkpoint)
+        args = self.call('prepare', id='work')['arguments']
+        self.assertTrue(args['task_name'].startswith('work_retry_'))
+        with self.assertRaisesRegex(m.Error, 'session reused'):
+            self.call('record', id='work', submitted_arguments=args, session_id='work', receipt={'id': 'work'})
+
+    def test_resume_keeps_completed_producer_for_new_independent_review(self):
+        product = self.root / 'product.txt'
+        second_product = self.root / 'second.txt'
+        self.task(writes=['product.txt'], independent_review=True, revision='delivered')
+        self.start()
+        product.write_text('completed delivery', encoding='utf-8')
+        self.task('other', writes=['second.txt'], independent_review=True, revision='delivered-other')
+        self.start('other')
+        second_product.write_text('another completed delivery', encoding='utf-8')
+        self.inv('work', 'other', status='done')
+        checkpoint = self.snap()['checkpoint']
+        targets = [dict(producer_id='work', revision='delivered'), dict(producer_id='other', revision='delivered-other')]
+        self.task('review', role='verifier', review_targets=targets, revision='stopped-review')
+        self.start('review')
+        self.call('stop')
+        terminal = [{'id': 'work', 'status': 'done'}, {'id': 'other', 'status': 'done'}, {'id': 'review', 'status': 'stopped'}]
+        self.call('halt', inventory=terminal, observed_at=self.now,
+                  owned_processes_stopped=True, stop_evidence='both native sessions verified terminal')
+
+        self.now += 1
+        self.usage()
+        self.inv('/root')
+        continuation = authorization(self.now, kind='explicit_goal_continuation', event_id='resume-review')
+        with self.assertRaisesRegex(m.Error, 'retained producer must have completed'):
+            self.call('resume', retain_completed_producers=['review'], **continuation)
+        self.assertEqual(self.call('resume', retain_completed_producers=['work', 'other'], **continuation)['status'], 'active')
+        self.assertEqual(m.read_json(self.engine.path)['checkpoint'], checkpoint)
+        with self.assertRaisesRegex(m.Error, 'independent accepted review'):
+            self.call('finish', id='work', accepted=True, evidence='only producer evidence')
+        self.task('review', role='verifier', review_targets=targets, retry_of='stopped-review')
+        args = self.call('prepare', id='review')['arguments']
+        self.call('record', id='review', submitted_arguments=args, session_id='new-review', receipt={'id': 'new-review'})
+        self.inv('new-review', status='done')
+        self.call('finish', id='review', accepted=True, evidence='new independent check')
+        self.call('finish', id='work', accepted=True, evidence='pinned output', review_task='review')
+        self.call('finish', id='other', accepted=True, evidence='second pinned output', review_task='review')
+        result = self.call('complete')
+        self.assertEqual(result['delivery']['status'], 'accepted')
+        self.assertEqual(m.read_json(self.engine.path)['previous_checkpoint'], checkpoint)
+        self.assertNotEqual(result['checkpoint'], checkpoint)
+        dest = Path(self.tmp.name) / 'completed-restore'
+        self.call('restore', destination=str(dest))
+        restored = m.read_json(dest / 'recovery-state.json')
+        self.assertEqual(restored['status'], 'complete')
+        self.assertEqual(restored['tasks']['review']['session_id'], 'new-review')
+        for key, file in [('work', product), ('other', second_product)]:
+            self.assertTrue(self.engine.independent_acceptance(restored, key))
+            self.assertEqual(restored['tasks'][key]['output_hashes'][file.name], m.digest(dest / 'files' / file.name))
+        self.call('compact')
+        self.call('compact')
+        self.assertEqual(m.read_json(self.engine.path)['checkpoint'], result['checkpoint'])
 
     def test_watcher_uses_terra_medium_directly(self):
         self.engine.catalog['limit_watcher'] = dict(name='limit_watcher', model='gpt-6.1-terra',
@@ -156,7 +253,7 @@ class WorkflowTests(unittest.TestCase):
         state=m.read_json(self.engine.path); state['models']={'gpt-5.6-terra':['low']}; m.write_json(self.engine.path,state)
         self.task(role='limit_watcher')
         with self.assertRaises(m.Error): self.call('prepare',id='work')
-        self.assertEqual(self.engine.settings('researcher',None)['model'],'gpt-6.1-sol')
+        self.assertEqual(self.engine.settings('researcher',None)['model'],'gpt-6.2-sol')
 
     def test_missing_model_no_fallback(self):
         state = m.read_json(self.engine.path)
@@ -218,10 +315,11 @@ class WorkflowTests(unittest.TestCase):
     def test_uncertain_dispatch_blocks(self):
         self.task(); self.call('prepare',id='work')
         self.call('dispatch_failed', id='work', evidence='timeout', certain_not_started=False)
-        with self.assertRaises(m.Error): self.task('next')
+        self.task('next')
+        with self.assertRaises(m.Error): self.call('prepare', id='next')
         self.inv()
         self.call('reconcile',id='work',evidence='fresh host inventory',no_owned_work_running=True)
-        self.task('next')
+        self.call('prepare', id='next')
 
     def test_snapshot_restore_and_tamper(self):
         (self.root / 'a.txt').write_text('saved')
@@ -249,10 +347,48 @@ class WorkflowTests(unittest.TestCase):
 
     def test_lock_prevents_second_writer(self):
         (self.engine.base/'coordinator.lock').write_text('owner')
-        with self.assertRaises(m.Error): self.call('status')
+        self.assertEqual(self.call('status')['status'], 'active')
+        with self.assertRaises(m.Error): self.task()
 
     def test_readonly_verifier(self):
         with self.assertRaises(m.Error): self.task(role='verifier',writes=['a.txt'])
+
+    def test_goal_less_main_only_acceptance_and_cross_project_guard(self):
+        other = self.root.parent / 'other'
+        other.mkdir()
+        engine = m.Workflow(other, self.root.parent / 'home', lambda: self.now)
+        evidence = authorization(self.now)
+        del evidence['app_goal_observation']
+        evidence['authorization'].update(goal_id=None, project=str(self.root))
+        payload = dict(evidence, objective='test', models={}, slot_limit=2, inventory=[], observed_at=self.now)
+        with self.assertRaisesRegex(m.Error, 'project mismatch'):
+            engine.execute('activate', payload)
+        self.assertFalse(engine.path.exists())
+        evidence['authorization']['project'] = str(other)
+        engine.execute('activate', payload)
+        self.assertIsNone(engine.execute('status', {})['app_goal_observation'])
+        engine.execute('plan', {'plan': {'reason': 'Bounded arithmetic', 'assignments': {}}})
+        engine.execute('usage', dict(observed_at=self.now, rateLimits={
+            'primary': dict(windowDurationMins=300, usedPercent=10),
+            'secondary': dict(windowDurationMins=10080, usedPercent=10)}))
+        self.assertEqual(engine.execute('accept-local', {'evidence': f'2 + 3 = {2 + 3}'})['basis'], 'main_only')
+        self.assertEqual(engine.execute('status', {})['delivery']['status'], 'accepted')
+        self.assertEqual(engine.execute('status', {})['tasks'], {})
+
+    def test_capability_refresh_retains_a_pending_role_and_checks_exact_effort(self):
+        self.call('plan', plan={'reason': 'One specialist role', 'assignments': {
+            'work': dict(role='verifier', reason='Independent review', depends_on=[], independent_review=False)}})
+        self.task(role='verifier')
+        self.call('capabilities', observation=dict(source_kind='model/list', source_id='native-v1',
+            at=self.now, receipt={'data': []}))
+        self.assertIn('empty_model_catalogue', self.call('status')['readiness']['blockers'])
+        self.now += 1
+        self.call('capabilities', observation=dict(source_kind='model/list', source_id='native-v2',
+            at=self.now, receipt={'data': [
+                {'model': 'gpt-6.2-sol', 'supportedReasoningEfforts': [{'reasoningEffort': 'medium'}]}]}))
+        with self.assertRaisesRegex(m.Error, 'model/effort'):
+            self.call('prepare', id='work')
+        self.assertEqual(self.call('prepare', id='work', effort='medium')['arguments']['reasoning_effort'], 'medium')
 
     def test_restore_metadata_name_collisions(self):
         names = ['recovery-state.json', 'recovery-manifest.json', '.saved-state.json', 'state.json']
