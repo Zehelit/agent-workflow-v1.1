@@ -1,0 +1,4 @@
+name = "researcher"
+description = "Collect independent evidence"
+skill = "researcher/SKILL.md"
+memory = "researcher/MEMORY.md"

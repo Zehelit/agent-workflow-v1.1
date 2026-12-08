@@ -1,0 +1,4 @@
+name = "implementer"
+description = "Implement assigned changes"
+skill = "implementer/SKILL.md"
+memory = "implementer/MEMORY.md"

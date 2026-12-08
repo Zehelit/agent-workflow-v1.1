@@ -1,0 +1,4 @@
+name = "architect"
+description = "Evaluate designs and trade-offs"
+skill = "architect/SKILL.md"
+memory = "architect/MEMORY.md"

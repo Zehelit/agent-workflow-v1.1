@@ -1,0 +1,4 @@
+name = "verifier"
+description = "Independently verify pinned outputs"
+skill = "verifier/SKILL.md"
+memory = "verifier/MEMORY.md"

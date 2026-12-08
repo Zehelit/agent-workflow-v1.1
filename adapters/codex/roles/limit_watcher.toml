@@ -1,0 +1,4 @@
+name = "limit_watcher"
+description = "Observe quota and recovery conditions"
+skill = "limit_watcher/SKILL.md"
+memory = "limit_watcher/MEMORY.md"

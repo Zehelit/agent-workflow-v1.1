@@ -1,9 +1,13 @@
 ---
 name: agent-workflow-current
-description: Start an explicitly selected AGWF run with the approved current release, or continue a named run with the package already bound to it. Use for version-aware AGWF work.
+description: Select the AGWF release for this Codex chat or run and use its workflow commands. Preserve the release bound to existing work.
 ---
 
 # AGWF release selection
+
+## Select the chat's workflow line
+
+Use the absolute `scripts/agwf_v2.py` path from this skill to run `--project PROJECT --thread-id THREAD line`. A bound v1.1 run keeps its original release. A verified v2.0 selection uses its returned skill, the `agwf_*` MCP tools, or the injected `AGWF_CMD` command. Use the v1.1 instructions below for the legacy line and any existing v1.1 management command.
 
 ## Manage automatic continuation in this chat
 

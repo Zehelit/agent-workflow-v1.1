@@ -1,0 +1,4 @@
+name = "coordinator"
+description = "Coordinate milestones and communicate with the user"
+skill = "coordinator/SKILL.md"
+memory = "coordinator/MEMORY.md"

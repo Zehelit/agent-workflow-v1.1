@@ -1,0 +1,7 @@
+{
+  "allow_implicit_invocation": true,
+  "identity": "agent-workflow-v2-0",
+  "namespace": ".agent-workflow-v2-0",
+  "schema_version": 1,
+  "version": "2.0"
+}
