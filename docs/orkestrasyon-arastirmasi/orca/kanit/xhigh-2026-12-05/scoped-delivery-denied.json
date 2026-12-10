@@ -1,0 +1,26 @@
+{
+  "validation": {
+    "native_thread_id": "01a2448e-2e59-7562-9a02-82db80cb348a",
+    "worker_delivery_errors": [
+      {
+        "line": 24,
+        "type": "custom_tool_call_output",
+        "code": "runtime_access_denied",
+        "system_code": "EPERM",
+        "request_not_sent": true
+      }
+    ]
+  },
+  "pricing": {
+    "native_thread_id": "01a2448e-2d13-7de0-9b4a-f5a44259c5c4",
+    "worker_delivery_errors": [
+      {
+        "line": 24,
+        "type": "custom_tool_call_output",
+        "code": "runtime_access_denied",
+        "system_code": "EPERM",
+        "request_not_sent": true
+      }
+    ]
+  }
+}

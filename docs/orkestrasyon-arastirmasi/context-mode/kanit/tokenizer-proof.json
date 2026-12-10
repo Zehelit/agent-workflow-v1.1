@@ -1,0 +1,17 @@
+{
+  "encoding": "o200k_base",
+  "version": "0.14.0",
+  "usage_scope": "text only; no provider or request framing",
+  "raw": {
+    "utf8_bytes": 185998,
+    "bytes_divided_by_four": 46499.5,
+    "o200k_base_text_tokens": 43842,
+    "text_blocks": 1
+  },
+  "execute_and_retrieval": {
+    "utf8_bytes": 4400,
+    "bytes_divided_by_four": 1100.0,
+    "o200k_base_text_tokens": 1071,
+    "text_blocks": 4
+  }
+}

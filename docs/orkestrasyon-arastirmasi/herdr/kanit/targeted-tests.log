@@ -1,0 +1,56 @@
+
+running 51 tests
+test agent_resume::tests::codex_noncanonical_resume_launch_has_no_explicit_session ... ok
+test agent_resume::tests::ids_are_data_not_shell_text ... ok
+test agent_resume::tests::native_state_reservation_excludes_full_lifecycle_sources ... ok
+test agent_resume::tests::normalize_session_start_source_allows_known_values ... ok
+test agent_resume::tests::planner_allows_supported_agents ... ok
+test agent_resume::tests::planner_rejects_custom_and_unsupported_path_refs ... ok
+test agent_resume::tests::planner_rejects_path_refs_for_id_only_agents ... ok
+test agent_resume::tests::report_ref_prefers_pi_and_omp_paths_and_validates_values ... ok
+test agent_resume::tests::reported_resume_argv_requires_a_plain_command_name ... ok
+test api::server::subscription_socket_tests::lagging_subscription_closes_without_interrupting_other_clients ... ok
+test api::server::subscription_socket_tests::subscriptions_drain_retained_bursts_without_per_event_poll_delay ... ok
+test api::server::subscription_socket_tests::subscriptions_report_history_loss_before_initial_agent_status ... ok
+test api::server::subscription_socket_tests::subscriptions_report_history_loss_before_sending_a_partial_stream ... ok
+test api::wait::tests::agent_wait_probe_only_translates_agent_disappearance ... ok
+test app::agent_resume::tests::pending_agent_resume_spacing_survives_events_and_failed_restores ... ok
+test app::agent_resume::tests::shell_command_from_argv_quotes_resume_arguments ... ok
+test app::api::agents::tests::a_false_process_exit_makes_a_named_live_agent_unreachable_by_name ... ok
+test app::api::agents::tests::agent_focus_marks_already_focused_done_agent_seen ... ok
+test app::api::agents::tests::agent_prompt_focuses_copilot_before_submitting ... ok
+test app::api::agents::tests::agent_prompt_rejects_blocked_agent_without_writing ... ok
+test app::api::agents::tests::agent_prompt_rejects_managed_agent_while_startup_is_pending ... ok
+test app::api::agents::tests::agent_prompt_sends_text_then_delays_enter ... ok
+test app::api::agents::tests::agent_prompt_validation_errors_win_over_waiter_spawn_failure ... ok
+test app::api::agents::tests::agent_prompt_waiter_spawn_failure_fails_before_submitting ... ok
+test app::api::agents::tests::agent_rename_does_not_replace_the_pane_label ... ok
+test app::api::agents::tests::agent_send_keys_validates_every_key_before_writing ... ok
+test app::api::agents::tests::windows_codex_prompt_flushes_paste_burst_before_enter ... ok
+test detect::manifest::tests::all_bundled_manifests_parse_and_validate ... ok
+test detect::manifest::tests::bottom_non_empty_lines_uses_bottom_occurrence_for_repeated_text ... ok
+test detect::manifest::tests::compiled_rules_are_shared_until_manifest_reload ... ok
+test detect::manifest::tests::detection_uses_cached_manifest_until_explicit_reload ... ok
+test detect::manifest::tests::end_anchored_footer_gates_allow_only_auxiliary_tail ... ok
+test detect::manifest::tests::fallback_explain_preserves_active_manifest_version ... ok
+test detect::manifest::tests::invalid_local_override_falls_back_to_cached_remote_manifest ... ok
+test detect::manifest::tests::known_agent_no_match_defaults_to_idle_fallback ... ok
+test detect::manifest::tests::local_override_shadows_cached_remote_manifest ... ok
+test detect::manifest::tests::manifest_validation_keeps_skip_rules_neutral ... ok
+test detect::manifest::tests::manifest_validation_rejects_excessive_gate_depth ... ok
+test detect::manifest::tests::manifest_validation_rejects_excessive_matchers ... ok
+test detect::manifest::tests::manifest_validation_rejects_excessive_rule_count ... ok
+test detect::manifest::tests::manifest_validation_rejects_unknown_fields_empty_rules_invalid_regions_and_regexes ... ok
+test detect::manifest::tests::older_cached_remote_manifest_does_not_shadow_newer_bundled_manifest ... ok
+test detect::manifest::tests::osc_regions_use_separate_inputs_and_share_rule_priority ... ok
+test detect::manifest::tests::paired_alternatives_require_complete_gates_at_bottom_buffer ... ok
+test detect::manifest::tests::remote_manifest_loads_between_local_override_and_bundled ... ok
+test detect::manifest::tests::rule_semantics_apply_gates_priority_and_line_regex ... ok
+test detect::manifest::tests::screen_regions_extract_structure_without_classifying_agent_state ... ok
+test detect::manifest::tests::skip_rule_suppresses_state_update_without_visible_state_evidence ... ok
+test detect::manifest::tests::top_non_empty_lines_requires_a_canonical_positive_bounded_count ... ok
+test detect::manifest::tests::top_non_empty_lines_requires_engine_three_when_declared ... ok
+test detect::manifest::tests::top_non_empty_lines_uses_top_occurrence_for_repeated_text ... ok
+
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 3415 filtered out; finished in 20.82s
+

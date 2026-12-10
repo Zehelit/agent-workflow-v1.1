@@ -1,0 +1,229 @@
+[
+  {
+    "line": 1,
+    "timestamp": "2026-12-03T15:44:23.470Z",
+    "type": "session_meta",
+    "payload": {
+      "id": "01a23c94-059f-7230-a956-6eacdeb49e6a",
+      "session_id": "01a23c93-e6cc-7563-80e1-27ddaccc8529",
+      "cli_version": "0.173.0-alpha.4.1",
+      "model_provider": "openai"
+    }
+  },
+  {
+    "line": 2,
+    "timestamp": "2026-12-03T15:44:23.470Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_started",
+      "turn_id": "01a23c94-05a9-7603-8325-6af6fdc6b747",
+      "root_turn_id": "01a23c93-e6db-7810-8805-9de76e640d87"
+    }
+  },
+  {
+    "line": 4,
+    "timestamp": "2026-12-03T15:44:25.319Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 5,
+    "timestamp": "2026-12-03T15:44:25.319Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 6,
+    "timestamp": "2026-12-03T15:44:25.320Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 7,
+    "timestamp": "2026-12-03T15:44:25.320Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 8,
+    "timestamp": "2026-12-03T15:44:25.320Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "user"
+    }
+  },
+  {
+    "line": 10,
+    "timestamp": "2026-12-03T15:44:25.325Z",
+    "type": "turn_context",
+    "payload": {
+      "turn_id": "01a23c94-05a9-7603-8325-6af6fdc6b747",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  },
+  {
+    "line": 14,
+    "timestamp": "2026-12-03T15:44:27.592Z",
+    "type": "response_item",
+    "payload": {
+      "type": "function_call",
+      "name": "send_message",
+      "call_id": "call_8c2abbe81e4043b6832185cd6c913e39"
+    }
+  },
+  {
+    "line": 16,
+    "timestamp": "2026-12-03T15:44:27.620Z",
+    "type": "token_usage_record",
+    "payload": {
+      "response_id": "resp_01642614e6b9e45e016b118e5936a887d2832be21ede44dce5",
+      "thread_id": "01a23c94-059f-7230-a956-6eacdeb49e6a",
+      "session_id": "01a23c93-e6cc-7563-80e1-27ddaccc8529",
+      "turn_id": "01a23c94-05a9-7603-8325-6af6fdc6b747",
+      "root_turn_id": "01a23c93-e6db-7810-8805-9de76e640d87",
+      "usage": {
+        "input_tokens": 21586,
+        "cached_input_tokens": 20352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 28,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21614
+      },
+      "thread_token_usage": {
+        "input_tokens": 21586,
+        "cached_input_tokens": 20352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 28,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21614
+      }
+    }
+  },
+  {
+    "line": 17,
+    "timestamp": "2026-12-03T15:44:27.624Z",
+    "type": "response_item",
+    "payload": {
+      "type": "function_call_output",
+      "call_id": "call_8c2abbe81e4043b6832185cd6c913e39"
+    }
+  },
+  {
+    "line": 18,
+    "timestamp": "2026-12-03T15:44:27.627Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {
+        "total_token_usage": {
+          "input_tokens": 21586,
+          "cached_input_tokens": 20352,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 28,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21614
+        },
+        "last_token_usage": {
+          "input_tokens": 21586,
+          "cached_input_tokens": 20352,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 28,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21614
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 570000
+      }
+    }
+  },
+  {
+    "line": 22,
+    "timestamp": "2026-12-03T15:44:40.716Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "assistant",
+      "phase": "final_answer"
+    }
+  },
+  {
+    "line": 23,
+    "timestamp": "2026-12-03T15:44:40.885Z",
+    "type": "token_usage_record",
+    "payload": {
+      "response_id": "resp_01642614e6b9e45e016b118e5b807c87d284e6127dfdc08905",
+      "thread_id": "01a23c94-059f-7230-a956-6eacdeb49e6a",
+      "session_id": "01a23c93-e6cc-7563-80e1-27ddaccc8529",
+      "turn_id": "01a23c94-05a9-7603-8325-6af6fdc6b747",
+      "root_turn_id": "01a23c93-e6db-7810-8805-9de76e640d87",
+      "usage": {
+        "input_tokens": 21626,
+        "cached_input_tokens": 21376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 569,
+        "reasoning_output_tokens": 364,
+        "total_tokens": 22195
+      },
+      "thread_token_usage": {
+        "input_tokens": 43212,
+        "cached_input_tokens": 41728,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 597,
+        "reasoning_output_tokens": 364,
+        "total_tokens": 43809
+      }
+    }
+  },
+  {
+    "line": 24,
+    "timestamp": "2026-12-03T15:44:40.888Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {
+        "total_token_usage": {
+          "input_tokens": 43212,
+          "cached_input_tokens": 41728,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 597,
+          "reasoning_output_tokens": 364,
+          "total_tokens": 43809
+        },
+        "last_token_usage": {
+          "input_tokens": 21626,
+          "cached_input_tokens": 21376,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 569,
+          "reasoning_output_tokens": 364,
+          "total_tokens": 22195
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 570000
+      }
+    }
+  },
+  {
+    "line": 25,
+    "timestamp": "2026-12-03T15:44:40.900Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_complete",
+      "turn_id": "01a23c94-05a9-7603-8325-6af6fdc6b747",
+      "root_turn_id": "01a23c93-e6db-7810-8805-9de76e640d87"
+    }
+  }
+]

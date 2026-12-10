@@ -1,0 +1,22 @@
+{
+  "arm": "solo",
+  "started_at": "2026-12-03T07:47:25.574232+00:00",
+  "seconds": 4.578,
+  "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+  "root_turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "provider": "openai",
+  "status": "completed",
+  "error": null,
+  "answer": "{\"validation\":2,\"pricing\":65,\"total\":67}",
+  "oracle_passed": true,
+  "sources": [
+    {
+      "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+      "agent_path": "/root",
+      "file": "rollout-0.json"
+    }
+  ],
+  "activities": []
+}

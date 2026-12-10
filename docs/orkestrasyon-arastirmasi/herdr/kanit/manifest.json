@@ -1,0 +1,37 @@
+{
+  "candidate": "Herdr",
+  "local_date": "2026-12-03",
+  "plan_revision": "e8d7d9705a7a2c89cef4dd42079379f05685af87",
+  "branch": "master",
+  "stable": "v0.9.5",
+  "stable_revision": "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01",
+  "windows_zip_sha256": "d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf",
+  "os": "Windows x64 ConPTY",
+  "fake_provider": "None; inert Node and Python terminal fixtures",
+  "rust": "1.96.1",
+  "zig": "0.16.0",
+  "msvc": "Visual Studio 2026 18.12.1",
+  "source_tests": {
+    "passed": 51,
+    "failed": 0,
+    "filtered": 3415,
+    "build_flag": "LIBGHOSTTY_VT_SIMD=false"
+  },
+  "reproduce": [
+    "python herdr_probe.py <exe> <unused-output> --known-fixture",
+    "python herdr_probe.py <exe> <unused-output>",
+    "python detach_probe.py <exe> <unused-output>",
+    "cargo +1.96.1 test --locked --no-run -j 4",
+    "<herdr-test.exe> --test-threads=1 api::wait::tests subscription_socket_tests agent_resume::tests detect::manifest::tests app::api::agents::tests"
+  ],
+  "sha256": {
+    "detach-observations.json": "cb76112f865e15c61e73d011e57d44a9a224eab3125bdf53d10c6249d8eb9fca",
+    "detach_probe.py": "ac3c4862d5dbca5bf5aff23fd2834d1294ada3e39ade461f51be5561ea03b58c",
+    "herdr_probe.py": "cc437fb5889b9b809d5da2d348e46642199ca5a0f28bfd10c06946de057da901",
+    "lifecycle_fixture.mjs": "90af19738c540591a85e64df6f1c60232c84b12e992dd6b87296d23b243a5ec0",
+    "portable-observations.json": "14984f84bea13db92bacf765bb80b7b5f6c6297040038caf2439f80717b06379",
+    "screen-observations.json": "0747348aa3af5593ddd0df86c093a14341ca69eb8e45fd3590d4d6e74f64d8fe",
+    "source-observations.json": "782f7205054ff01173df3abbe70561c4bb8be32a8c2813a6e19d19efc781701d",
+    "targeted-tests.log": "471a9d91009ab56d71e509e30bb59f8707f88fe1237283ed3f8f4de2d609996b"
+  }
+}

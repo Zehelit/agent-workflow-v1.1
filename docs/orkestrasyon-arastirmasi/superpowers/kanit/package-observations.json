@@ -1,0 +1,9 @@
+{
+  "kind": "tar.gz",
+  "metadata": "synthetic agent YAML for packaging, original skill bodies",
+  "sha256": "a6dc2452b364a1896f2f837053db8999d81cc8140df7e79247540777cc0e5cbf",
+  "package_files": 102,
+  "package_version": "7.0.2",
+  "skills_matched": 5,
+  "plugin_hooks": {}
+}

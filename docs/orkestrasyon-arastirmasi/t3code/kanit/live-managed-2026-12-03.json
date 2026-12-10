@@ -1,0 +1,420 @@
+{
+  "blocking": {
+    "receipt": {
+      "seconds": 40.781,
+      "exit": 0,
+      "value": {
+        "threadId": "mcp:b4ddcdd1-d467-4eb1-aa22-634b589cf639",
+        "runId": "run:thread:mcp%3Ab4ddcdd1-d467-4eb1-aa22-634b589cf639:ordinal:1",
+        "status": "completed",
+        "reply": "65",
+        "error": null
+      }
+    },
+    "child_status": "completed",
+    "delivery_state": "acknowledged",
+    "completion_wake": "settled_only",
+    "completion_delivery": {
+      "state": "acknowledged",
+      "observedByRunId": "run:thread:mcp%3Ab4ddcdd1-d467-4eb1-aa22-634b589cf639:ordinal:1"
+    },
+    "roles": {
+      "parent": {
+        "thread_id": "mcp:b4ddcdd1-d467-4eb1-aa22-634b589cf639",
+        "native_thread_id": "01a23d39-af29-7701-a00b-322c2febe7f2",
+        "turns": [
+          {
+            "id": "provider-turn:provider:codex:native-turn:01a23d39-bc1a-7a30-9e28-7b657d2b1073",
+            "providerThreadId": "provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Amcp%253Ab4ddcdd1-d467-4eb1-aa22-634b589cf639%3Aordinal%3A1",
+            "nodeId": "node:run:run%3Athread%3Amcp%253Ab4ddcdd1-d467-4eb1-aa22-634b589cf639%3Aordinal%3A1:root",
+            "runAttemptId": "run-attempt:run:run%3Athread%3Amcp%253Ab4ddcdd1-d467-4eb1-aa22-634b589cf639%3Aordinal%3A1:attempt:1",
+            "nativeTurnRef": {
+              "driver": "codex",
+              "nativeId": "01a23d39-bc1a-7a30-9e28-7b657d2b1073",
+              "strength": "strong"
+            },
+            "ordinal": 1,
+            "status": "completed",
+            "startedAt": "2026-12-03T18:45:23.806Z",
+            "completedAt": "2026-12-03T18:45:56.000Z",
+            "tokenUsage": {
+              "usedTokens": 27086,
+              "maxTokens": 570000,
+              "inputTokens": 27081,
+              "cachedInputTokens": 26240,
+              "outputTokens": 5,
+              "reasoningOutputTokens": 0,
+              "updatedAt": "2026-12-03T18:45:56.508Z"
+            },
+            "turnTokenUsage": {
+              "usageScope": "main_agent",
+              "cachedInputTokens": 49536,
+              "cacheCreationTokens": 0,
+              "reasoningTokens": 0,
+              "hasSubagents": false,
+              "models": [
+                "gpt-6.1-sol"
+              ],
+              "usageStatus": "complete",
+              "inputTokens": 76872,
+              "outputTokens": 177
+            },
+            "model": "gpt-6.1-sol"
+          }
+        ],
+        "usage_records": {
+          "resp_0aa909162367505f016b11b8cdbb4087d29d691db74f8d4709": {
+            "turn_id": "01a23d39-bc1a-7a30-9e28-7b657d2b1073",
+            "usage": {
+              "input_tokens": 23410,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 90,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23500
+            }
+          },
+          "resp_0aa909162367505f016b11b8d3554487d2816ea4c0bea79135": {
+            "turn_id": "01a23d39-bc1a-7a30-9e28-7b657d2b1073",
+            "usage": {
+              "input_tokens": 26381,
+              "cached_input_tokens": 23296,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 82,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 26463
+            }
+          },
+          "resp_0aa909162367505f016b11b8e26bd087d28ce13935b455d239": {
+            "turn_id": "01a23d39-bc1a-7a30-9e28-7b657d2b1073",
+            "usage": {
+              "input_tokens": 27081,
+              "cached_input_tokens": 26240,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 27086
+            }
+          }
+        },
+        "tools": [
+          "t3-code.orchestrator_capabilities",
+          "t3-code-direct.delegate_task"
+        ],
+        "integer_answer": true,
+        "observed_settings": {
+          "01a23d39-bc1a-7a30-9e28-7b657d2b1073": {
+            "model": "gpt-6.1-sol",
+            "effort": null
+          }
+        }
+      },
+      "child": {
+        "thread_id": "thread:delegated-task:command%3Amcp%3Aac3148ad-184c-4e98-829f-2ae1d5f56c5f%3Adelegate-task%3Ae71afbd2-f034-4cb0-a58e-7088610ba76f",
+        "native_thread_id": "01a23d3a-0c19-7b80-bd74-a79270a3ae7a",
+        "turns": [
+          {
+            "id": "provider-turn:provider:codex:native-turn:01a23d3a-1334-7160-9036-57c4ce626c3f",
+            "providerThreadId": "provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253Aac3148ad-184c-4e98-829f-2ae1d5f56c5f%25253Adelegate-task%25253Ae71afbd2-f034-4cb0-a58e-7088610ba76f%3Aordinal%3A1",
+            "nodeId": "node:run:run%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253Aac3148ad-184c-4e98-829f-2ae1d5f56c5f%25253Adelegate-task%25253Ae71afbd2-f034-4cb0-a58e-7088610ba76f%3Aordinal%3A1:root",
+            "runAttemptId": "run-attempt:run:run%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253Aac3148ad-184c-4e98-829f-2ae1d5f56c5f%25253Adelegate-task%25253Ae71afbd2-f034-4cb0-a58e-7088610ba76f%3Aordinal%3A1:attempt:1",
+            "nativeTurnRef": {
+              "driver": "codex",
+              "nativeId": "01a23d3a-1334-7160-9036-57c4ce626c3f",
+              "strength": "strong"
+            },
+            "ordinal": 1,
+            "status": "completed",
+            "startedAt": "2026-12-03T18:45:46.239Z",
+            "completedAt": "2026-12-03T18:45:53.000Z",
+            "tokenUsage": {
+              "usedTokens": 23383,
+              "maxTokens": 570000,
+              "inputTokens": 23378,
+              "cachedInputTokens": 0,
+              "outputTokens": 5,
+              "reasoningOutputTokens": 0,
+              "updatedAt": "2026-12-03T18:45:53.846Z"
+            },
+            "turnTokenUsage": {
+              "usageScope": "main_agent",
+              "cachedInputTokens": 0,
+              "cacheCreationTokens": 0,
+              "reasoningTokens": 0,
+              "hasSubagents": false,
+              "models": [
+                "gpt-6.1-sol"
+              ],
+              "usageStatus": "complete",
+              "inputTokens": 23378,
+              "outputTokens": 5
+            },
+            "model": "gpt-6.1-sol"
+          }
+        ],
+        "usage_records": {
+          "resp_07eb83830121aa46016b11b8df4d3087d29c123eea3943a56a": {
+            "turn_id": "01a23d3a-1334-7160-9036-57c4ce626c3f",
+            "usage": {
+              "input_tokens": 23378,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23383
+            }
+          }
+        },
+        "tools": [],
+        "integer_answer": true,
+        "observed_settings": {
+          "01a23d3a-1334-7160-9036-57c4ce626c3f": {
+            "model": "gpt-6.1-sol",
+            "effort": null
+          }
+        }
+      }
+    }
+  },
+  "background": {
+    "receipt": {
+      "seconds": 40.671,
+      "exit": 0,
+      "value": {
+        "threadId": "mcp:708ed818-9c38-443b-bd52-613b0854438f",
+        "runId": "run:thread:mcp%3A708ed818-9c38-443b-bd52-613b0854438f:ordinal:2",
+        "status": "completed",
+        "reply": "65",
+        "error": null
+      }
+    },
+    "child_status": "completed",
+    "delivery_state": "delivered",
+    "completion_wake": "always",
+    "completion_delivery": {
+      "state": "delivered",
+      "observedByRunId": null
+    },
+    "roles": {
+      "parent": {
+        "thread_id": "mcp:708ed818-9c38-443b-bd52-613b0854438f",
+        "native_thread_id": "01a23d3a-650e-7d02-a50c-be4eb30f9088",
+        "turns": [
+          {
+            "id": "provider-turn:provider:codex:native-turn:01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+            "providerThreadId": "provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A1",
+            "nodeId": "node:run:run%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A1:root",
+            "runAttemptId": "run-attempt:run:run%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A1:attempt:1",
+            "nativeTurnRef": {
+              "driver": "codex",
+              "nativeId": "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+              "strength": "strong"
+            },
+            "ordinal": 1,
+            "status": "completed",
+            "startedAt": "2026-12-03T18:46:09.531Z",
+            "completedAt": "2026-12-03T18:46:29.000Z",
+            "tokenUsage": {
+              "usedTokens": 25980,
+              "maxTokens": 570000,
+              "inputTokens": 25962,
+              "cachedInputTokens": 25216,
+              "outputTokens": 18,
+              "reasoningOutputTokens": 12,
+              "updatedAt": "2026-12-03T18:46:29.551Z"
+            },
+            "turnTokenUsage": {
+              "usageScope": "main_agent",
+              "cachedInputTokens": 72320,
+              "cacheCreationTokens": 0,
+              "reasoningTokens": 12,
+              "hasSubagents": false,
+              "models": [
+                "gpt-6.1-sol"
+              ],
+              "usageStatus": "complete",
+              "inputTokens": 98613,
+              "outputTokens": 198
+            },
+            "model": "gpt-6.1-sol"
+          },
+          {
+            "id": "provider-turn:provider:codex:native-turn:01a23d3a-e738-7f61-ab74-29bfbf51339c",
+            "providerThreadId": "provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A1",
+            "nodeId": "node:run:run%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A2:root",
+            "runAttemptId": "run-attempt:run:run%3Athread%3Amcp%253A708ed818-9c38-443b-bd52-613b0854438f%3Aordinal%3A2:attempt:1",
+            "nativeTurnRef": {
+              "driver": "codex",
+              "nativeId": "01a23d3a-e738-7f61-ab74-29bfbf51339c",
+              "strength": "strong"
+            },
+            "ordinal": 2,
+            "status": "completed",
+            "startedAt": "2026-12-03T18:46:40.278Z",
+            "completedAt": "2026-12-03T18:46:42.000Z",
+            "tokenUsage": {
+              "usedTokens": 26141,
+              "maxTokens": 570000,
+              "inputTokens": 26136,
+              "cachedInputTokens": 0,
+              "outputTokens": 5,
+              "reasoningOutputTokens": 0,
+              "updatedAt": "2026-12-03T18:46:42.735Z"
+            },
+            "turnTokenUsage": {
+              "usageScope": "main_agent",
+              "cachedInputTokens": 0,
+              "cacheCreationTokens": 0,
+              "reasoningTokens": 0,
+              "hasSubagents": false,
+              "models": [
+                "gpt-6.1-sol"
+              ],
+              "usageStatus": "complete",
+              "inputTokens": 26136,
+              "outputTokens": 5
+            },
+            "model": "gpt-6.1-sol"
+          }
+        ],
+        "usage_records": {
+          "resp_0399e2b9cfd4bae0016b11b8f4bb1087d29be7ddf6bf478237": {
+            "turn_id": "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+            "usage": {
+              "input_tokens": 23420,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 58,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23478
+            }
+          },
+          "resp_0399e2b9cfd4bae0016b11b8f83c7087d2a46c8cd2ceb5d36a": {
+            "turn_id": "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+            "usage": {
+              "input_tokens": 23912,
+              "cached_input_tokens": 23296,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 47,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23959
+            }
+          },
+          "resp_0399e2b9cfd4bae0016b11b8fca50887d294728fb8ca3db1f4": {
+            "turn_id": "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+            "usage": {
+              "input_tokens": 25319,
+              "cached_input_tokens": 23808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 75,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 25394
+            }
+          },
+          "resp_0399e2b9cfd4bae0016b11b8ffb4b487d28f396906905965e7": {
+            "turn_id": "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7",
+            "usage": {
+              "input_tokens": 25962,
+              "cached_input_tokens": 25216,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 18,
+              "reasoning_output_tokens": 12,
+              "total_tokens": 25980
+            }
+          },
+          "resp_0399e2b9cfd4bae0016b11b910112c87d29b8379cefdfe9e45": {
+            "turn_id": "01a23d3a-e738-7f61-ab74-29bfbf51339c",
+            "usage": {
+              "input_tokens": 26136,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 26141
+            }
+          }
+        },
+        "tools": [
+          "t3-code.orchestrator_capabilities",
+          "t3-code-direct.delegate_task"
+        ],
+        "integer_answer": true,
+        "observed_settings": {
+          "01a23d3a-6eec-7ef2-b6fc-2213eb6c24e7": {
+            "model": "gpt-6.1-sol",
+            "effort": null
+          },
+          "01a23d3a-e738-7f61-ab74-29bfbf51339c": {
+            "model": "gpt-6.1-sol",
+            "effort": null
+          }
+        }
+      },
+      "child": {
+        "thread_id": "thread:delegated-task:command%3Amcp%3A336f60c3-19a0-48db-b1ca-d80f09d9dbee%3Adelegate-task%3A9675a9c6-1a86-4265-ab73-3af11ec61e71",
+        "native_thread_id": "01a23d3a-abe3-78c2-87cb-4e21fe2b8dc3",
+        "turns": [
+          {
+            "id": "provider-turn:provider:codex:native-turn:01a23d3a-b857-7cf0-92c0-1067c4896e4b",
+            "providerThreadId": "provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253A336f60c3-19a0-48db-b1ca-d80f09d9dbee%25253Adelegate-task%25253A9675a9c6-1a86-4265-ab73-3af11ec61e71%3Aordinal%3A1",
+            "nodeId": "node:run:run%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253A336f60c3-19a0-48db-b1ca-d80f09d9dbee%25253Adelegate-task%25253A9675a9c6-1a86-4265-ab73-3af11ec61e71%3Aordinal%3A1:root",
+            "runAttemptId": "run-attempt:run:run%3Athread%3Athread%253Adelegated-task%253Acommand%25253Amcp%25253A336f60c3-19a0-48db-b1ca-d80f09d9dbee%25253Adelegate-task%25253A9675a9c6-1a86-4265-ab73-3af11ec61e71%3Aordinal%3A1:attempt:1",
+            "nativeTurnRef": {
+              "driver": "codex",
+              "nativeId": "01a23d3a-b857-7cf0-92c0-1067c4896e4b",
+              "strength": "strong"
+            },
+            "ordinal": 1,
+            "status": "completed",
+            "startedAt": "2026-12-03T18:46:28.845Z",
+            "completedAt": "2026-12-03T18:46:38.000Z",
+            "tokenUsage": {
+              "usedTokens": 23383,
+              "maxTokens": 570000,
+              "inputTokens": 23378,
+              "cachedInputTokens": 0,
+              "outputTokens": 5,
+              "reasoningOutputTokens": 0,
+              "updatedAt": "2026-12-03T18:46:38.740Z"
+            },
+            "turnTokenUsage": {
+              "usageScope": "main_agent",
+              "cachedInputTokens": 0,
+              "cacheCreationTokens": 0,
+              "reasoningTokens": 0,
+              "hasSubagents": false,
+              "models": [
+                "gpt-6.1-sol"
+              ],
+              "usageStatus": "complete",
+              "inputTokens": 23378,
+              "outputTokens": 5
+            },
+            "model": "gpt-6.1-sol"
+          }
+        ],
+        "usage_records": {
+          "resp_0a57d4a01c7d1100016b11b90afcf087d2b8209ec89c9eaf1a": {
+            "turn_id": "01a23d3a-b857-7cf0-92c0-1067c4896e4b",
+            "usage": {
+              "input_tokens": 23378,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23383
+            }
+          }
+        },
+        "tools": [],
+        "integer_answer": true,
+        "observed_settings": {
+          "01a23d3a-b857-7cf0-92c0-1067c4896e4b": {
+            "model": "gpt-6.1-sol",
+            "effort": null
+          }
+        }
+      }
+    }
+  }
+}

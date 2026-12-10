@@ -1,0 +1,47 @@
+{
+  "returncode": 0,
+  "sessions": [
+    {
+      "id": "local-7841cf478f272418828583fc0de300bedd0e1b8e5c7ffcab74601618797bae4d",
+      "source": "oneshot",
+      "parent_session_id": null,
+      "model": "gpt-6.2-sol",
+      "started_at": 1796490805.674034,
+      "ended_at": null,
+      "end_reason": null,
+      "input_tokens": 3832,
+      "output_tokens": 97,
+      "cache_read_tokens": 2560,
+      "reasoning_tokens": 0,
+      "api_call_count": 2
+    },
+    {
+      "id": "20261205_201352_dd2374",
+      "source": "subagent",
+      "parent_session_id": "local-7841cf478f272418828583fc0de300bedd0e1b8e5c7ffcab74601618797bae4d",
+      "model": "gpt-6.2-sol",
+      "started_at": 1796490832.2248154,
+      "ended_at": 1796490833.9581661,
+      "end_reason": "agent_close",
+      "input_tokens": 1148,
+      "output_tokens": 5,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 0,
+      "api_call_count": 1
+    },
+    {
+      "id": "20261205_201352_a37974",
+      "source": "subagent",
+      "parent_session_id": "local-7841cf478f272418828583fc0de300bedd0e1b8e5c7ffcab74601618797bae4d",
+      "model": "gpt-6.2-sol",
+      "started_at": 1796490832.2432764,
+      "ended_at": 1796490833.9256668,
+      "end_reason": "agent_close",
+      "input_tokens": 1144,
+      "output_tokens": 5,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 0,
+      "api_call_count": 1
+    }
+  ]
+}

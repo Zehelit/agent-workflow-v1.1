@@ -1,0 +1,76 @@
+
+ RUN  v4.1.8 C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/rerun/apps/engine
+
+ ❯ src/tools/builtin/delegate.windows-gc-retest.test.ts (24 tests | 2 failed | 22 skipped) 446ms
+     ↓ runs the child on a locked-down copy of the parent pinned to the running model
+     ↓ runs the child in the workspace of its caller, so a path its task names is the caller's file
+     × leaves what the child wrote with its caller, and deletes only the child 288ms
+     ↓ gives the caller its workspace back when the child fails to start
+     ↓ puts every parallel child in that same workspace
+     ↓ tells the caller its sub-coworkers work on its own files
+     ↓ makes the hub know the child as the coworker that delegated
+     ↓ keeps paid data for the child only where the user waived the asking
+     ↓ pins no connection when the parent resolved none
+     ↓ runs the child at the effort of the turn that started it
+     ↓ leaves out the parent's saved effort when the turn runs without one
+     ↓ puts the context above the task behind a separator
+     ↓ returns one section per task, in the order given, whatever order they finish in
+     ↓ never runs more than four children at once
+     ↓ turns a child that throws into an error line and keeps going
+     ↓ reports a child whose stream failed without any text as stopped
+     ↓ starts nothing when the calling run is already stopped
+     ↓ shows every task as stopped when the calling run is stopped, started or not
+     ↓ keeps a task that failed on its own as an error when the calling run is stopped
+     ↓ falls back on the tool call signal when the run has none
+     × deletes every child, whether it succeeded or failed 146ms
+     ↓ keeps the answers of finished tasks as partial results
+     ↓ streams the progress of every task under the tool call id
+     ↓ says so when a child returns no text
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/tools/builtin/delegate.windows-gc-retest.test.ts:146:5 > delegate_tasks > leaves what the child wrote with its caller, and deletes only the child
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/tools/builtin/delegate.windows-gc-retest.test.ts:155:48
+    153|         expect(readFileSync(resolve(workspaceDir('boss'), 'packages/br…
+    154|         expect(readFileSync(resolve(workspaceDir('boss'), 'notes.md'),…
+    155|         expect(existsSync(agentDir(child.id))).toBe(false)
+       |                                                ^
+    156|         expect(workspaceDir(child.id)).toBe(resolve(agentDir(child.id)…
+    157|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/tools/builtin/delegate.windows-gc-retest.test.ts:311:5 > delegate_tasks > deletes every child, whether it succeeded or failed
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/tools/builtin/delegate.windows-gc-retest.test.ts:317:64
+    315|         const ids = runs.started.map(r => r.child.id)
+    316|         expect(ids).toHaveLength(2)
+    317|         for (const id of ids) expect(existsSync(agentDir(id))).toBe(fa…
+       |                                                                ^
+    318|         const indexed = (await listAgentIndex()).map(a => a.id)
+    319|         for (const id of ids) expect(indexed).not.toContain(id)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 skipped (24)
+   Start at  20:00:06
+   Duration  22.86s (transform 7.34s, setup 0ms, import 19.09s, tests 446ms, environment 0ms)
+
+JSON report written to C:/Users/Doruk/Desktop/agent-workflow/docs/orkestrasyon-arastirmasi/rerun/kanit/tekrar-2026-12-05/delegate-windows-gc-retest.json

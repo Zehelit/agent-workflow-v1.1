@@ -1,0 +1,89 @@
+{
+  "arm": "compact-missing",
+  "answer": "MISSING",
+  "expected": "MISSING",
+  "accepted": true,
+  "status": "completed",
+  "context_bytes": 2686,
+  "source": {
+    "agent_path": "/root",
+    "thread_id": "01a2430e-7579-7df3-909a-b1a60c251b72",
+    "file": "native.json",
+    "turns": {
+      "01a2430e-7587-77f1-82bb-4a055970c39f": {
+        "started_at": "2026-12-04T21:55:50.797Z",
+        "end": "2026-12-04T21:56:00.679Z",
+        "status": "task_complete",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "responses": 2,
+        "usage": {
+          "input_tokens": 45444,
+          "cached_input_tokens": 22528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 139,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 45583,
+          "uncached_input_tokens": 22916,
+          "uncached_input_plus_output": 23055
+        }
+      }
+    },
+    "tools": [
+      {
+        "name": "exec",
+        "line": 17,
+        "turn_id": "01a2430e-7587-77f1-82bb-4a055970c39f"
+      }
+    ],
+    "response_count": 2,
+    "duplicates": 0,
+    "rollout_token_count_matched": true,
+    "usage": {
+      "input_tokens": 45444,
+      "cached_input_tokens": 22528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 45583,
+      "uncached_input_tokens": 22916,
+      "uncached_input_plus_output": 23055
+    },
+    "responses": [
+      {
+        "response_id": "resp_004d2d42d48c1bbc016b1336e9335087d2b23ff91252de067f",
+        "thread_id": "01a2430e-7579-7df3-909a-b1a60c251b72",
+        "turn_id": "01a2430e-7587-77f1-82bb-4a055970c39f",
+        "root_turn_id": "01a2430e-7587-77f1-82bb-4a055970c39f",
+        "timestamp": "2026-12-04T21:55:56.914Z",
+        "line": 18,
+        "phase": "other_tool",
+        "usage": {
+          "input_tokens": 22557,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 128,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22685
+        }
+      },
+      {
+        "response_id": "resp_004d2d42d48c1bbc016b1336ef075c87d2bf6b182988d3cf8d",
+        "thread_id": "01a2430e-7579-7df3-909a-b1a60c251b72",
+        "turn_id": "01a2430e-7587-77f1-82bb-4a055970c39f",
+        "root_turn_id": "01a2430e-7587-77f1-82bb-4a055970c39f",
+        "timestamp": "2026-12-04T21:56:00.661Z",
+        "line": 24,
+        "phase": "answer",
+        "usage": {
+          "input_tokens": 22887,
+          "cached_input_tokens": 22528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22898
+        }
+      }
+    ]
+  }
+}

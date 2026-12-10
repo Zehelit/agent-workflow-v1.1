@@ -1,0 +1,1653 @@
+{
+  "time": "2026-11-28T23:33:17.663924+00:00",
+  "selector": "C:\\Users\\Doruk\\.codex\\skills\\agent-workflow-current",
+  "package": "C:\\Users\\Doruk\\.codex\\workflow-releases\\agent-workflow-v1-1\\packages\\37a8a813bad100266aa81067b737aa066c2cac0bff46a06659da58974784ca31\\agent-workflow-v1-1",
+  "manifest": "37a8a813bad100266aa81067b737aa066c2cac0bff46a06659da58974784ca31",
+  "release": "f30a2f3ecd68fccccfd31adf2083194fbb3b6720582fb4afcd5bc86150fe1fe1",
+  "files": [
+    {
+      "component": "selector",
+      "path": "SKILL.md",
+      "sha256": "ada1059bcaa7fa4cb0c4749cd7218d4842ffcd416b79954b8d983b4a8c7062f2",
+      "lines": 23
+    },
+    {
+      "component": "selector",
+      "path": "agents/openai.yaml",
+      "sha256": "dcaa5f33c9fd00162f08beb3238408fdae28d523d61befd21db19cd386dfc803",
+      "lines": 5
+    },
+    {
+      "component": "selector",
+      "path": "references/releases.md",
+      "sha256": "d7937aa06876ae078f27509bc5d8c1f5db54e5ee7f3f8b578c2bc33923192f2f",
+      "lines": 7
+    },
+    {
+      "component": "selector",
+      "path": "scripts/route.py",
+      "sha256": "ea6141042424e2aa2ca56ed73d909ee11c6908e92f504020a2aa8bc44edbe13e",
+      "lines": 250,
+      "definitions": [
+        {
+          "name": "need",
+          "line": 21,
+          "end": 23
+        },
+        {
+          "name": "local_path",
+          "line": 26,
+          "end": 36
+        },
+        {
+          "name": "read_object",
+          "line": 39,
+          "end": 49
+        },
+        {
+          "name": "write_atomic",
+          "line": 52,
+          "end": 69
+        },
+        {
+          "name": "sha",
+          "line": 72,
+          "end": 74
+        },
+        {
+          "name": "mapping",
+          "line": 77,
+          "end": 104
+        },
+        {
+          "name": "mapping_id",
+          "line": 107,
+          "end": 109
+        },
+        {
+          "name": "release_path",
+          "line": 112,
+          "end": 114
+        },
+        {
+          "name": "register",
+          "line": 117,
+          "end": 125
+        },
+        {
+          "name": "base_args",
+          "line": 128,
+          "end": 130
+        },
+        {
+          "name": "publish",
+          "line": 133,
+          "end": 158
+        },
+        {
+          "name": "resolve",
+          "line": 161,
+          "end": 190
+        },
+        {
+          "name": "main",
+          "line": 193,
+          "end": 246
+        },
+        {
+          "name": "unique",
+          "line": 40,
+          "end": 43
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "SKILL.md",
+      "sha256": "1bfd2de9b206299ae648da4c2fe279cf996de8396acea0845c0e506c4ab1701b",
+      "lines": 61
+    },
+    {
+      "component": "runtime",
+      "path": "agents/openai.yaml",
+      "sha256": "d52c4c13fadb7300517bf9e4a469aa429c29a356598a642f9070ea502c9345c7",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "candidate-profile.json",
+      "sha256": "ad96a55922b5d8a907763a59c84338b07f51a19c134ac8d8281c5f91e8d560d2",
+      "lines": 8
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/MEMORY.md",
+      "sha256": "36f9621015a499a711771b749a2ae2f86a5c4666523124c90679409f131f58ea",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/SKILL.md",
+      "sha256": "60d7d18cd8234cc9d41516be6c1c6e60feb8da2b94b63f3bfa2a17ca0d1f489c",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/agents/openai.yaml",
+      "sha256": "99a776c04829b3d45e8cb1974c56105d529c3ded2bd99ba736d45234244c37a6",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/limit_watcher.md",
+      "sha256": "93e39048fc8734d83f57a3f472130dbdc292377ab7af3dc08b9b78ae476a1332",
+      "lines": 3
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/role.json",
+      "sha256": "8068e01656b3b13ca2762be01662299d7c7f7fa5e55161f43792ceaebdc5377c",
+      "lines": 53
+    },
+    {
+      "component": "runtime",
+      "path": "private/limit-watcher/scripts/monitor.py",
+      "sha256": "7743afd9ef7fda942b88a3b9d4e02c86e1ee2d43587f0c0f0b840897da6471eb",
+      "lines": 1161,
+      "definitions": [
+        {
+          "name": "MonitorError",
+          "line": 42,
+          "end": 45
+        },
+        {
+          "name": "require",
+          "line": 48,
+          "end": 50
+        },
+        {
+          "name": "number",
+          "line": 53,
+          "end": 57
+        },
+        {
+          "name": "write",
+          "line": 60,
+          "end": 85
+        },
+        {
+          "name": "replace_existing_windows",
+          "line": 88,
+          "end": 104
+        },
+        {
+          "name": "strict_json",
+          "line": 107,
+          "end": 123
+        },
+        {
+          "name": "read",
+          "line": 126,
+          "end": 139
+        },
+        {
+          "name": "shared_reader",
+          "line": 142,
+          "end": 162
+        },
+        {
+          "name": "identity",
+          "line": 165,
+          "end": 204
+        },
+        {
+          "name": "validate_windows",
+          "line": 207,
+          "end": 219
+        },
+        {
+          "name": "OwnedProcess",
+          "line": 222,
+          "end": 325
+        },
+        {
+          "name": "UsageReading",
+          "line": 328,
+          "end": 331
+        },
+        {
+          "name": "validate_usage_time",
+          "line": 334,
+          "end": 336
+        },
+        {
+          "name": "normalize_usage",
+          "line": 339,
+          "end": 373
+        },
+        {
+          "name": "publish_usage",
+          "line": 376,
+          "end": 390
+        },
+        {
+          "name": "ingest_usage_input",
+          "line": 393,
+          "end": 397
+        },
+        {
+          "name": "measure",
+          "line": 400,
+          "end": 421
+        },
+        {
+          "name": "policy_card",
+          "line": 424,
+          "end": 431
+        },
+        {
+          "name": "validate_control",
+          "line": 434,
+          "end": 479
+        },
+        {
+          "name": "default_control",
+          "line": 482,
+          "end": 485
+        },
+        {
+          "name": "load_control",
+          "line": 488,
+          "end": 489
+        },
+        {
+          "name": "workflow_schedule",
+          "line": 492,
+          "end": 505
+        },
+        {
+          "name": "sample",
+          "line": 508,
+          "end": 565
+        },
+        {
+          "name": "measurement_cycle",
+          "line": 568,
+          "end": 594
+        },
+        {
+          "name": "heartbeat_once",
+          "line": 597,
+          "end": 601
+        },
+        {
+          "name": "usage_token",
+          "line": 604,
+          "end": 609
+        },
+        {
+          "name": "latch",
+          "line": 612,
+          "end": 615
+        },
+        {
+          "name": "expired_telemetry",
+          "line": 618,
+          "end": 621
+        },
+        {
+          "name": "resource_wait_windows",
+          "line": 624,
+          "end": 642
+        },
+        {
+          "name": "recovery_time",
+          "line": 645,
+          "end": 653
+        },
+        {
+          "name": "latched_result",
+          "line": 656,
+          "end": 682
+        },
+        {
+          "name": "read_health",
+          "line": 685,
+          "end": 714
+        },
+        {
+          "name": "marker_state",
+          "line": 717,
+          "end": 738
+        },
+        {
+          "name": "observe_worker_identity",
+          "line": 741,
+          "end": 748
+        },
+        {
+          "name": "status",
+          "line": 751,
+          "end": 791
+        },
+        {
+          "name": "event",
+          "line": 794,
+          "end": 816
+        },
+        {
+          "name": "run",
+          "line": 819,
+          "end": 895
+        },
+        {
+          "name": "claim_start",
+          "line": 898,
+          "end": 904
+        },
+        {
+          "name": "configure",
+          "line": 907,
+          "end": 984
+        },
+        {
+          "name": "main",
+          "line": 987,
+          "end": 1157
+        },
+        {
+          "name": "__init__",
+          "line": 43,
+          "end": 45
+        },
+        {
+          "name": "duplicates",
+          "line": 108,
+          "end": 113
+        },
+        {
+          "name": "finite_float",
+          "line": 114,
+          "end": 117
+        },
+        {
+          "name": "finite_int",
+          "line": 118,
+          "end": 121
+        },
+        {
+          "name": "__init__",
+          "line": 224,
+          "end": 299
+        },
+        {
+          "name": "detach",
+          "line": 301,
+          "end": 308
+        },
+        {
+          "name": "close",
+          "line": 310,
+          "end": 325
+        },
+        {
+          "name": "__init__",
+          "line": 329,
+          "end": 331
+        },
+        {
+          "name": "heartbeat",
+          "line": 841,
+          "end": 847
+        },
+        {
+          "name": "Basic",
+          "line": 237,
+          "end": 241
+        },
+        {
+          "name": "IO",
+          "line": 242,
+          "end": 244
+        },
+        {
+          "name": "Extended",
+          "line": 245,
+          "end": 248
+        },
+        {
+          "name": "ThreadEntry",
+          "line": 264,
+          "end": 267
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "references/account-wake-controls.md",
+      "sha256": "fd1db61059657a8c60c90f0a958d7f5a019554d452c23d7b749e0ad41ec3423f",
+      "lines": 13
+    },
+    {
+      "component": "runtime",
+      "path": "references/coexistence.md",
+      "sha256": "1105a1ac4fcdc51ba0b16f1e4219a53852d289a0613868e9721ed973be46a35b",
+      "lines": 44
+    },
+    {
+      "component": "runtime",
+      "path": "references/commands.md",
+      "sha256": "3cac79ed7c0fd6dd4959aa592b3b1cfaad1a2c072ff945323691a66d3545dd98",
+      "lines": 135
+    },
+    {
+      "component": "runtime",
+      "path": "references/context.md",
+      "sha256": "927c577ffb0da8e0534f402328920e278b32b9cba2c30b6f498d1313cd8ddceb",
+      "lines": 31
+    },
+    {
+      "component": "runtime",
+      "path": "references/measurement.md",
+      "sha256": "6bcc977aa11bc22551d3dfc037a9c3c68135475fb94494d0a462c13ced0a5b3e",
+      "lines": 112
+    },
+    {
+      "component": "runtime",
+      "path": "references/migration.md",
+      "sha256": "e7690fd375bf050cb8baab4271e1f88eea02176616990081af8be9d8ae314484",
+      "lines": 18
+    },
+    {
+      "component": "runtime",
+      "path": "references/native-usage.md",
+      "sha256": "e6a83041ffb69aa244a4e84008bb96104d329656b2cdd49449b9eccf92e47141",
+      "lines": 38
+    },
+    {
+      "component": "runtime",
+      "path": "references/operations.md",
+      "sha256": "b8a4f37e15edcab9b23fe1c8c2550497278ff0297923962685aead72698ba188",
+      "lines": 172
+    },
+    {
+      "component": "runtime",
+      "path": "roles/architect.toml",
+      "sha256": "a87446f94efe2fb5eced147bf09476a8701817da51ece1d4c4494753b2e4ee8a",
+      "lines": 9
+    },
+    {
+      "component": "runtime",
+      "path": "roles/architect/MEMORY.md",
+      "sha256": "2d6718cf2d55c3012a1802c2a7677b8b02eebe6160784c6000127ddc3634d5ac",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/architect/SKILL.md",
+      "sha256": "fa582e1671d88f1262cafa80ef56566186eeb12df77a19f2c2f0de02d26ca9f0",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "roles/architect/agents/openai.yaml",
+      "sha256": "d680fe7349d71be96c38d69c63bb4ec87cf9756497ec4fab72c14fb5c14662a6",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/coordinator.toml",
+      "sha256": "7aa283c1a7f580aa282e9cf0940fe03cba622d6c5ff8fceeff80e6c636888094",
+      "lines": 9
+    },
+    {
+      "component": "runtime",
+      "path": "roles/coordinator/MEMORY.md",
+      "sha256": "f205d5b2036eaea72ae0b567460c8882297621305175f2493179e507a34b2964",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/coordinator/SKILL.md",
+      "sha256": "c0deb528058264b7732290a63c3d1a57c42f55049e76de0bf322298a60a6c893",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "roles/coordinator/agents/openai.yaml",
+      "sha256": "e1adb271d38d79c5b8d3fa97ba33e51ac26a585e47c0c93ae4393918e0e7e989",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/implementer.toml",
+      "sha256": "de06de7a1680f131571f82a8d317bdd023cee6c7aa9285dcbf8de5fc96606c32",
+      "lines": 9
+    },
+    {
+      "component": "runtime",
+      "path": "roles/implementer/MEMORY.md",
+      "sha256": "c92c188485dec9abb953c1685fef27b376084728072089ce3eeefb0cf706b750",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/implementer/SKILL.md",
+      "sha256": "f44e330d80ecae1bfa75c7163b8ea331afbb1061be66a824068eeb0f5b48c870",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "roles/implementer/agents/openai.yaml",
+      "sha256": "bf72f75550883d6ee1a3cf4fee0e17dcaebe6cad2d33e7aa9d02c243543b290c",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/researcher.toml",
+      "sha256": "fff2e6bb7099c7b1b5fd0085f79bdfd7f7a17574c92e9954a274c34b500ee1f1",
+      "lines": 9
+    },
+    {
+      "component": "runtime",
+      "path": "roles/researcher/MEMORY.md",
+      "sha256": "ad97634f7573c73502dc55b985ae630276a7dee5e81e0031416f696795265952",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/researcher/SKILL.md",
+      "sha256": "823c3946eb107c6070c31328f8cbe0ada097efed8adbe49e21e9dc451fd57e7d",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "roles/researcher/agents/openai.yaml",
+      "sha256": "12143c3cee33bce0b57e2221dfd3bd5f4de047367ebfc6816e3f6a571b89a413",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/verifier.toml",
+      "sha256": "df8899eafed57056e728dedbca4947f7328760a6bf908cac4a68efed549930c6",
+      "lines": 9
+    },
+    {
+      "component": "runtime",
+      "path": "roles/verifier/MEMORY.md",
+      "sha256": "39e8b7acd6850455d50b482bd43144c089f895401fdd6abb8429ea27f9e36cef",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "roles/verifier/SKILL.md",
+      "sha256": "93d46cda0e8a6568625d27f3ff293a200c54bbf74a74716887e53ef99952185b",
+      "lines": 14
+    },
+    {
+      "component": "runtime",
+      "path": "roles/verifier/agents/openai.yaml",
+      "sha256": "9803cb696bb7b523d3139994f0e7674fb6f4905eda69ba45ea0f389a8f078a86",
+      "lines": 5
+    },
+    {
+      "component": "runtime",
+      "path": "scripts/account_wake.py",
+      "sha256": "df1a936f49478f57da7ef6aebd445dd5e60f5cbfc52be47d60aacf6bc46f4a12",
+      "lines": 656,
+      "definitions": [
+        {
+          "name": "RpcRefused",
+          "line": 28,
+          "end": 31
+        },
+        {
+          "name": "AppServer",
+          "line": 34,
+          "end": 116
+        },
+        {
+          "name": "account_id",
+          "line": 119,
+          "end": 125
+        },
+        {
+          "name": "usage_windows",
+          "line": 128,
+          "end": 142
+        },
+        {
+          "name": "goal_stopped",
+          "line": 145,
+          "end": 155
+        },
+        {
+          "name": "Recovery",
+          "line": 158,
+          "end": 497
+        },
+        {
+          "name": "listen",
+          "line": 500,
+          "end": 557
+        },
+        {
+          "name": "listener_command",
+          "line": 560,
+          "end": 563
+        },
+        {
+          "name": "start_selected_listener",
+          "line": 566,
+          "end": 589
+        },
+        {
+          "name": "main",
+          "line": 592,
+          "end": 652
+        },
+        {
+          "name": "__init__",
+          "line": 29,
+          "end": 31
+        },
+        {
+          "name": "__init__",
+          "line": 35,
+          "end": 39
+        },
+        {
+          "name": "__enter__",
+          "line": 41,
+          "end": 54
+        },
+        {
+          "name": "close",
+          "line": 56,
+          "end": 65
+        },
+        {
+          "name": "__exit__",
+          "line": 67,
+          "end": 68
+        },
+        {
+          "name": "read_messages",
+          "line": 70,
+          "end": 81
+        },
+        {
+          "name": "send",
+          "line": 83,
+          "end": 85
+        },
+        {
+          "name": "receive",
+          "line": 87,
+          "end": 94
+        },
+        {
+          "name": "call",
+          "line": 96,
+          "end": 111
+        },
+        {
+          "name": "event",
+          "line": 113,
+          "end": 116
+        },
+        {
+          "name": "__init__",
+          "line": 159,
+          "end": 163
+        },
+        {
+          "name": "path",
+          "line": 165,
+          "end": 168
+        },
+        {
+          "name": "read",
+          "line": 170,
+          "end": 172
+        },
+        {
+          "name": "write",
+          "line": 174,
+          "end": 175
+        },
+        {
+          "name": "state",
+          "line": 177,
+          "end": 178
+        },
+        {
+          "name": "identity",
+          "line": 180,
+          "end": 186
+        },
+        {
+          "name": "matches_goal",
+          "line": 188,
+          "end": 192
+        },
+        {
+          "name": "goal",
+          "line": 194,
+          "end": 196
+        },
+        {
+          "name": "selection",
+          "line": 198,
+          "end": 201
+        },
+        {
+          "name": "select",
+          "line": 203,
+          "end": 216
+        },
+        {
+          "name": "listener_status",
+          "line": 218,
+          "end": 231
+        },
+        {
+          "name": "listener_key",
+          "line": 233,
+          "end": 236
+        },
+        {
+          "name": "manage",
+          "line": 238,
+          "end": 268
+        },
+        {
+          "name": "disable",
+          "line": 270,
+          "end": 273
+        },
+        {
+          "name": "hook",
+          "line": 275,
+          "end": 296
+        },
+        {
+          "name": "wait_key",
+          "line": 298,
+          "end": 301
+        },
+        {
+          "name": "current_quota",
+          "line": 303,
+          "end": 308
+        },
+        {
+          "name": "policy_allows",
+          "line": 310,
+          "end": 320
+        },
+        {
+          "name": "evaluate",
+          "line": 322,
+          "end": 393
+        },
+        {
+          "name": "dispatch",
+          "line": 395,
+          "end": 434
+        },
+        {
+          "name": "recover",
+          "line": 436,
+          "end": 497
+        },
+        {
+          "name": "current_selection",
+          "line": 511,
+          "end": 513
+        },
+        {
+          "name": "check_turn",
+          "line": 447,
+          "end": 463
+        },
+        {
+          "name": "check_identity",
+          "line": 465,
+          "end": 483
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "scripts/candidate.py",
+      "sha256": "1f2b3595f6c30979f4edb52451356a426030d89c7c6e63a16209372023cc9c12",
+      "lines": 758,
+      "definitions": [
+        {
+          "name": "CandidateError",
+          "line": 22,
+          "end": 23
+        },
+        {
+          "name": "require",
+          "line": 25,
+          "end": 27
+        },
+        {
+          "name": "sha",
+          "line": 29,
+          "end": 30
+        },
+        {
+          "name": "read",
+          "line": 32,
+          "end": 39
+        },
+        {
+          "name": "encoded",
+          "line": 41,
+          "end": 42
+        },
+        {
+          "name": "unlinked",
+          "line": 44,
+          "end": 50
+        },
+        {
+          "name": "load_module",
+          "line": 52,
+          "end": 56
+        },
+        {
+          "name": "Runtime",
+          "line": 58,
+          "end": 163
+        },
+        {
+          "name": "installation_files",
+          "line": 165,
+          "end": 178
+        },
+        {
+          "name": "inherit_install_permissions",
+          "line": 180,
+          "end": 188
+        },
+        {
+          "name": "stage_install",
+          "line": 190,
+          "end": 240
+        },
+        {
+          "name": "watcher_command",
+          "line": 243,
+          "end": 262
+        },
+        {
+          "name": "watcher_ready",
+          "line": 265,
+          "end": 298
+        },
+        {
+          "name": "watcher_stop_verified",
+          "line": 301,
+          "end": 313
+        },
+        {
+          "name": "active_state",
+          "line": 322,
+          "end": 323
+        },
+        {
+          "name": "preflight_activation",
+          "line": 326,
+          "end": 331
+        },
+        {
+          "name": "renew_for_work",
+          "line": 334,
+          "end": 341
+        },
+        {
+          "name": "watcher_summary",
+          "line": 344,
+          "end": 355
+        },
+        {
+          "name": "refresh_by",
+          "line": 358,
+          "end": 359
+        },
+        {
+          "name": "native_decision_policy",
+          "line": 362,
+          "end": 376
+        },
+        {
+          "name": "telemetry_failure",
+          "line": 379,
+          "end": 391
+        },
+        {
+          "name": "resource_wait",
+          "line": 394,
+          "end": 405
+        },
+        {
+          "name": "stop_report",
+          "line": 408,
+          "end": 463
+        },
+        {
+          "name": "restore_failed_telemetry_start",
+          "line": 466,
+          "end": 481
+        },
+        {
+          "name": "lifecycle_lock",
+          "line": 485,
+          "end": 499
+        },
+        {
+          "name": "activation_identity",
+          "line": 502,
+          "end": 506
+        },
+        {
+          "name": "state_fingerprint",
+          "line": 509,
+          "end": 510
+        },
+        {
+          "name": "record_activation_attempt",
+          "line": 513,
+          "end": 516
+        },
+        {
+          "name": "startup_retry_options",
+          "line": 519,
+          "end": 547
+        },
+        {
+          "name": "watcher_control_snapshot",
+          "line": 550,
+          "end": 553
+        },
+        {
+          "name": "restore_failed_initial_start",
+          "line": 556,
+          "end": 568
+        },
+        {
+          "name": "execute_workflow_command",
+          "line": 571,
+          "end": 673
+        },
+        {
+          "name": "main",
+          "line": 675,
+          "end": 755
+        },
+        {
+          "name": "pairs",
+          "line": 33,
+          "end": 38
+        },
+        {
+          "name": "__init__",
+          "line": 59,
+          "end": 101
+        },
+        {
+          "name": "verify_files",
+          "line": 103,
+          "end": 114
+        },
+        {
+          "name": "check_binding",
+          "line": 116,
+          "end": 138
+        },
+        {
+          "name": "bind",
+          "line": 140,
+          "end": 149
+        },
+        {
+          "name": "workflow",
+          "line": 151,
+          "end": 158
+        },
+        {
+          "name": "worker_prefix",
+          "line": 160,
+          "end": 163
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "scripts/coordination.py",
+      "sha256": "33725ee38112221c1e15a508713ed46c5ec691f8021f0217a74f653ae58af7a3",
+      "lines": 186,
+      "definitions": [
+        {
+          "name": "fingerprint",
+          "line": 19,
+          "end": 20
+        },
+        {
+          "name": "Coordination",
+          "line": 23,
+          "end": 160
+        },
+        {
+          "name": "main",
+          "line": 163,
+          "end": 182
+        },
+        {
+          "name": "__init__",
+          "line": 24,
+          "end": 26
+        },
+        {
+          "name": "journal",
+          "line": 28,
+          "end": 30
+        },
+        {
+          "name": "state_pin",
+          "line": 32,
+          "end": 33
+        },
+        {
+          "name": "source_pin",
+          "line": 35,
+          "end": 36
+        },
+        {
+          "name": "compact",
+          "line": 38,
+          "end": 59
+        },
+        {
+          "name": "validate_step",
+          "line": 61,
+          "end": 72
+        },
+        {
+          "name": "batch",
+          "line": 74,
+          "end": 136
+        },
+        {
+          "name": "load",
+          "line": 138,
+          "end": 145
+        },
+        {
+          "name": "receipt",
+          "line": 147,
+          "end": 160
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "scripts/workflow.py",
+      "sha256": "743d541ed7baa27ffa9adbb2bd54b9861bb5ec884856b4a2ba337a84a0da3911",
+      "lines": 1933,
+      "definitions": [
+        {
+          "name": "Error",
+          "line": 35,
+          "end": 39
+        },
+        {
+          "name": "InputInvalidation",
+          "line": 42,
+          "end": 45
+        },
+        {
+          "name": "UnsafePath",
+          "line": 48,
+          "end": 49
+        },
+        {
+          "name": "invalid",
+          "line": 52,
+          "end": 53
+        },
+        {
+          "name": "field_path",
+          "line": 56,
+          "end": 57
+        },
+        {
+          "name": "json_value",
+          "line": 60,
+          "end": 78
+        },
+        {
+          "name": "JsonPairs",
+          "line": 81,
+          "end": 82
+        },
+        {
+          "name": "JsonConstant",
+          "line": 85,
+          "end": 87
+        },
+        {
+          "name": "strict_json",
+          "line": 90,
+          "end": 112
+        },
+        {
+          "name": "object_fields",
+          "line": 115,
+          "end": 125
+        },
+        {
+          "name": "check_field",
+          "line": 128,
+          "end": 246
+        },
+        {
+          "name": "validate_command",
+          "line": 280,
+          "end": 288
+        },
+        {
+          "name": "require",
+          "line": 291,
+          "end": 293
+        },
+        {
+          "name": "native_inventory",
+          "line": 296,
+          "end": 312
+        },
+        {
+          "name": "unlinked",
+          "line": 315,
+          "end": 329
+        },
+        {
+          "name": "remove_owned_tree",
+          "line": 332,
+          "end": 337
+        },
+        {
+          "name": "digest",
+          "line": 340,
+          "end": 344
+        },
+        {
+          "name": "shared_binary",
+          "line": 347,
+          "end": 367
+        },
+        {
+          "name": "replace_existing_windows",
+          "line": 370,
+          "end": 387
+        },
+        {
+          "name": "cut",
+          "line": 390,
+          "end": 392
+        },
+        {
+          "name": "FaultControl",
+          "line": 395,
+          "end": 434
+        },
+        {
+          "name": "json_file_bytes",
+          "line": 437,
+          "end": 440
+        },
+        {
+          "name": "write_json",
+          "line": 443,
+          "end": 471
+        },
+        {
+          "name": "read_json",
+          "line": 474,
+          "end": 476
+        },
+        {
+          "name": "role_documents",
+          "line": 479,
+          "end": 497
+        },
+        {
+          "name": "roles",
+          "line": 500,
+          "end": 529
+        },
+        {
+          "name": "usage_schedule",
+          "line": 532,
+          "end": 557
+        },
+        {
+          "name": "assignment_hash",
+          "line": 560,
+          "end": 562
+        },
+        {
+          "name": "acceptance_dependencies",
+          "line": 565,
+          "end": 574
+        },
+        {
+          "name": "state_pin",
+          "line": 577,
+          "end": 579
+        },
+        {
+          "name": "validate_hashes",
+          "line": 582,
+          "end": 593
+        },
+        {
+          "name": "validate_state",
+          "line": 596,
+          "end": 847
+        },
+        {
+          "name": "validate_host_resume",
+          "line": 850,
+          "end": 854
+        },
+        {
+          "name": "user_stop_pending",
+          "line": 857,
+          "end": 867
+        },
+        {
+          "name": "can_wait_for_resources",
+          "line": 870,
+          "end": 874
+        },
+        {
+          "name": "validate_native_binding",
+          "line": 877,
+          "end": 883
+        },
+        {
+          "name": "Workflow",
+          "line": 886,
+          "end": 1920
+        },
+        {
+          "name": "main",
+          "line": 1923,
+          "end": 1924
+        },
+        {
+          "name": "__init__",
+          "line": 36,
+          "end": 39
+        },
+        {
+          "name": "__init__",
+          "line": 43,
+          "end": 45
+        },
+        {
+          "name": "__init__",
+          "line": 86,
+          "end": 87
+        },
+        {
+          "name": "unpack",
+          "line": 96,
+          "end": 110
+        },
+        {
+          "name": "__init__",
+          "line": 401,
+          "end": 415
+        },
+        {
+          "name": "__call__",
+          "line": 417,
+          "end": 434
+        },
+        {
+          "name": "visit",
+          "line": 568,
+          "end": 572
+        },
+        {
+          "name": "visit",
+          "line": 671,
+          "end": 681
+        },
+        {
+          "name": "__init__",
+          "line": 887,
+          "end": 900
+        },
+        {
+          "name": "internal",
+          "line": 902,
+          "end": 905
+        },
+        {
+          "name": "file",
+          "line": 907,
+          "end": 923
+        },
+        {
+          "name": "inventory",
+          "line": 925,
+          "end": 937
+        },
+        {
+          "name": "check_inventory_observation",
+          "line": 939,
+          "end": 950
+        },
+        {
+          "name": "live",
+          "line": 952,
+          "end": 960
+        },
+        {
+          "name": "independent_acceptance",
+          "line": 962,
+          "end": 974
+        },
+        {
+          "name": "dependency_accepted",
+          "line": 976,
+          "end": 979
+        },
+        {
+          "name": "task_observations",
+          "line": 981,
+          "end": 1008
+        },
+        {
+          "name": "render_context",
+          "line": 1010,
+          "end": 1103
+        },
+        {
+          "name": "check_context",
+          "line": 1105,
+          "end": 1124
+        },
+        {
+          "name": "usable",
+          "line": 1126,
+          "end": 1136
+        },
+        {
+          "name": "authorization_event",
+          "line": 1138,
+          "end": 1171
+        },
+        {
+          "name": "app_goal",
+          "line": 1173,
+          "end": 1186
+        },
+        {
+          "name": "remember_authorization",
+          "line": 1188,
+          "end": 1191
+        },
+        {
+          "name": "pin_files",
+          "line": 1193,
+          "end": 1202
+        },
+        {
+          "name": "pin_targets",
+          "line": 1204,
+          "end": 1220
+        },
+        {
+          "name": "task_descends_from",
+          "line": 1222,
+          "end": 1234
+        },
+        {
+          "name": "invalidate",
+          "line": 1236,
+          "end": 1263
+        },
+        {
+          "name": "observed_digest",
+          "line": 1265,
+          "end": 1272
+        },
+        {
+          "name": "output_hashes",
+          "line": 1274,
+          "end": 1285
+        },
+        {
+          "name": "check_inputs",
+          "line": 1287,
+          "end": 1333
+        },
+        {
+          "name": "verify_checkpoint",
+          "line": 1335,
+          "end": 1350
+        },
+        {
+          "name": "prune_checkpoints",
+          "line": 1352,
+          "end": 1367
+        },
+        {
+          "name": "execute",
+          "line": 1369,
+          "end": 1412
+        },
+        {
+          "name": "apply",
+          "line": 1414,
+          "end": 1436
+        },
+        {
+          "name": "_apply",
+          "line": 1438,
+          "end": 1904
+        },
+        {
+          "name": "settings",
+          "line": 1906,
+          "end": 1920
+        },
+        {
+          "name": "block",
+          "line": 1016,
+          "end": 1021
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "tools/extract-usage.py",
+      "sha256": "8a7a272a3bcd6579501636fd3c00e37623bc7c978645fbcf39eb903feb480e8d",
+      "lines": 647,
+      "definitions": [
+        {
+          "name": "Invalid",
+          "line": 38,
+          "end": 39
+        },
+        {
+          "name": "strict_json",
+          "line": 42,
+          "end": 55
+        },
+        {
+          "name": "canonical",
+          "line": 58,
+          "end": 63
+        },
+        {
+          "name": "sid",
+          "line": 66,
+          "end": 67
+        },
+        {
+          "name": "child_spawn",
+          "line": 70,
+          "end": 74
+        },
+        {
+          "name": "instant",
+          "line": 77,
+          "end": 86
+        },
+        {
+          "name": "iso",
+          "line": 89,
+          "end": 90
+        },
+        {
+          "name": "usage",
+          "line": 93,
+          "end": 101
+        },
+        {
+          "name": "utf8_size",
+          "line": 104,
+          "end": 111
+        },
+        {
+          "name": "schema_validate",
+          "line": 114,
+          "end": 154
+        },
+        {
+          "name": "prefix",
+          "line": 157,
+          "end": 171
+        },
+        {
+          "name": "null_totals",
+          "line": 174,
+          "end": 175
+        },
+        {
+          "name": "sum_usage",
+          "line": 178,
+          "end": 183
+        },
+        {
+          "name": "scan",
+          "line": 186,
+          "end": 358
+        },
+        {
+          "name": "phase_summary",
+          "line": 361,
+          "end": 402
+        },
+        {
+          "name": "extract_run",
+          "line": 405,
+          "end": 442
+        },
+        {
+          "name": "compare",
+          "line": 445,
+          "end": 455
+        },
+        {
+          "name": "semantic_validate",
+          "line": 458,
+          "end": 572
+        },
+        {
+          "name": "extract",
+          "line": 575,
+          "end": 596
+        },
+        {
+          "name": "publish",
+          "line": 599,
+          "end": 622
+        },
+        {
+          "name": "main",
+          "line": 625,
+          "end": 643
+        },
+        {
+          "name": "pairs",
+          "line": 43,
+          "end": 49
+        },
+        {
+          "name": "nonfinite",
+          "line": 50,
+          "end": 51
+        },
+        {
+          "name": "union",
+          "line": 383,
+          "end": 390
+        },
+        {
+          "name": "change",
+          "line": 446,
+          "end": 447
+        },
+        {
+          "name": "require",
+          "line": 466,
+          "end": 468
+        },
+        {
+          "name": "canonical_reasons",
+          "line": 470,
+          "end": 471
+        },
+        {
+          "name": "strings",
+          "line": 607,
+          "end": 616
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "tools/render-active-run.py",
+      "sha256": "d10492e5c153cd38d92234405314c70e340a7a9443f065759634b5c5ae9d06d3",
+      "lines": 39,
+      "definitions": [
+        {
+          "name": "render",
+          "line": 16,
+          "end": 19
+        },
+        {
+          "name": "main",
+          "line": 22,
+          "end": 35
+        }
+      ]
+    },
+    {
+      "component": "runtime",
+      "path": "tools/telemetry.schema.json",
+      "sha256": "c3177f033200518297c5372eb4f08a5cbc72422be7c467f8c2c41329a660afd2",
+      "lines": 952
+    }
+  ]
+}

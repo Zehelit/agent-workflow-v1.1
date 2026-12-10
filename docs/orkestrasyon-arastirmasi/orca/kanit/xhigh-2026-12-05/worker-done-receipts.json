@@ -1,0 +1,80 @@
+{
+  "received": {
+    "pricing": {
+      "worker_thread": "01a24494-b571-7970-8f0e-cecb2171f283",
+      "worker_response_count": 4,
+      "reviewers": [
+        {
+          "settings": [
+            {
+              "model": "codex-auto-review",
+              "effort": "low"
+            }
+          ],
+          "response_count": 1
+        }
+      ],
+      "receipt_events": [
+        {
+          "line": 21,
+          "type": "worker_done_command",
+          "escalation_requested": false
+        },
+        {
+          "line": 24,
+          "type": "runtime_access_denied",
+          "request_sent": false
+        },
+        {
+          "line": 28,
+          "type": "worker_done_command",
+          "escalation_requested": true
+        },
+        {
+          "line": 31,
+          "type": "completed_receipt",
+          "message_id": "msg_eb3d58419f2a"
+        }
+      ]
+    },
+    "validation": {
+      "worker_thread": "01a24494-b571-7f33-a1b6-3dea8a0df09e",
+      "worker_response_count": 4,
+      "reviewers": [
+        {
+          "settings": [
+            {
+              "model": "codex-auto-review",
+              "effort": "low"
+            }
+          ],
+          "response_count": 1
+        }
+      ],
+      "receipt_events": [
+        {
+          "line": 23,
+          "type": "worker_done_command",
+          "escalation_requested": false
+        },
+        {
+          "line": 26,
+          "type": "runtime_access_denied",
+          "request_sent": false
+        },
+        {
+          "line": 28,
+          "type": "worker_done_command",
+          "escalation_requested": true
+        },
+        {
+          "line": 31,
+          "type": "completed_receipt",
+          "message_id": "msg_e0e0b9e3188c"
+        }
+      ]
+    }
+  },
+  "worker_native_turn_overlap_seconds": 39.721,
+  "dependent": "ready"
+}

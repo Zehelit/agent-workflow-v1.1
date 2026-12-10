@@ -1,0 +1,1505 @@
+[
+  {
+    "name": "suite",
+    "files": 14,
+    "passed": 256,
+    "failed": 2,
+    "skipped": 0,
+    "cases": [
+      {
+        "file": "src/remote/flow.test.ts",
+        "assertions": [
+          {
+            "title": "a coworker running a command on a linked computer offers the tools of the computer and names it in the prompt",
+            "status": "passed",
+            "duration_ms": 579.692
+          },
+          {
+            "title": "a coworker running a command on a linked computer runs nothing before the yes, and stops on the card",
+            "status": "passed",
+            "duration_ms": 2.783300000000054
+          },
+          {
+            "title": "a coworker running a command on a linked computer runs the exact command once the person approves, as the person who asked",
+            "status": "passed",
+            "duration_ms": 119.53720000000021
+          },
+          {
+            "title": "a coworker running a command on a linked computer asks again for the next task: a yes covers the task it answered",
+            "status": "passed",
+            "duration_ms": 233.6581000000001
+          },
+          {
+            "title": "a coworker running a command on a linked computer runs nothing after a no",
+            "status": "passed",
+            "duration_ms": 111.66399999999976
+          },
+          {
+            "title": "a coworker running a command on a linked computer runs a program the person always allowed, without a card, in the next tasks",
+            "status": "passed",
+            "duration_ms": 200.86649999999963
+          }
+        ]
+      },
+      {
+        "file": "src/runtime/loop.paths.test.ts",
+        "assertions": [
+          {
+            "title": "run loop paths a run another coworker started shows the model who called it, stored with the turn as context",
+            "status": "passed",
+            "duration_ms": 403.1417000000001
+          },
+          {
+            "title": "run loop paths a run another coworker started leaves a turn of the user without it",
+            "status": "passed",
+            "duration_ms": 57.901999999998225
+          },
+          {
+            "title": "run loop paths MCP tools held back sends every tool when the run holds none back",
+            "status": "passed",
+            "duration_ms": 293.83669999999984
+          },
+          {
+            "title": "run loop paths MCP tools held back sends the same list of tools on every step, whatever a search finds",
+            "status": "passed",
+            "duration_ms": 92.18579999999929
+          },
+          {
+            "title": "run loop paths MCP tools held back stores the call under the name of the tool it ran, and shows the model the call it made",
+            "status": "passed",
+            "duration_ms": 89.19959999999992
+          },
+          {
+            "title": "run loop paths MCP tools held back gives the model the schema of what a search finds in its result",
+            "status": "passed",
+            "duration_ms": 78.7577999999994
+          },
+          {
+            "title": "run loop paths MCP tools held back runs a held-back tool called by its own name, or by the name a CLI gave it, the list unchanged",
+            "status": "passed",
+            "duration_ms": 63.13810000000012
+          },
+          {
+            "title": "run loop paths MCP tools held back runs nothing for a call that names no tool of the agent, and says so",
+            "status": "passed",
+            "duration_ms": 60.81550000000061
+          },
+          {
+            "title": "run loop paths MCP tools held back sends the same list on the next message, with the earlier calls as the model made them",
+            "status": "passed",
+            "duration_ms": 111.08030000000144
+          },
+          {
+            "title": "run loop paths when preparation fails closes the run in error when building the tools throws",
+            "status": "passed",
+            "duration_ms": 16.789600000000064
+          },
+          {
+            "title": "run loop paths when preparation fails closes the run in error when resolving the model throws",
+            "status": "passed",
+            "duration_ms": 22.178100000000995
+          },
+          {
+            "title": "run loop paths when preparation fails records a stop during preparation as a cancellation, not a failure",
+            "status": "passed",
+            "duration_ms": 42.361699999997654
+          },
+          {
+            "title": "run loop paths completes a plain turn, keeps both sides of it and announces the answer",
+            "status": "passed",
+            "duration_ms": 89.06040000000212
+          },
+          {
+            "title": "run loop paths stores the user turn exactly as it was sent, its context part marked",
+            "status": "passed",
+            "duration_ms": 46.007699999998295
+          },
+          {
+            "title": "run loop paths names the user in the turn's context when they talk alone with the coworker",
+            "status": "passed",
+            "duration_ms": 46.804700000000594
+          },
+          {
+            "title": "run loop paths starts the memory recall before the tools are even built",
+            "status": "passed",
+            "duration_ms": 76.49729999999909
+          },
+          {
+            "title": "run loop paths offers every other agent as a call target except delegates, and the Chief of Staff",
+            "status": "passed",
+            "duration_ms": 61.73569999999745
+          },
+          {
+            "title": "run loop paths still settles when the model teardown fails",
+            "status": "passed",
+            "duration_ms": 44.362199999999575
+          },
+          {
+            "title": "run loop paths announces a scheduled run under the schedule event",
+            "status": "passed",
+            "duration_ms": 46.26429999999891
+          },
+          {
+            "title": "run loop paths stores the OpenRouter cost in micro-dollars",
+            "status": "passed",
+            "duration_ms": 58.35290000000168
+          },
+          {
+            "title": "run loop paths stores the OpenCode cost, a Go call at zero",
+            "status": "passed",
+            "duration_ms": 89.53340000000026
+          },
+          {
+            "title": "run loop paths ignores a cost that is not a finite number",
+            "status": "passed",
+            "duration_ms": 40.83209999999963
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user ask_user with {\"question\":\"Which color?\"} notifies a question and sends no completion",
+            "status": "passed",
+            "duration_ms": 49.43530000000101
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user ask_user with {\"questions\":\"[{\\\"question\\\":\\\"Which size?\\\"},{\\\"question\\\":\\\"Which color?\\\"}]\"} notifies a question and sends no completion",
+            "status": "passed",
+            "duration_ms": 47.813200000000506
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user ask_user with {} notifies a question and sends no completion",
+            "status": "passed",
+            "duration_ms": 62.067000000002736
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user ask_user with {\"questions\":\"not json\",\"question\":\"Fallback?\"} notifies a question and sends no completion",
+            "status": "passed",
+            "duration_ms": 78.07749999999942
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user suggest_service with {\"services\":[{\"slug\":\"stripe\"},{\"slug\":\"notion\"}]} notifies a connector and sends no completion",
+            "status": "passed",
+            "duration_ms": 77.87589999999909
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user suggest_service with {\"services\":[{\"slug\":\"gmail\"}]} notifies a connector and sends no completion",
+            "status": "passed",
+            "duration_ms": 46.71389999999883
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user suggest_service with {} notifies a connector and sends no completion",
+            "status": "passed",
+            "duration_ms": 45.72940000000017
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user request_secret with {\"secrets\":[{\"key\":\"API_KEY\",\"label\":\"Stripe key\"}]} notifies a connector and sends no completion",
+            "status": "passed",
+            "duration_ms": 78.38310000000274
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user request_approval with {\"approvals\":[{\"action\":\"Send the email\"}]} notifies a approval and sends no completion",
+            "status": "passed",
+            "duration_ms": 47.42779999999766
+          },
+          {
+            "title": "run loop paths a turn that stops on a question for the user mcp__rerun__ask_user with {\"question\":\"Bridged?\"} notifies a question and sends no completion",
+            "status": "passed",
+            "duration_ms": 61.631100000002334
+          },
+          {
+            "title": "run loop paths names the member who sent the message on the question it stops on",
+            "status": "passed",
+            "duration_ms": 57.914700000001176
+          },
+          {
+            "title": "run loop paths leaves the author out of a question raised by a scheduled run",
+            "status": "passed",
+            "duration_ms": 65.26070000000254
+          },
+          {
+            "title": "run loop paths a card that went out without its message buys the model one tool-less step to write it, then stops on the card",
+            "status": "passed",
+            "duration_ms": 105.33429999999862
+          },
+          {
+            "title": "run loop paths a card that went out without its message stops after that step whatever the model does with it",
+            "status": "passed",
+            "duration_ms": 64.41690000000017
+          },
+          {
+            "title": "run loop paths the quick replies block stores the message without the block and the replies beside it",
+            "status": "passed",
+            "duration_ms": 61.48860000000059
+          },
+          {
+            "title": "run loop paths the quick replies block keeps the replies off a turn that ends on a card, and off a coworker with the switch off",
+            "status": "passed",
+            "duration_ms": 334.52750000000015
+          },
+          {
+            "title": "run loop paths a card written as a tag stores the message without the tag, waits on nobody, and completes",
+            "status": "passed",
+            "duration_ms": 62.585399999999936
+          },
+          {
+            "title": "run loop paths the managed-model budget latch arms on a budget error from the rerun provider",
+            "status": "passed",
+            "duration_ms": 45.8888999999981
+          },
+          {
+            "title": "run loop paths the managed-model budget latch clears on a successful rerun turn",
+            "status": "passed",
+            "duration_ms": 61.38230000000112
+          },
+          {
+            "title": "run loop paths the managed-model budget latch is left alone by a turn on another provider",
+            "status": "passed",
+            "duration_ms": 60.55159999999887
+          },
+          {
+            "title": "run loop paths keeps the reason a provider gave for turning the request down",
+            "status": "passed",
+            "duration_ms": 49.110899999999674
+          },
+          {
+            "title": "run loop paths a run that failed calls the model no more, though its step ended on a tool call",
+            "status": "passed",
+            "duration_ms": 101.95440000000235
+          },
+          {
+            "title": "run loop paths a run that failed tells the tools it has in flight to stop",
+            "status": "passed",
+            "duration_ms": 42.69480000000112
+          },
+          {
+            "title": "run loop paths a run that failed leaves the signal of a run that went well alone",
+            "status": "passed",
+            "duration_ms": 58.91479999999865
+          },
+          {
+            "title": "run loop paths a subscription that hit its limit pauses the schedules of the connection the run billed",
+            "status": "passed",
+            "duration_ms": 62.8747000000003
+          },
+          {
+            "title": "run loop paths a subscription that hit its limit is lifted by a turn that goes through on it",
+            "status": "passed",
+            "duration_ms": 73.45980000000054
+          },
+          {
+            "title": "run loop paths a credential the provider turns away flags the connection the run billed",
+            "status": "passed",
+            "duration_ms": 62.03390000000218
+          },
+          {
+            "title": "run loop paths a credential the provider turns away is cleared by a turn that goes through on it",
+            "status": "passed",
+            "duration_ms": 76.47049999999945
+          },
+          {
+            "title": "run loop paths a credential the provider turns away on a Claude sign-in reads a 401 on a token renewed mid-run as an interruption, not a signed-out connection",
+            "status": "passed",
+            "duration_ms": 95.23760000000038
+          },
+          {
+            "title": "run loop paths a credential the provider turns away on a Claude sign-in still flags the connection when the token it ran on is the current one",
+            "status": "passed",
+            "duration_ms": 78.41489999999976
+          },
+          {
+            "title": "run loop paths a credential the provider turns away on a Claude sign-in keeps a lapsed token whose refresh token Anthropic refused as a signed-out connection",
+            "status": "passed",
+            "duration_ms": 64.75830000000133
+          },
+          {
+            "title": "run loop paths a credential the provider turns away leaves the keyless Rerun connection alone, its key is the hub one",
+            "status": "passed",
+            "duration_ms": 44.960299999998824
+          },
+          {
+            "title": "run loop paths the curator reviews a finished turn with what was asked and answered",
+            "status": "passed",
+            "duration_ms": 61.138199999997596
+          },
+          {
+            "title": "run loop paths the curator stays out of a failed turn",
+            "status": "passed",
+            "duration_ms": 42.14719999999943
+          },
+          {
+            "title": "run loop paths the curator stays out when the agent has self-improvement off",
+            "status": "passed",
+            "duration_ms": 51.30130000000281
+          },
+          {
+            "title": "run loop paths the curator stays out of a turn with no user text",
+            "status": "passed",
+            "duration_ms": 43.543299999997544
+          }
+        ]
+      },
+      {
+        "file": "src/runtime/loop.settle.test.ts",
+        "assertions": [
+          {
+            "title": "a run always reaches a terminal state fails a turn the provider finished on a usage limit",
+            "status": "passed",
+            "duration_ms": 384.1421999999993
+          },
+          {
+            "title": "a run always reaches a terminal state keeps a plain max_tokens truncation a success",
+            "status": "passed",
+            "duration_ms": 1445.3801000000003
+          },
+          {
+            "title": "a run always reaches a terminal state ends a turn the provider errored out on exactly once",
+            "status": "passed",
+            "duration_ms": 28.756199999999808
+          },
+          {
+            "title": "a run always reaches a terminal state fails a turn whose stream was cut, keeping what it already said",
+            "status": "passed",
+            "duration_ms": 35.83690000000024
+          },
+          {
+            "title": "a run always reaches a terminal state frees the conversation so the next message is accepted",
+            "status": "passed",
+            "duration_ms": 16.1862000000001
+          },
+          {
+            "title": "a run always reaches a terminal state cancels a hung run on demand and tells the hub the conversation is over",
+            "status": "passed",
+            "duration_ms": 15.679700000000594
+          },
+          {
+            "title": "a run always reaches a terminal state announces a skill proposal after the run is over",
+            "status": "passed",
+            "duration_ms": 89.93209999999999
+          },
+          {
+            "title": "a run always reaches a terminal state names the member who sent the message on the proposal and on the completion",
+            "status": "passed",
+            "duration_ms": 79.11189999999988
+          },
+          {
+            "title": "a run always reaches a terminal state says nothing of a proposal made by a run that failed",
+            "status": "passed",
+            "duration_ms": 45.720000000001164
+          },
+          {
+            "title": "a run always reaches a terminal state keeps what delegated tasks had already produced when the run is stopped",
+            "status": "passed",
+            "duration_ms": 33.23109999999906
+          },
+          {
+            "title": "a run always reaches a terminal state lets Stop free the conversation of a run whose end failed on the way",
+            "status": "passed",
+            "duration_ms": 77.40930000000117
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way keeps what it said and did, and the next turn reads it",
+            "status": "passed",
+            "duration_ms": 194.13130000000092
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way holds the next message until the turn is stored",
+            "status": "passed",
+            "duration_ms": 508.0725999999995
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way does not say the user stopped a run another coworker called",
+            "status": "passed",
+            "duration_ms": 150.03759999999966
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way says which call was cut before its result",
+            "status": "passed",
+            "duration_ms": 201.11329999999907
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way leaves no card waiting",
+            "status": "passed",
+            "duration_ms": 142.73759999999857
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way stores nothing of a turn that had only thought",
+            "status": "passed",
+            "duration_ms": 120.44880000000012
+          },
+          {
+            "title": "a run always reaches a terminal state a run stopped half way keeps the turn beside the results of its delegated tasks",
+            "status": "passed",
+            "duration_ms": 143.0681999999997
+          }
+        ]
+      },
+      {
+        "file": "src/runtime/partial-results.test.ts",
+        "assertions": [
+          {
+            "title": "partialResultsNote lists every finished task under a heading the next turn can quote",
+            "status": "passed",
+            "duration_ms": 1.663899999999984
+          }
+        ]
+      },
+      {
+        "file": "src/runtime/scheduler.test.ts",
+        "assertions": [
+          {
+            "title": "fireSchedule refuses a switched-off agent with a 403",
+            "status": "passed",
+            "duration_ms": 7.088200000000143
+          },
+          {
+            "title": "fireSchedule skips a managed-model run while the budget latch is armed, leaving the schedule due",
+            "status": "passed",
+            "duration_ms": 1.6162999999996828
+          },
+          {
+            "title": "fireSchedule fires through the latch when asked to ignore it",
+            "status": "passed",
+            "duration_ms": 1.1942999999992026
+          },
+          {
+            "title": "fireSchedule still fires an agent on its own key while the latch is armed",
+            "status": "passed",
+            "duration_ms": 0.5797000000002299
+          },
+          {
+            "title": "fireSchedule leaves the schedule due while another run of a coworker with a screen is live",
+            "status": "passed",
+            "duration_ms": 0.8243000000002212
+          },
+          {
+            "title": "fireSchedule fires beside a live run when the coworker has no screen to fight over",
+            "status": "passed",
+            "duration_ms": 0.43100000000049477
+          },
+          {
+            "title": "fireSchedule leaves the schedule due while its subscription is spent, and fires once it resets",
+            "status": "passed",
+            "duration_ms": 2.411599999999453
+          },
+          {
+            "title": "fireSchedule fires while its subscription is spent when a backup is free",
+            "status": "passed",
+            "duration_ms": 0.3238000000001193
+          },
+          {
+            "title": "fireSchedule fires a manual run through every latch",
+            "status": "passed",
+            "duration_ms": 0.3065999999998894
+          },
+          {
+            "title": "fireSchedule stamps the schedule, opens a schedule session, announces it and starts the run",
+            "status": "passed",
+            "duration_ms": 1.6954999999998108
+          },
+          {
+            "title": "fireSchedule does not stamp the schedule when told not to",
+            "status": "passed",
+            "duration_ms": 0.2973999999994703
+          },
+          {
+            "title": "fireSchedule hands back the run already in flight instead of starting a second one",
+            "status": "passed",
+            "duration_ms": 0.28629999999975553
+          },
+          {
+            "title": "fireSchedule fires again once the previous run has settled, even on error",
+            "status": "passed",
+            "duration_ms": 1.2681000000011409
+          },
+          {
+            "title": "fireSchedule deletes a one-off once its run is done, as it was fired and at the stamp it was fired with",
+            "status": "passed",
+            "duration_ms": 0.6005999999997584
+          },
+          {
+            "title": "fireSchedule keeps a one-off whose run stopped on a question",
+            "status": "passed",
+            "duration_ms": 0.2334000000009837
+          },
+          {
+            "title": "fireSchedule keeps a one-off whose run ended error",
+            "status": "passed",
+            "duration_ms": 0.2824000000000524
+          },
+          {
+            "title": "fireSchedule keeps a one-off whose run ended cancelled",
+            "status": "passed",
+            "duration_ms": 0.15489999999954307
+          },
+          {
+            "title": "fireSchedule never deletes a cron, nor a one-off run by hand",
+            "status": "passed",
+            "duration_ms": 0.16769999999996799
+          },
+          {
+            "title": "fireSchedule frees the schedule even when the delete throws",
+            "status": "passed",
+            "duration_ms": 0.6638999999995576
+          },
+          {
+            "title": "fireSchedule does not collapse two calls racing before the first run has started",
+            "status": "passed",
+            "duration_ms": 0.4489999999987049
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff wakes it in a check-in for that promise, with no scheduled run and no session announced",
+            "status": "passed",
+            "duration_ms": 0.7762000000002445
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff spends the occurrence without waking it once the promises of the day are used up",
+            "status": "passed",
+            "duration_ms": 0.4113999999990483
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff still wakes it past the cap when someone pressed Run now",
+            "status": "passed",
+            "duration_ms": 0.4992999999994936
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff leaves it due while another check-in runs, which would never read what was promised",
+            "status": "passed",
+            "duration_ms": 0.7195000000010623
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff leaves it due while the credit is out, unless someone pressed Run now",
+            "status": "passed",
+            "duration_ms": 0.5167000000001281
+          },
+          {
+            "title": "fireSchedule on a promise of the Chief of Staff runs its other routines, and a coworker asking for a check-in, as before",
+            "status": "passed",
+            "duration_ms": 0.3208999999988009
+          },
+          {
+            "title": "startScheduler ticks at once and then every 30 seconds until stopped",
+            "status": "passed",
+            "duration_ms": 40.98559999999998
+          },
+          {
+            "title": "startScheduler fires only the due schedules of enabled agents",
+            "status": "passed",
+            "duration_ms": 1.0927000000010594
+          },
+          {
+            "title": "startScheduler keeps ticking the other agents when one fails to list its schedules",
+            "status": "passed",
+            "duration_ms": 1.2690000000002328
+          },
+          {
+            "title": "startScheduler logs a tick that cannot list the agents and tries again on the next one",
+            "status": "passed",
+            "duration_ms": 1.0095000000001164
+          },
+          {
+            "title": "startScheduler treats a budget skip as routine and a launch failure as an error",
+            "status": "passed",
+            "duration_ms": 1.2090000000007421
+          },
+          {
+            "title": "startScheduler treats a busy coworker and a spent subscription as routine skips",
+            "status": "passed",
+            "duration_ms": 1.038300000000163
+          },
+          {
+            "title": "startScheduler fires the schedules of one coworker one after the other when two are due together",
+            "status": "passed",
+            "duration_ms": 0.8188000000009197
+          },
+          {
+            "title": "startScheduler still fails loudly on a conflict the launch raises without a hold code",
+            "status": "passed",
+            "duration_ms": 0.841099999999642
+          }
+        ]
+      },
+      {
+        "file": "src/db/repos/runs.test.ts",
+        "assertions": [
+          {
+            "title": "run lifecycle starts a running row with no usage",
+            "status": "passed",
+            "duration_ms": 212.7920999999999
+          },
+          {
+            "title": "run lifecycle generates an id when none is given",
+            "status": "passed",
+            "duration_ms": 5.985700000000179
+          },
+          {
+            "title": "run lifecycle finishes with the usage columns, the cost and the step count",
+            "status": "passed",
+            "duration_ms": 16.165899999999965
+          },
+          {
+            "title": "run lifecycle folds the context occupancy into the usage json",
+            "status": "passed",
+            "duration_ms": 7.749900000000025
+          },
+          {
+            "title": "run lifecycle stores a null usage as json null",
+            "status": "passed",
+            "duration_ms": 5.336700000000064
+          },
+          {
+            "title": "run lifecycle fails and cancels",
+            "status": "passed",
+            "duration_ms": 18.422199999999975
+          },
+          {
+            "title": "run lifecycle returns undefined for an unknown run",
+            "status": "passed",
+            "duration_ms": 1.6901000000000295
+          },
+          {
+            "title": "failInterruptedRuns marks every running row as interrupted and returns them",
+            "status": "passed",
+            "duration_ms": 334.71029999999996
+          },
+          {
+            "title": "failInterruptedRuns returns an empty list when nothing is running",
+            "status": "passed",
+            "duration_ms": 0.9574000000000069
+          },
+          {
+            "title": "listRunsByAgent lists newest first and honours the limit",
+            "status": "passed",
+            "duration_ms": 285.0999999999999
+          },
+          {
+            "title": "listRunsByAgent narrows to one session and one status",
+            "status": "passed",
+            "duration_ms": 188.67859999999973
+          },
+          {
+            "title": "aggregateUsageByDay sums done runs by day and model, oldest day first",
+            "status": "passed",
+            "duration_ms": 235.3336000000004
+          },
+          {
+            "title": "aggregateUsageByDay drops runs started before sinceIso",
+            "status": "passed",
+            "duration_ms": 0.8238999999998668
+          },
+          {
+            "title": "aggregateUsageByDay is empty for an agent without runs",
+            "status": "passed",
+            "duration_ms": 185.86490000000003
+          }
+        ]
+      },
+      {
+        "file": "src/http/routes/schedules.test.ts",
+        "assertions": [
+          {
+            "title": "the zone of a new schedule takes the workspace time zone when none is given, and keeps its own otherwise",
+            "status": "passed",
+            "duration_ms": 78.51449999999932
+          },
+          {
+            "title": "the zone of a new schedule leaves a routine written again under its name in its own zone",
+            "status": "passed",
+            "duration_ms": 25.754299999999603
+          },
+          {
+            "title": "creating a schedule starts from an empty list",
+            "status": "passed",
+            "duration_ms": 1.810099999999693
+          },
+          {
+            "title": "creating a schedule creates a recurring schedule following the agent model",
+            "status": "passed",
+            "duration_ms": 20.49210000000039
+          },
+          {
+            "title": "creating a schedule creates a one-off schedule",
+            "status": "passed",
+            "duration_ms": 2.763500000000022
+          },
+          {
+            "title": "creating a schedule refuses both a cron and a runAt",
+            "status": "passed",
+            "duration_ms": 1.7718999999997322
+          },
+          {
+            "title": "creating a schedule refuses neither a cron nor a runAt",
+            "status": "passed",
+            "duration_ms": 0.8510000000005675
+          },
+          {
+            "title": "creating a schedule refuses an invalid cron",
+            "status": "passed",
+            "duration_ms": 0.7317999999995664
+          },
+          {
+            "title": "creating a schedule refuses an invalid runAt",
+            "status": "passed",
+            "duration_ms": 0.6922999999997046
+          },
+          {
+            "title": "creating a schedule refuses a timezone croner cannot run",
+            "status": "passed",
+            "duration_ms": 1.0237999999999374
+          },
+          {
+            "title": "creating a schedule refuses a schedule without a body",
+            "status": "passed",
+            "duration_ms": 0.8800999999994019
+          },
+          {
+            "title": "reading a schedule reads one back by slug",
+            "status": "passed",
+            "duration_ms": 24.53110000000015
+          },
+          {
+            "title": "reading a schedule 404s on an unknown slug",
+            "status": "passed",
+            "duration_ms": 0.8944000000001324
+          },
+          {
+            "title": "PATCH a schedule 404s on an unknown slug",
+            "status": "passed",
+            "duration_ms": 0.6747999999997774
+          },
+          {
+            "title": "PATCH a schedule changes only the fields it is given",
+            "status": "passed",
+            "duration_ms": 17.698199999999815
+          },
+          {
+            "title": "PATCH a schedule clears the model pin with null",
+            "status": "passed",
+            "duration_ms": 35.072299999999814
+          },
+          {
+            "title": "PATCH a schedule swaps the cron and the body",
+            "status": "passed",
+            "duration_ms": 23.395400000000336
+          },
+          {
+            "title": "PATCH a schedule refuses an invalid cron, runAt or timezone",
+            "status": "passed",
+            "duration_ms": 12.200799999999617
+          },
+          {
+            "title": "PATCH a schedule renames the label and keeps the slug, so a later toggle stays in the same file",
+            "status": "passed",
+            "duration_ms": 52.25840000000062
+          },
+          {
+            "title": "PATCH a schedule refuses an empty name",
+            "status": "passed",
+            "duration_ms": 17.980099999999766
+          },
+          {
+            "title": "PATCH a schedule keeps the cron when a runAt is added",
+            "status": "passed",
+            "duration_ms": 24.73120000000017
+          },
+          {
+            "title": "a script on a linked computer names its computer by #handle, name or id, and keeps the id",
+            "status": "passed",
+            "duration_ms": 34.125999999999294
+          },
+          {
+            "title": "a script on a linked computer refuses a computer nobody linked",
+            "status": "passed",
+            "duration_ms": 0.8217000000004191
+          },
+          {
+            "title": "a script on a linked computer keeps a computer unlinked since, when the routine already ran there",
+            "status": "passed",
+            "duration_ms": 41.251000000000204
+          },
+          {
+            "title": "running and deleting a schedule 404s on running an unknown slug",
+            "status": "passed",
+            "duration_ms": 0.6131999999997788
+          },
+          {
+            "title": "running and deleting a schedule fires a manual run without marking the schedule fired and past the budget latch",
+            "status": "passed",
+            "duration_ms": 20.533300000000054
+          },
+          {
+            "title": "running and deleting a schedule deletes a schedule",
+            "status": "passed",
+            "duration_ms": 3.918999999999869
+          },
+          {
+            "title": "running a schedule while the install is pending refuses a manual run of a schedule still paused for the install",
+            "status": "passed",
+            "duration_ms": 20.818900000000212
+          },
+          {
+            "title": "running a schedule while the install is pending runs a schedule the user switched on by skipping the setup",
+            "status": "passed",
+            "duration_ms": 24.581600000000435
+          }
+        ]
+      },
+      {
+        "file": "src/http/routes/triggers.fire.test.ts",
+        "assertions": [
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 404 on a wrong token, without saying the trigger exists",
+            "status": "passed",
+            "duration_ms": 13.15269999999964
+          },
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 404 on a token of a different length",
+            "status": "passed",
+            "duration_ms": 1.4263999999998305
+          },
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 404 for a disabled trigger even with the right token",
+            "status": "passed",
+            "duration_ms": 7.399599999999737
+          },
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 404 for an unknown trigger",
+            "status": "passed",
+            "duration_ms": 0.8183999999996558
+          },
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 404 for a slug trying to climb out of the triggers directory",
+            "status": "passed",
+            "duration_ms": 0.8850999999999658
+          },
+          {
+            "title": "POST /agents/:id/triggers/:slug/fire answers 405 with the allowed methods when the caller used another verb",
+            "status": "passed",
+            "duration_ms": 1.2892000000001644
+          }
+        ]
+      },
+      {
+        "file": "src/http/routes/workspace-usage.test.ts",
+        "assertions": [
+          {
+            "title": "GET /usage/runs reads the runs of every coworker in the window, newest first, plus the ones still running",
+            "status": "passed",
+            "duration_ms": 13.7496000000001
+          },
+          {
+            "title": "GET /usage/runs keeps an unknown price unknown instead of zero",
+            "status": "passed",
+            "duration_ms": 3.5747999999998683
+          },
+          {
+            "title": "GET /usage/runs names who started a run, and leaves an old chat not recorded",
+            "status": "passed",
+            "duration_ms": 3.0019999999999527
+          },
+          {
+            "title": "GET /usage/runs with since, keeps only what changed after it and what still runs",
+            "status": "passed",
+            "duration_ms": 2.529099999999744
+          },
+          {
+            "title": "GET /usage/runs with since, hands back the end of a run that started before the window",
+            "status": "passed",
+            "duration_ms": 5.1422999999999774
+          },
+          {
+            "title": "GET /usage/runs reads only the coworkers it is given",
+            "status": "passed",
+            "duration_ms": 1.8890999999998712
+          },
+          {
+            "title": "GET /usage/runs refuses a window that ends before it starts",
+            "status": "passed",
+            "duration_ms": 0.5664999999999054
+          }
+        ]
+      },
+      {
+        "file": "src/tools/builtin/call-agent.chain.test.ts",
+        "assertions": [
+          {
+            "title": "call_agent chain of calls (RER-409) hands the callee the chain it came through",
+            "status": "passed",
+            "duration_ms": 4.294299999999907
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) lets a callee answer the coworker that called it once, then refuses the ping-pong",
+            "status": "passed",
+            "duration_ms": 1.5810999999999922
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) refuses a coworker of the chain that is not the direct caller",
+            "status": "passed",
+            "duration_ms": 0.5910999999999831
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) stops a chain at 5 coworkers",
+            "status": "passed",
+            "duration_ms": 0.9963999999999942
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) refuses a coworker deleted since the run started, without opening a session",
+            "status": "passed",
+            "duration_ms": 0.4288999999999987
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) refuses a coworker deleted while the call reached the hub, without starting its run",
+            "status": "passed",
+            "duration_ms": 0.37010000000009313
+          },
+          {
+            "title": "call_agent chain of calls (RER-409) sets nothing off for a caller stopped while the call reached the hub",
+            "status": "passed",
+            "duration_ms": 0.467200000000048
+          }
+        ]
+      },
+      {
+        "file": "src/tools/builtin/call-agent.gaps.test.ts",
+        "assertions": [
+          {
+            "title": "call_agent refuses to call an agent that is switched off, before opening a session",
+            "status": "passed",
+            "duration_ms": 3.8205999999997857
+          },
+          {
+            "title": "call_agent lets the callee call coworkers but not self-improve, leaving its own config alone",
+            "status": "passed",
+            "duration_ms": 199.08809999999994
+          },
+          {
+            "title": "call_agent leaves the callee without call_agent when its own settings turn it off",
+            "status": "passed",
+            "duration_ms": 2.9934999999998126
+          },
+          {
+            "title": "call_agent puts the context above the message",
+            "status": "passed",
+            "duration_ms": 1.973600000000033
+          },
+          {
+            "title": "call_agent opens an agent-sourced session that records who called",
+            "status": "passed",
+            "duration_ms": 3.8793000000000575
+          },
+          {
+            "title": "call_agent closes the mirrored session with an error when the run cannot start",
+            "status": "passed",
+            "duration_ms": 2.9103000000000065
+          },
+          {
+            "title": "call_agent stringifies a non-Error start failure",
+            "status": "passed",
+            "duration_ms": 2.8842999999999392
+          },
+          {
+            "title": "call_agent with wait returns the answer and reports progress as it streams",
+            "status": "passed",
+            "duration_ms": 4.3892000000000735
+          },
+          {
+            "title": "call_agent with wait says so when the callee answers with no text",
+            "status": "passed",
+            "duration_ms": 3.2783999999999196
+          },
+          {
+            "title": "call_agent with wait reports a stream error when the callee said nothing",
+            "status": "passed",
+            "duration_ms": 3.6485999999999876
+          },
+          {
+            "title": "call_agent with wait reports a stream that throws mid-way",
+            "status": "passed",
+            "duration_ms": 4.411100000000033
+          },
+          {
+            "title": "call_agent with wait stops following the callee when the calling run is stopped",
+            "status": "passed",
+            "duration_ms": 18.575800000000072
+          }
+        ]
+      },
+      {
+        "file": "src/tools/builtin/call-agent.test.ts",
+        "assertions": [
+          {
+            "title": "resolveTargetAgent resolves by exact id",
+            "status": "passed",
+            "duration_ms": 7.370400000000018
+          },
+          {
+            "title": "resolveTargetAgent resolves by case-insensitive name",
+            "status": "passed",
+            "duration_ms": 1.7965999999998985
+          },
+          {
+            "title": "resolveTargetAgent rejects an unknown agent name",
+            "status": "passed",
+            "duration_ms": 1.771600000000035
+          },
+          {
+            "title": "resolveTargetAgent rejects when there are no other agents",
+            "status": "passed",
+            "duration_ms": 0.4511999999999716
+          },
+          {
+            "title": "callTargetsOf offers every coworker but the caller and the delegates when the hub names nobody",
+            "status": "passed",
+            "duration_ms": 2.915200000000141
+          },
+          {
+            "title": "callTargetsOf keeps only the coworkers the person behind the run reaches",
+            "status": "passed",
+            "duration_ms": 1.5947999999998501
+          },
+          {
+            "title": "callTargetsOf offers nobody to someone who reaches no other coworker",
+            "status": "passed",
+            "duration_ms": 1.5839000000000851
+          },
+          {
+            "title": "callTargetsOf offers the Chief of Staff beside the coworkers, by its name or its id, and never to itself",
+            "status": "passed",
+            "duration_ms": 2.11220000000003
+          },
+          {
+            "title": "callTargetsOf keeps the Chief of Staff for someone kept out of every Box only when the hub names it",
+            "status": "passed",
+            "duration_ms": 0.9347000000000207
+          },
+          {
+            "title": "call_agent for someone kept out of a Box never names a coworker they cannot reach",
+            "status": "passed",
+            "duration_ms": 1.4625999999998385
+          },
+          {
+            "title": "call_agent for someone kept out of a Box refuses to call it, by id or by name, without naming it back",
+            "status": "passed",
+            "duration_ms": 2.8268000000000484
+          },
+          {
+            "title": "call_agent for someone kept out of a Box hands the same reach down to the coworker it calls",
+            "status": "passed",
+            "duration_ms": 284.2205999999999
+          },
+          {
+            "title": "call_agent tool availability exposes call_agent whenever a roster is present",
+            "status": "passed",
+            "duration_ms": 0.6319999999998345
+          },
+          {
+            "title": "sessions origin trace creates the callee system db with origin columns",
+            "status": "passed",
+            "duration_ms": 0.5670999999999822
+          },
+          {
+            "title": "sessions origin trace stores and returns the origin of a session",
+            "status": "passed",
+            "duration_ms": 3.1924999999998818
+          },
+          {
+            "title": "call_agent session mirroring announces the callee session to the hub before the run starts",
+            "status": "passed",
+            "duration_ms": 6.400699999999915
+          },
+          {
+            "title": "call_agent tells the coworker it calls who is calling names the caller and says whether it waits (true)",
+            "status": "passed",
+            "duration_ms": 3.8134000000000015
+          },
+          {
+            "title": "call_agent tells the coworker it calls who is calling names the caller and says whether it waits (false)",
+            "status": "passed",
+            "duration_ms": 3.6111000000000786
+          },
+          {
+            "title": "call_agent to the Chief of Staff names it as the roster does, not by its fixed id",
+            "status": "passed",
+            "duration_ms": 272.35289999999986
+          },
+          {
+            "title": "call_agent progress part emits before its first await, so parts land in call order",
+            "status": "passed",
+            "duration_ms": 7.43119999999999
+          },
+          {
+            "title": "call_agent progress part still emits one for a call it refuses",
+            "status": "passed",
+            "duration_ms": 1.0549000000000888
+          }
+        ]
+      },
+      {
+        "file": "src/tools/builtin/delegate.test.ts",
+        "assertions": [
+          {
+            "title": "delegate_tasks runs the child on a locked-down copy of the parent pinned to the running model",
+            "status": "passed",
+            "duration_ms": 372.8729000000001
+          },
+          {
+            "title": "delegate_tasks runs the child in the workspace of its caller, so a path its task names is the caller's file",
+            "status": "passed",
+            "duration_ms": 126.77350000000001
+          },
+          {
+            "title": "delegate_tasks leaves what the child wrote with its caller, and deletes only the child",
+            "status": "failed",
+            "duration_ms": 154.95309999999995
+          },
+          {
+            "title": "delegate_tasks gives the caller its workspace back when the child fails to start",
+            "status": "passed",
+            "duration_ms": 211.2781
+          },
+          {
+            "title": "delegate_tasks puts every parallel child in that same workspace",
+            "status": "passed",
+            "duration_ms": 436.5511999999999
+          },
+          {
+            "title": "delegate_tasks tells the caller its sub-coworkers work on its own files",
+            "status": "passed",
+            "duration_ms": 0.6804999999999382
+          },
+          {
+            "title": "delegate_tasks makes the hub know the child as the coworker that delegated",
+            "status": "passed",
+            "duration_ms": 198.6929
+          },
+          {
+            "title": "delegate_tasks keeps paid data for the child only where the user waived the asking",
+            "status": "passed",
+            "duration_ms": 237.942
+          },
+          {
+            "title": "delegate_tasks pins no connection when the parent resolved none",
+            "status": "passed",
+            "duration_ms": 192.48500000000013
+          },
+          {
+            "title": "delegate_tasks runs the child at the effort of the turn that started it",
+            "status": "passed",
+            "duration_ms": 190.3433
+          },
+          {
+            "title": "delegate_tasks leaves out the parent's saved effort when the turn runs without one",
+            "status": "passed",
+            "duration_ms": 186.51810000000023
+          },
+          {
+            "title": "delegate_tasks puts the context above the task behind a separator",
+            "status": "passed",
+            "duration_ms": 362.9294
+          },
+          {
+            "title": "delegate_tasks returns one section per task, in the order given, whatever order they finish in",
+            "status": "passed",
+            "duration_ms": 391.1162999999997
+          },
+          {
+            "title": "delegate_tasks never runs more than four children at once",
+            "status": "passed",
+            "duration_ms": 1278.1872999999996
+          },
+          {
+            "title": "delegate_tasks turns a child that throws into an error line and keeps going",
+            "status": "passed",
+            "duration_ms": 385.3949999999995
+          },
+          {
+            "title": "delegate_tasks reports a child whose stream failed without any text as stopped",
+            "status": "passed",
+            "duration_ms": 200.5661
+          },
+          {
+            "title": "delegate_tasks starts nothing when the calling run is already stopped",
+            "status": "passed",
+            "duration_ms": 0.8795000000000073
+          },
+          {
+            "title": "delegate_tasks shows every task as stopped when the calling run is stopped, started or not",
+            "status": "passed",
+            "duration_ms": 848.8112000000001
+          },
+          {
+            "title": "delegate_tasks keeps a task that failed on its own as an error when the calling run is stopped",
+            "status": "passed",
+            "duration_ms": 405.09100000000035
+          },
+          {
+            "title": "delegate_tasks falls back on the tool call signal when the run has none",
+            "status": "passed",
+            "duration_ms": 0.5021999999999025
+          },
+          {
+            "title": "delegate_tasks deletes every child, whether it succeeded or failed",
+            "status": "failed",
+            "duration_ms": 370.21879999999965
+          },
+          {
+            "title": "delegate_tasks keeps the answers of finished tasks as partial results",
+            "status": "passed",
+            "duration_ms": 399.03269999999975
+          },
+          {
+            "title": "delegate_tasks streams the progress of every task under the tool call id",
+            "status": "passed",
+            "duration_ms": 185.2507999999998
+          },
+          {
+            "title": "delegate_tasks says so when a child returns no text",
+            "status": "passed",
+            "duration_ms": 266.3215
+          }
+        ]
+      },
+      {
+        "file": "src/tools/builtin/sub-run-watch.test.ts",
+        "assertions": [
+          {
+            "title": "followSubRun collects text, steps and the current tool",
+            "status": "passed",
+            "duration_ms": 6.956099999999992
+          },
+          {
+            "title": "followSubRun times each call, marks the failed ones and keeps the streak",
+            "status": "passed",
+            "duration_ms": 2.7362999999999147
+          },
+          {
+            "title": "followSubRun counts consecutive failures until a call succeeds",
+            "status": "passed",
+            "duration_ms": 1.3887000000000853
+          },
+          {
+            "title": "followSubRun ignores a result whose call it never saw",
+            "status": "passed",
+            "duration_ms": 0.8125
+          },
+          {
+            "title": "followSubRun keeps only the recent calls",
+            "status": "passed",
+            "duration_ms": 0.6542000000000598
+          },
+          {
+            "title": "followSubRun counts a part it does not report as activity",
+            "status": "passed",
+            "duration_ms": 0.9223000000000638
+          },
+          {
+            "title": "followSubRun does not count a run waiting on mcp__rerun__call_agent as idle, then watches it again",
+            "status": "passed",
+            "duration_ms": 0.939200000000028
+          },
+          {
+            "title": "followSubRun does not count a run waiting on call_agent as idle, then watches it again",
+            "status": "passed",
+            "duration_ms": 0.7877999999999474
+          },
+          {
+            "title": "followSubRun does not count a run waiting on delegate_tasks as idle, then watches it again",
+            "status": "passed",
+            "duration_ms": 0.6896000000000413
+          },
+          {
+            "title": "followSubRun still stops a run silent on any other tool",
+            "status": "passed",
+            "duration_ms": 0.7324999999999591
+          },
+          {
+            "title": "followSubRun aborts a run that stays silent for the idle timeout and returns what it had said",
+            "status": "passed",
+            "duration_ms": 0.5244999999999891
+          },
+          {
+            "title": "followSubRun aborts the run when the calling run is stopped",
+            "status": "passed",
+            "duration_ms": 0.7082000000000335
+          },
+          {
+            "title": "followSubRun stops one task on demand",
+            "status": "passed",
+            "duration_ms": 0.5874999999999773
+          },
+          {
+            "title": "followSubRun reports a run that ended on a stream error without any text",
+            "status": "passed",
+            "duration_ms": 0.3865000000000691
+          },
+          {
+            "title": "endSubRun tells a stop from a failure",
+            "status": "passed",
+            "duration_ms": 0.38189999999997326
+          },
+          {
+            "title": "renderSubRunOutcome returns the text of a finished run as is",
+            "status": "passed",
+            "duration_ms": 0.2977000000000771
+          },
+          {
+            "title": "renderSubRunOutcome keeps the partial work and the tools tried when the run was stopped",
+            "status": "passed",
+            "duration_ms": 0.2817000000000007
+          },
+          {
+            "title": "summarizeToolInput picks the field that says what the call does and truncates it",
+            "status": "passed",
+            "duration_ms": 0.4190000000000964
+          },
+          {
+            "title": "isFailureResult recognises the failure markers of the builtin tools in every result shape",
+            "status": "passed",
+            "duration_ms": 0.3210000000000264
+          },
+          {
+            "title": "snapshotSubRun reports idle time for a running task only",
+            "status": "passed",
+            "duration_ms": 0.8011999999999944
+          },
+          {
+            "title": "snapshotSubRun dates calls relative to now instead of shipping timestamps",
+            "status": "passed",
+            "duration_ms": 0.3664999999999736
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "retest",
+    "files": 1,
+    "passed": 22,
+    "failed": 2,
+    "skipped": 0,
+    "cases": [
+      {
+        "file": "src/tools/builtin/delegate.test.ts",
+        "assertions": [
+          {
+            "title": "delegate_tasks runs the child on a locked-down copy of the parent pinned to the running model",
+            "status": "passed",
+            "duration_ms": 461.6165000000001
+          },
+          {
+            "title": "delegate_tasks runs the child in the workspace of its caller, so a path its task names is the caller's file",
+            "status": "passed",
+            "duration_ms": 303.71979999999985
+          },
+          {
+            "title": "delegate_tasks leaves what the child wrote with its caller, and deletes only the child",
+            "status": "failed",
+            "duration_ms": 325.2399000000005
+          },
+          {
+            "title": "delegate_tasks gives the caller its workspace back when the child fails to start",
+            "status": "passed",
+            "duration_ms": 121.0625
+          },
+          {
+            "title": "delegate_tasks puts every parallel child in that same workspace",
+            "status": "passed",
+            "duration_ms": 613.9199000000008
+          },
+          {
+            "title": "delegate_tasks tells the caller its sub-coworkers work on its own files",
+            "status": "passed",
+            "duration_ms": 1.7726000000002387
+          },
+          {
+            "title": "delegate_tasks makes the hub know the child as the coworker that delegated",
+            "status": "passed",
+            "duration_ms": 313.52729999999974
+          },
+          {
+            "title": "delegate_tasks keeps paid data for the child only where the user waived the asking",
+            "status": "passed",
+            "duration_ms": 207.7526999999991
+          },
+          {
+            "title": "delegate_tasks pins no connection when the parent resolved none",
+            "status": "passed",
+            "duration_ms": 211.1368999999995
+          },
+          {
+            "title": "delegate_tasks runs the child at the effort of the turn that started it",
+            "status": "passed",
+            "duration_ms": 221.92439999999988
+          },
+          {
+            "title": "delegate_tasks leaves out the parent's saved effort when the turn runs without one",
+            "status": "passed",
+            "duration_ms": 211.64010000000053
+          },
+          {
+            "title": "delegate_tasks puts the context above the task behind a separator",
+            "status": "passed",
+            "duration_ms": 420.4290999999994
+          },
+          {
+            "title": "delegate_tasks returns one section per task, in the order given, whatever order they finish in",
+            "status": "passed",
+            "duration_ms": 466.71309999999903
+          },
+          {
+            "title": "delegate_tasks never runs more than four children at once",
+            "status": "passed",
+            "duration_ms": 1473.9493000000002
+          },
+          {
+            "title": "delegate_tasks turns a child that throws into an error line and keeps going",
+            "status": "passed",
+            "duration_ms": 280.35289999999986
+          },
+          {
+            "title": "delegate_tasks reports a child whose stream failed without any text as stopped",
+            "status": "passed",
+            "duration_ms": 197.2466000000004
+          },
+          {
+            "title": "delegate_tasks starts nothing when the calling run is already stopped",
+            "status": "passed",
+            "duration_ms": 1.5258999999987282
+          },
+          {
+            "title": "delegate_tasks shows every task as stopped when the calling run is stopped, started or not",
+            "status": "passed",
+            "duration_ms": 657.4835999999996
+          },
+          {
+            "title": "delegate_tasks keeps a task that failed on its own as an error when the calling run is stopped",
+            "status": "passed",
+            "duration_ms": 414.39720000000125
+          },
+          {
+            "title": "delegate_tasks falls back on the tool call signal when the run has none",
+            "status": "passed",
+            "duration_ms": 1.0390000000006694
+          },
+          {
+            "title": "delegate_tasks deletes every child, whether it succeeded or failed",
+            "status": "failed",
+            "duration_ms": 435.8129000000008
+          },
+          {
+            "title": "delegate_tasks keeps the answers of finished tasks as partial results",
+            "status": "passed",
+            "duration_ms": 519.1178
+          },
+          {
+            "title": "delegate_tasks streams the progress of every task under the tool call id",
+            "status": "passed",
+            "duration_ms": 229.95900000000074
+          },
+          {
+            "title": "delegate_tasks says so when a child returns no text",
+            "status": "passed",
+            "duration_ms": 220.52410000000054
+          }
+        ]
+      }
+    ]
+  }
+]

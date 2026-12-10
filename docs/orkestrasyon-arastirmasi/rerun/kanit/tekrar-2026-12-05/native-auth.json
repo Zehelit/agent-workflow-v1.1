@@ -1,0 +1,16 @@
+{
+  "createStatus": 201,
+  "listStatus": 200,
+  "connection": {
+    "id": "ocv7cb766d809g0rftzhx",
+    "provider": "codex",
+    "connected": false
+  },
+  "connections": [
+    {
+      "id": "ocv7cb766d809g0rftzhx",
+      "provider": "codex",
+      "connected": false
+    }
+  ]
+}

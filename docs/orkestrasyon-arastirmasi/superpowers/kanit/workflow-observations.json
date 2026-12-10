@@ -1,0 +1,2134 @@
+{
+  "dependent": {
+    "commits": {
+      "bad": "f5f450af1b7e3721b4d756c282f322e9c9be7fdf",
+      "bad2": "077c7030c401ed4da118dd65b376740e50a38fad",
+      "fixed": "2df070bff70bdd0853690a30050d667ad001e3ab",
+      "two": "e61922d5acfd6781011d4062310db4dc0c71f647"
+    },
+    "review_hashes": {
+      "first": "0d73ee0a58aff99b623f7a6d3f041fee04a88c59b81fc8f32b65ffd138face56",
+      "followup": "b77722597a2d76b288bae64d830b3b424c568dd1bc92806252a8db29d4d36b83",
+      "second": "d612d6447fea120e8717c4f343cf43d616d09c96c930fe6ae12031aa8822a4fd",
+      "final": "142cc1e759f43aa73a412877c8b5cf30e1e3fa7c5d9aa788dc5f4337d5f9d44f"
+    },
+    "acceptance_order": [
+      "A-reviewed",
+      "B-reviewed"
+    ],
+    "recoveries": [
+      {
+        "completed": [
+          1
+        ],
+        "next": 2,
+        "head": "2df070bff70bdd0853690a30050d667ad001e3ab",
+        "ledger": "# SDD ledger — plan: dependent.md\nTask 1: complete (commits 1adf65a..2df070b, review clean)\n"
+      }
+    ],
+    "native": {
+      "receipt": {
+        "parent_thread": "01a239b5-b7a3-7300-87f5-6335b9f57799",
+        "parent_turn": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+        "status": "completed",
+        "root_items": [
+          "userMessage",
+          "agentMessage",
+          "userMessage",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "subAgentActivity",
+          "subAgentActivity",
+          "collabAgentToolCall",
+          "agentMessage"
+        ],
+        "activities": [
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "low",
+            "id": "resp_b222ab9a29dd4b119441ab406df788b584843",
+            "kind": "started",
+            "agentThreadId": "01a239b5-ba3d-7ff1-8155-154d6a2738c1",
+            "agentPath": "/root/implement_a",
+            "startedAtMs": 1796264540746,
+            "completedAtMs": 1796264540746
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-ba49-79c3-919f-1ed1d991a740",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-ba3d-7ff1-8155-154d6a2738c1",
+            "agentPath": "/root/implement_a",
+            "startedAtMs": 1796264541037,
+            "completedAtMs": 1796264541037
+          },
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "medium",
+            "id": "resp_e575c6c1c9c2433ea19476a833cbc02f92dd8",
+            "kind": "started",
+            "agentThreadId": "01a239b5-c087-70c1-8287-31094c899ab0",
+            "agentPath": "/root/review_a",
+            "startedAtMs": 1796264542351,
+            "completedAtMs": 1796264542351
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-c08f-7052-91f4-8fa0e3af6fd9",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-c087-70c1-8287-31094c899ab0",
+            "agentPath": "/root/review_a",
+            "startedAtMs": 1796264542675,
+            "completedAtMs": 1796264542675
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "resp_0ac314f82a104258a2acae6359aaae2984b4b",
+            "kind": "interacted",
+            "agentThreadId": "01a239b5-ba3d-7ff1-8155-154d6a2738c1",
+            "agentPath": "/root/implement_a",
+            "startedAtMs": 1796264542826,
+            "completedAtMs": 1796264542829
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-c26a-7fe1-8076-56a39f33f499",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-ba3d-7ff1-8155-154d6a2738c1",
+            "agentPath": "/root/implement_a",
+            "startedAtMs": 1796264543084,
+            "completedAtMs": 1796264543084
+          },
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "medium",
+            "id": "resp_d850cbca58f64ef7af2456f2f4213c03f0b7c",
+            "kind": "started",
+            "agentThreadId": "01a239b5-c7a0-7de0-8879-fb6b19c245b2",
+            "agentPath": "/root/rereview_a",
+            "startedAtMs": 1796264544166,
+            "completedAtMs": 1796264544166
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-c7a6-7383-90ae-912c4b01e676",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-c7a0-7de0-8879-fb6b19c245b2",
+            "agentPath": "/root/rereview_a",
+            "startedAtMs": 1796264544476,
+            "completedAtMs": 1796264544476
+          },
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "low",
+            "id": "resp_3d841eda3d754143b3744baf010b0d1e81512",
+            "kind": "started",
+            "agentThreadId": "01a239b5-cb74-7ad3-b4da-7bd69bc622ca",
+            "agentPath": "/root/implement_b",
+            "startedAtMs": 1796264545147,
+            "completedAtMs": 1796264545147
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-cb7b-7412-aa54-6607bd9ea9a2",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-cb74-7ad3-b4da-7bd69bc622ca",
+            "agentPath": "/root/implement_b",
+            "startedAtMs": 1796264545478,
+            "completedAtMs": 1796264545478
+          },
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "medium",
+            "id": "resp_dd97e9857ebb44beb7eb7470f8a2199307e85",
+            "kind": "started",
+            "agentThreadId": "01a239b5-d0d7-7e53-bb90-3917524b99a3",
+            "agentPath": "/root/review_b",
+            "startedAtMs": 1796264546525,
+            "completedAtMs": 1796264546525
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-d0dd-75a0-be22-58a2e73b0b87",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-d0d7-7e53-bb90-3917524b99a3",
+            "agentPath": "/root/review_b",
+            "startedAtMs": 1796264546826,
+            "completedAtMs": 1796264546826
+          },
+          {
+            "type": "subAgentActivity",
+            "model": "gpt-6.2-sol",
+            "reasoningEffort": "high",
+            "id": "resp_e1596921a35b468e8bf3dbf530081b14bda58",
+            "kind": "started",
+            "agentThreadId": "01a239b5-d539-7800-b9ca-da5914c997a6",
+            "agentPath": "/root/final_review",
+            "startedAtMs": 1796264547648,
+            "completedAtMs": 1796264547648
+          },
+          {
+            "type": "subAgentActivity",
+            "model": null,
+            "reasoningEffort": null,
+            "id": "subagent-completed-01a239b5-d540-7c81-ae8e-253181b47886",
+            "kind": "completed",
+            "agentThreadId": "01a239b5-d539-7800-b9ca-da5914c997a6",
+            "agentPath": "/root/final_review",
+            "startedAtMs": 1796264548021,
+            "completedAtMs": 1796264548021
+          }
+        ],
+        "provider_error": null,
+        "root": {
+          "agent_path": "/root",
+          "fixture_answers": [
+            "parent fixture history retained",
+            "WORKFLOW-SCRIPT-ACCEPTED"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_b222ab9a29dd4b119441ab406df788b5",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_688865b5074a4abeac4f909699d08492",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_e575c6c1c9c2433ea19476a833cbc02f",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_e5778f58f9a742d8acde502ecad0b474",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_0ac314f82a104258a2acae6359aaae29",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_828c5e53fbeb42f6811312a67e4d8fad",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_d850cbca58f64ef7af2456f2f4213c03",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_e60712e6013a45b791060dc22b5a279b",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_3d841eda3d754143b3744baf010b0d1e",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_4ec0131be4334325a01a37827976c173",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_dd97e9857ebb44beb7eb7470f8a21993",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_c80202cffeeb476fbe69328a01233311",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_e1596921a35b468e8bf3dbf530081b14",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_81b1388e90394e0485b30e38434ae09a",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "response_id": "resp_99a69f65acec4d83832f00b2ad4bc55c",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "utc": "2026-12-03T02:22:20.607Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "utc": "2026-12-03T02:22:28.226Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b5-b7de-77c3-8c21-3e5915cbb46e",
+              "model": "gpt-6.2-sol",
+              "effort": null
+            },
+            {
+              "turn_id": "01a239b5-b9a3-7ac3-8cd5-703e60feb54c",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "children": {
+          "01a239b5-ba3d-7ff1-8155-154d6a2738c1": {
+            "agent_path": "/root/implement_a",
+            "fixture_answers": [
+              "def normalize(value):\n    return value + 1\n\ndef public_debug():\n    return 99\n",
+              "def normalize(value):\n    return value * 2\n"
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-ba49-79c3-919f-1ed1d991a740",
+                "response_id": "resp_8ae5f86e93074ca79ffaa39afb4df2b8",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              },
+              {
+                "turn_id": "01a239b5-c26a-7fe1-8076-56a39f33f499",
+                "response_id": "resp_f8beb5d0d38547b8a9b969bd92ff84b5",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-ba49-79c3-919f-1ed1d991a740",
+                "utc": "2026-12-03T02:22:20.749Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-ba49-79c3-919f-1ed1d991a740",
+                "utc": "2026-12-03T02:22:21.016Z"
+              },
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-c26a-7fe1-8076-56a39f33f499",
+                "utc": "2026-12-03T02:22:22.828Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-c26a-7fe1-8076-56a39f33f499",
+                "utc": "2026-12-03T02:22:23.062Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-ba49-79c3-919f-1ed1d991a740",
+                "model": "gpt-6.2-sol",
+                "effort": "low"
+              },
+              {
+                "turn_id": "01a239b5-c26a-7fe1-8076-56a39f33f499",
+                "model": "gpt-6.2-sol",
+                "effort": "low"
+              }
+            ]
+          },
+          "01a239b5-c087-70c1-8287-31094c899ab0": {
+            "agent_path": "/root/review_a",
+            "fixture_answers": [
+              "SPEC: normalize(3) must be 6. QUALITY: remove unused public_debug export."
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-c08f-7052-91f4-8fa0e3af6fd9",
+                "response_id": "resp_7f2f7ba76b314b7ab17546a51ed67dbd",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-c08f-7052-91f4-8fa0e3af6fd9",
+                "utc": "2026-12-03T02:22:22.355Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-c08f-7052-91f4-8fa0e3af6fd9",
+                "utc": "2026-12-03T02:22:22.653Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-c08f-7052-91f4-8fa0e3af6fd9",
+                "model": "gpt-6.2-sol",
+                "effort": "medium"
+              }
+            ]
+          },
+          "01a239b5-c7a0-7de0-8879-fb6b19c245b2": {
+            "agent_path": "/root/rereview_a",
+            "fixture_answers": [
+              "APPROVED-A"
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-c7a6-7383-90ae-912c4b01e676",
+                "response_id": "resp_42a7a357a3f64dc4b2483036cd02a347",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-c7a6-7383-90ae-912c4b01e676",
+                "utc": "2026-12-03T02:22:24.170Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-c7a6-7383-90ae-912c4b01e676",
+                "utc": "2026-12-03T02:22:24.455Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-c7a6-7383-90ae-912c4b01e676",
+                "model": "gpt-6.2-sol",
+                "effort": "medium"
+              }
+            ]
+          },
+          "01a239b5-cb74-7ad3-b4da-7bd69bc622ca": {
+            "agent_path": "/root/implement_b",
+            "fixture_answers": [
+              "RESULT=6\n"
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-cb7b-7412-aa54-6607bd9ea9a2",
+                "response_id": "resp_f1d3cc0931744fdabbac8b785da7591a",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-cb7b-7412-aa54-6607bd9ea9a2",
+                "utc": "2026-12-03T02:22:25.150Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-cb7b-7412-aa54-6607bd9ea9a2",
+                "utc": "2026-12-03T02:22:25.455Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-cb7b-7412-aa54-6607bd9ea9a2",
+                "model": "gpt-6.2-sol",
+                "effort": "low"
+              }
+            ]
+          },
+          "01a239b5-d0d7-7e53-bb90-3917524b99a3": {
+            "agent_path": "/root/review_b",
+            "fixture_answers": [
+              "APPROVED-B"
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-d0dd-75a0-be22-58a2e73b0b87",
+                "response_id": "resp_c973177617f8419ab0d03e6e1481c60a",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-d0dd-75a0-be22-58a2e73b0b87",
+                "utc": "2026-12-03T02:22:26.528Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-d0dd-75a0-be22-58a2e73b0b87",
+                "utc": "2026-12-03T02:22:26.805Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-d0dd-75a0-be22-58a2e73b0b87",
+                "model": "gpt-6.2-sol",
+                "effort": "medium"
+              }
+            ]
+          },
+          "01a239b5-d539-7800-b9ca-da5914c997a6": {
+            "agent_path": "/root/final_review",
+            "fixture_answers": [
+              "FINAL-CLEAN"
+            ],
+            "token_records": [
+              {
+                "turn_id": "01a239b5-d540-7c81-ae8e-253181b47886",
+                "response_id": "resp_e8359aa93e544ed09782f67f76edae95",
+                "usage": {
+                  "input_tokens": 11,
+                  "cached_input_tokens": 3,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 7,
+                  "reasoning_output_tokens": 2,
+                  "total_tokens": 18
+                }
+              }
+            ],
+            "task_events": [
+              {
+                "event": "task_started",
+                "turn_id": "01a239b5-d540-7c81-ae8e-253181b47886",
+                "utc": "2026-12-03T02:22:27.652Z"
+              },
+              {
+                "event": "task_complete",
+                "turn_id": "01a239b5-d540-7c81-ae8e-253181b47886",
+                "utc": "2026-12-03T02:22:27.994Z"
+              }
+            ],
+            "turn_contexts": [
+              {
+                "turn_id": "01a239b5-d540-7c81-ae8e-253181b47886",
+                "model": "gpt-6.2-sol",
+                "effort": "high"
+              }
+            ]
+          }
+        },
+        "event_methods": [
+          "account/rateLimits/updated",
+          "deprecationNotice",
+          "item/completed",
+          "item/started",
+          "remoteControl/status/changed",
+          "thread/readState/changed",
+          "thread/settings/updated",
+          "thread/started",
+          "thread/status/changed",
+          "thread/tokenUsage/updated",
+          "turn/completed",
+          "turn/started",
+          "warning"
+        ]
+      },
+      "activity": [
+        {
+          "worker": "implement_a",
+          "start_ns": 14012953000000,
+          "end_ns": 14013015000000,
+          "reply_sha256": "a0d9a9cae5fa9e9e0160f3072ee1904ebd58a9a23a75607fedb1c06f015ae330",
+          "role": "implementer"
+        },
+        {
+          "worker": "review_a",
+          "start_ns": 14014578000000,
+          "end_ns": 14014640000000,
+          "reply_sha256": "a5bbc9bb7db79ef7f12d11eb40d79000e07fefdbaa77dfa9ef2b7c447c013501",
+          "role": "reviewer"
+        },
+        {
+          "worker": "fix_a",
+          "start_ns": 14014984000000,
+          "end_ns": 14015046000000,
+          "reply_sha256": "cdaf04804702b76bbaf251ea262b7f5ecbda337a0f9dcafe063c194510f2e313",
+          "role": "fixer"
+        },
+        {
+          "worker": "rereview_a",
+          "start_ns": 14016375000000,
+          "end_ns": 14016437000000,
+          "reply_sha256": "d9283e53d7dee597edbc80175c1417bb6c0b78ab1254f42dea151eccbec2b89c",
+          "role": "reviewer"
+        },
+        {
+          "worker": "implement_b",
+          "start_ns": 14017375000000,
+          "end_ns": 14017437000000,
+          "reply_sha256": "a8bbc57b669bdd1116d2a744c9bdda8474bbfc13b63e1fe087d340d8a0ca9a56",
+          "role": "implementer"
+        },
+        {
+          "worker": "review_b",
+          "start_ns": 14018734000000,
+          "end_ns": 14018796000000,
+          "reply_sha256": "b6f0c4fe5c91c39fe9e399ec87c929f916953c21a329172027a1ab7016e11fa2",
+          "role": "reviewer"
+        },
+        {
+          "worker": "final_review",
+          "start_ns": 14019859000000,
+          "end_ns": 14019984000000,
+          "reply_sha256": "906642f73b798ef289cd85d22f0b5bff810cd0e69a9bcd23c323bd32808e8a00",
+          "role": "final-reviewer"
+        }
+      ],
+      "child_model_receipts": [
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "low",
+            "context": "all_turns"
+          },
+          "session_id": "/root/implement_a",
+          "request_id": "resp_8ae5f86e93074ca79ffaa39afb4df2b8",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "medium",
+            "context": "all_turns"
+          },
+          "session_id": "/root/review_a",
+          "request_id": "resp_7f2f7ba76b314b7ab17546a51ed67dbd",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "low",
+            "context": "all_turns"
+          },
+          "session_id": "/root/implement_a",
+          "request_id": "resp_f8beb5d0d38547b8a9b969bd92ff84b5",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "medium",
+            "context": "all_turns"
+          },
+          "session_id": "/root/rereview_a",
+          "request_id": "resp_42a7a357a3f64dc4b2483036cd02a347",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "low",
+            "context": "all_turns"
+          },
+          "session_id": "/root/implement_b",
+          "request_id": "resp_f1d3cc0931744fdabbac8b785da7591a",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "medium",
+            "context": "all_turns"
+          },
+          "session_id": "/root/review_b",
+          "request_id": "resp_c973177617f8419ab0d03e6e1481c60a",
+          "history_marker_present": false
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "reasoning": {
+            "effort": "high",
+            "context": "all_turns"
+          },
+          "session_id": "/root/final_review",
+          "request_id": "resp_e8359aa93e544ed09782f67f76edae95",
+          "history_marker_present": false
+        }
+      ],
+      "root_model_requests": 16,
+      "child_model_requests": 7
+    },
+    "verification": {
+      "pass": 0,
+      "blocked": 17,
+      "ledger": "# SDD ledger — plan: dependent.md\nTask 1: complete (commits 1adf65a..2df070b, review clean)\nTask 2: complete (commits 2df070b..e61922d, tests: bash -c 'test -s report.txt' → (no output))\n",
+      "branch": "fixture/dependent",
+      "main_untouched": true
+    }
+  },
+  "parallel": {
+    "receipt": {
+      "parent_thread": "01a239b5-e407-7bc3-9a60-8477cda5edc2",
+      "parent_turn": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+      "status": "completed",
+      "root_items": [
+        "userMessage",
+        "agentMessage",
+        "userMessage",
+        "subAgentActivity",
+        "subAgentActivity",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "agentMessage"
+      ],
+      "activities": [
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_1e43c51af76e40c29c685a22e92e6115da0f7",
+          "kind": "started",
+          "agentThreadId": "01a239b5-e804-7302-bc3e-997a1d249665",
+          "agentPath": "/root/left",
+          "startedAtMs": 1796264552459,
+          "completedAtMs": 1796264552459
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_1e43c51af76e40c29c685a22e92e611582d3b",
+          "kind": "started",
+          "agentThreadId": "01a239b5-e823-76a2-8443-3e3daebf0e65",
+          "agentPath": "/root/right",
+          "startedAtMs": 1796264552490,
+          "completedAtMs": 1796264552508
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b5-e80b-71d2-92ac-fa012dcab825",
+          "kind": "completed",
+          "agentThreadId": "01a239b5-e804-7302-bc3e-997a1d249665",
+          "agentPath": "/root/left",
+          "startedAtMs": 1796264553419,
+          "completedAtMs": 1796264553419
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b5-e82a-7292-87dd-595913622eef",
+          "kind": "completed",
+          "agentThreadId": "01a239b5-e823-76a2-8443-3e3daebf0e65",
+          "agentPath": "/root/right",
+          "startedAtMs": 1796264553436,
+          "completedAtMs": 1796264553445
+        }
+      ],
+      "provider_error": null,
+      "root": {
+        "agent_path": "/root",
+        "fixture_answers": [
+          "parent fixture history retained",
+          "WORKFLOW-SCRIPT-ACCEPTED"
+        ],
+        "token_records": [
+          {
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "response_id": "resp_1e43c51af76e40c29c685a22e92e6115",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "response_id": "resp_24ac4365743648f99136da8c5d5d3360",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "response_id": "resp_ef35eaaebd7745f0acd4c596b3ff7203",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "task_events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "utc": "2026-12-03T02:22:31.862Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "utc": "2026-12-03T02:22:33.698Z"
+          }
+        ],
+        "turn_contexts": [
+          {
+            "turn_id": "01a239b5-e43f-7f73-95c3-cb01aa9bca67",
+            "model": "gpt-6.2-sol",
+            "effort": null
+          },
+          {
+            "turn_id": "01a239b5-e59d-7ee0-bdf5-f2db1c5a61ba",
+            "model": "gpt-6.2-sol",
+            "effort": "medium"
+          }
+        ]
+      },
+      "children": {
+        "01a239b5-e804-7302-bc3e-997a1d249665": {
+          "agent_path": "/root/left",
+          "fixture_answers": [
+            "FIXTURE-left\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b5-e80b-71d2-92ac-fa012dcab825",
+              "response_id": "resp_f5e895f68822447f9fd342e49a763ecc",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b5-e80b-71d2-92ac-fa012dcab825",
+              "utc": "2026-12-03T02:22:32.462Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b5-e80b-71d2-92ac-fa012dcab825",
+              "utc": "2026-12-03T02:22:33.389Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b5-e80b-71d2-92ac-fa012dcab825",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b5-e823-76a2-8443-3e3daebf0e65": {
+          "agent_path": "/root/right",
+          "fixture_answers": [
+            "FIXTURE-right\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b5-e82a-7292-87dd-595913622eef",
+              "response_id": "resp_27f4b9c68dba48a98924bb2cf206db69",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b5-e82a-7292-87dd-595913622eef",
+              "utc": "2026-12-03T02:22:32.494Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b5-e82a-7292-87dd-595913622eef",
+              "utc": "2026-12-03T02:22:33.412Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b5-e82a-7292-87dd-595913622eef",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        }
+      },
+      "event_methods": [
+        "account/rateLimits/updated",
+        "deprecationNotice",
+        "item/completed",
+        "item/started",
+        "remoteControl/status/changed",
+        "thread/readState/changed",
+        "thread/settings/updated",
+        "thread/started",
+        "thread/status/changed",
+        "thread/tokenUsage/updated",
+        "turn/completed",
+        "turn/started",
+        "warning"
+      ]
+    },
+    "activity": [
+      {
+        "worker": "left",
+        "start_ns": 14024671000000,
+        "end_ns": 14025359000000,
+        "reply_sha256": "f4dfa7841c190fb1a669b0325821634599009198a9963f3b4efafad864645cf6",
+        "role": "implementer"
+      },
+      {
+        "worker": "right",
+        "start_ns": 14024703000000,
+        "end_ns": 14025390000000,
+        "reply_sha256": "7f9e453ef4bcccbcf61d0b9dad54babe6cd7116efbdabe638c726a63d371f732",
+        "role": "implementer"
+      }
+    ],
+    "child_model_receipts": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/left",
+        "request_id": "resp_f5e895f68822447f9fd342e49a763ecc",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/right",
+        "request_id": "resp_27f4b9c68dba48a98924bb2cf206db69",
+        "history_marker_present": false
+      }
+    ],
+    "root_model_requests": 4,
+    "child_model_requests": 2,
+    "overlap_ms": 656.0,
+    "integrated_files": [
+      "one.txt",
+      "two.txt"
+    ],
+    "conflict_control": "shared input deliberately not dispatched by fixture controller"
+  },
+  "grouped": {
+    "receipt": {
+      "parent_thread": "01a239b5-f2fa-77a0-920b-83666ad05d2f",
+      "parent_turn": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+      "status": "completed",
+      "root_items": [
+        "userMessage",
+        "agentMessage",
+        "userMessage",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "agentMessage"
+      ],
+      "activities": [
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_1306d6bce3954355865ea8e5c27e146b3a870",
+          "kind": "started",
+          "agentThreadId": "01a239b5-f838-7a01-b435-4f407e9337cb",
+          "agentPath": "/root/implementation_1",
+          "startedAtMs": 1796264556608,
+          "completedAtMs": 1796264556608
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b5-f840-7602-a965-4fbff1f85133",
+          "kind": "completed",
+          "agentThreadId": "01a239b5-f838-7a01-b435-4f407e9337cb",
+          "agentPath": "/root/implementation_1",
+          "startedAtMs": 1796264556911,
+          "completedAtMs": 1796264556912
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_160fa607b22b43e9a9b8c9934185346c45674",
+          "kind": "started",
+          "agentThreadId": "01a239b5-fd50-7740-b7cc-92eef7dba932",
+          "agentPath": "/root/check_1",
+          "startedAtMs": 1796264557911,
+          "completedAtMs": 1796264557911
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b5-fd57-7582-b441-afaabf1f4322",
+          "kind": "completed",
+          "agentThreadId": "01a239b5-fd50-7740-b7cc-92eef7dba932",
+          "agentPath": "/root/check_1",
+          "startedAtMs": 1796264558240,
+          "completedAtMs": 1796264558240
+        }
+      ],
+      "provider_error": null,
+      "root": {
+        "agent_path": "/root",
+        "fixture_answers": [
+          "parent fixture history retained",
+          "WORKFLOW-SCRIPT-ACCEPTED"
+        ],
+        "token_records": [
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "response_id": "resp_1306d6bce3954355865ea8e5c27e146b",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "response_id": "resp_3706153b564e439d8846eb920917c68c",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "response_id": "resp_160fa607b22b43e9a9b8c9934185346c",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "response_id": "resp_bf10e581dfeb4793bd0e9bae2ee243c0",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "response_id": "resp_2e4c271f70f34c7486c7b91c43f5c2b9",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "task_events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "utc": "2026-12-03T02:22:35.777Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "utc": "2026-12-03T02:22:38.481Z"
+          }
+        ],
+        "turn_contexts": [
+          {
+            "turn_id": "01a239b5-f33e-7f23-8919-893bc4716315",
+            "model": "gpt-6.2-sol",
+            "effort": null
+          },
+          {
+            "turn_id": "01a239b5-f4e6-72f0-8153-4dac10d38c19",
+            "model": "gpt-6.2-sol",
+            "effort": "medium"
+          }
+        ]
+      },
+      "children": {
+        "01a239b5-f838-7a01-b435-4f407e9337cb": {
+          "agent_path": "/root/implementation_1",
+          "fixture_answers": [
+            "CONSTANT=8\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b5-f840-7602-a965-4fbff1f85133",
+              "response_id": "resp_2155777c12b74c5c915d6b1ba6d823f3",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b5-f840-7602-a965-4fbff1f85133",
+              "utc": "2026-12-03T02:22:36.612Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b5-f840-7602-a965-4fbff1f85133",
+              "utc": "2026-12-03T02:22:36.889Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b5-f840-7602-a965-4fbff1f85133",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b5-fd50-7740-b7cc-92eef7dba932": {
+          "agent_path": "/root/check_1",
+          "fixture_answers": [
+            "BATCH-ACCEPTED"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b5-fd57-7582-b441-afaabf1f4322",
+              "response_id": "resp_7c6d35b08b9247a78596fb163915e548",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b5-fd57-7582-b441-afaabf1f4322",
+              "utc": "2026-12-03T02:22:37.914Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b5-fd57-7582-b441-afaabf1f4322",
+              "utc": "2026-12-03T02:22:38.221Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b5-fd57-7582-b441-afaabf1f4322",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        }
+      },
+      "event_methods": [
+        "account/rateLimits/updated",
+        "deprecationNotice",
+        "item/completed",
+        "item/started",
+        "remoteControl/status/changed",
+        "thread/readState/changed",
+        "thread/settings/updated",
+        "thread/started",
+        "thread/status/changed",
+        "thread/tokenUsage/updated",
+        "turn/completed",
+        "turn/started",
+        "warning"
+      ]
+    },
+    "activity": [
+      {
+        "worker": "implementation_1",
+        "start_ns": 14028828000000,
+        "end_ns": 14028875000000,
+        "reply_sha256": "452c5fc4d12874878d7cab54dfe41ecba88fd85f639b6d572e6ac9efea7c3a8a",
+        "role": "implementer"
+      },
+      {
+        "worker": "check_1",
+        "start_ns": 14030140000000,
+        "end_ns": 14030203000000,
+        "reply_sha256": "dd588fbdfb03417132439bcbb42e2ac1694f65c117f338b251d584096865123d",
+        "role": "reviewer"
+      }
+    ],
+    "child_model_receipts": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/implementation_1",
+        "request_id": "resp_2155777c12b74c5c915d6b1ba6d823f3",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/check_1",
+        "request_id": "resp_7c6d35b08b9247a78596fb163915e548",
+        "history_marker_present": false
+      }
+    ],
+    "root_model_requests": 6,
+    "child_model_requests": 2,
+    "implementer_count": 1,
+    "review_count": 1,
+    "output_sha256": "32ca6ac59f7c8df48f8d03ab4f0e95b09fd829e3d921ba0f301c876811131f16"
+  },
+  "separate": {
+    "receipt": {
+      "parent_thread": "01a239b6-03e2-7f42-91b0-352f79abc106",
+      "parent_turn": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+      "status": "completed",
+      "root_items": [
+        "userMessage",
+        "agentMessage",
+        "userMessage",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "subAgentActivity",
+        "subAgentActivity",
+        "collabAgentToolCall",
+        "agentMessage"
+      ],
+      "activities": [
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_d5366a7354184a0fb2467606716af513814ea",
+          "kind": "started",
+          "agentThreadId": "01a239b6-06fb-78d0-afe6-ec26bb3cff5b",
+          "agentPath": "/root/implementation_1",
+          "startedAtMs": 1796264560386,
+          "completedAtMs": 1796264560386
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-0702-7011-8ebe-4db20b60ff1f",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-06fb-78d0-afe6-ec26bb3cff5b",
+          "agentPath": "/root/implementation_1",
+          "startedAtMs": 1796264560700,
+          "completedAtMs": 1796264560700
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_ecd82c4d585b4444a0fa0541ac061cb9204cb",
+          "kind": "started",
+          "agentThreadId": "01a239b6-0c23-73a3-b0a5-44d8791dfc0a",
+          "agentPath": "/root/check_1",
+          "startedAtMs": 1796264561705,
+          "completedAtMs": 1796264561706
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-0c29-7ac0-89b5-a2c912d83d64",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-0c23-73a3-b0a5-44d8791dfc0a",
+          "agentPath": "/root/check_1",
+          "startedAtMs": 1796264562020,
+          "completedAtMs": 1796264562020
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_653ec729d86a4b86a76aacdea9ad83286d093",
+          "kind": "started",
+          "agentThreadId": "01a239b6-0eec-7762-a08a-807ff851b814",
+          "agentPath": "/root/implementation_2",
+          "startedAtMs": 1796264562419,
+          "completedAtMs": 1796264562419
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-0ef2-7761-9a05-78ba992c5484",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-0eec-7762-a08a-807ff851b814",
+          "agentPath": "/root/implementation_2",
+          "startedAtMs": 1796264562724,
+          "completedAtMs": 1796264562724
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_80095fb488cc4a6cb83b7d3553afd8c6f8e8a",
+          "kind": "started",
+          "agentThreadId": "01a239b6-142b-7692-a7be-c4a58c53ccdb",
+          "agentPath": "/root/check_2",
+          "startedAtMs": 1796264563763,
+          "completedAtMs": 1796264563763
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-1433-7dd1-9d8c-d9804da53f02",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-142b-7692-a7be-c4a58c53ccdb",
+          "agentPath": "/root/check_2",
+          "startedAtMs": 1796264564090,
+          "completedAtMs": 1796264564090
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_6746612e5b004f37a23d0ad4a777c94daca1c",
+          "kind": "started",
+          "agentThreadId": "01a239b6-16f0-7c62-8eb9-33e3f06778f5",
+          "agentPath": "/root/implementation_3",
+          "startedAtMs": 1796264564470,
+          "completedAtMs": 1796264564470
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-16f6-7a52-bc12-ceaaa3470541",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-16f0-7c62-8eb9-33e3f06778f5",
+          "agentPath": "/root/implementation_3",
+          "startedAtMs": 1796264564833,
+          "completedAtMs": 1796264564833
+        },
+        {
+          "type": "subAgentActivity",
+          "model": "gpt-6.2-sol",
+          "reasoningEffort": "medium",
+          "id": "resp_84fe34b988d140db9c05a92fc911c8b114966",
+          "kind": "started",
+          "agentThreadId": "01a239b6-1c7e-7d81-9f54-99a0a48ceac0",
+          "agentPath": "/root/check_3",
+          "startedAtMs": 1796264565892,
+          "completedAtMs": 1796264565892
+        },
+        {
+          "type": "subAgentActivity",
+          "model": null,
+          "reasoningEffort": null,
+          "id": "subagent-completed-01a239b6-1c84-7660-a26b-c1303cdb06f3",
+          "kind": "completed",
+          "agentThreadId": "01a239b6-1c7e-7d81-9f54-99a0a48ceac0",
+          "agentPath": "/root/check_3",
+          "startedAtMs": 1796264566243,
+          "completedAtMs": 1796264566243
+        }
+      ],
+      "provider_error": null,
+      "root": {
+        "agent_path": "/root",
+        "fixture_answers": [
+          "parent fixture history retained",
+          "WORKFLOW-SCRIPT-ACCEPTED"
+        ],
+        "token_records": [
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_d5366a7354184a0fb2467606716af513",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_2d4ca41d00754010bc086d1178c7015e",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_ecd82c4d585b4444a0fa0541ac061cb9",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_6ca9fe5f9efe4e2a988e8a9cbaf2e4b0",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_653ec729d86a4b86a76aacdea9ad8328",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_075e679cbb594ae4af504965a48ba3f5",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_80095fb488cc4a6cb83b7d3553afd8c6",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_c3119572529241fba5d79100e1374542",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_6746612e5b004f37a23d0ad4a777c94d",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_b7e895da01f04ab3bc8c31a74561834e",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_84fe34b988d140db9c05a92fc911c8b1",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_c0df9bfe7df44db6b8ffb55212701294",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "response_id": "resp_059faf861c764645b4b669d825fa1946",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "task_events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "utc": "2026-12-03T02:22:40.047Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "utc": "2026-12-03T02:22:46.496Z"
+          }
+        ],
+        "turn_contexts": [
+          {
+            "turn_id": "01a239b6-0418-7081-91d6-a029e27114b3",
+            "model": "gpt-6.2-sol",
+            "effort": null
+          },
+          {
+            "turn_id": "01a239b6-0596-7c70-96d3-7d2342359b7c",
+            "model": "gpt-6.2-sol",
+            "effort": "medium"
+          }
+        ]
+      },
+      "children": {
+        "01a239b6-06fb-78d0-afe6-ec26bb3cff5b": {
+          "agent_path": "/root/implementation_1",
+          "fixture_answers": [
+            "CONSTANT=8\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-0702-7011-8ebe-4db20b60ff1f",
+              "response_id": "resp_1ef5c84b0ef3413cb19233a0ea37ad6d",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-0702-7011-8ebe-4db20b60ff1f",
+              "utc": "2026-12-03T02:22:40.389Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-0702-7011-8ebe-4db20b60ff1f",
+              "utc": "2026-12-03T02:22:40.681Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-0702-7011-8ebe-4db20b60ff1f",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b6-0c23-73a3-b0a5-44d8791dfc0a": {
+          "agent_path": "/root/check_1",
+          "fixture_answers": [
+            "BATCH-ACCEPTED"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-0c29-7ac0-89b5-a2c912d83d64",
+              "response_id": "resp_1a1cbc7b3a664fb8aab75c45b18d5733",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-0c29-7ac0-89b5-a2c912d83d64",
+              "utc": "2026-12-03T02:22:41.710Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-0c29-7ac0-89b5-a2c912d83d64",
+              "utc": "2026-12-03T02:22:41.994Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-0c29-7ac0-89b5-a2c912d83d64",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b6-0eec-7762-a08a-807ff851b814": {
+          "agent_path": "/root/implementation_2",
+          "fixture_answers": [
+            "CONSTANT=8\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-0ef2-7761-9a05-78ba992c5484",
+              "response_id": "resp_09272c993bf24b4f932df59cafd30c71",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-0ef2-7761-9a05-78ba992c5484",
+              "utc": "2026-12-03T02:22:42.422Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-0ef2-7761-9a05-78ba992c5484",
+              "utc": "2026-12-03T02:22:42.705Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-0ef2-7761-9a05-78ba992c5484",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b6-142b-7692-a7be-c4a58c53ccdb": {
+          "agent_path": "/root/check_2",
+          "fixture_answers": [
+            "BATCH-ACCEPTED"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-1433-7dd1-9d8c-d9804da53f02",
+              "response_id": "resp_487a631b69d340e49dd93c6d06292f1d",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-1433-7dd1-9d8c-d9804da53f02",
+              "utc": "2026-12-03T02:22:43.767Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-1433-7dd1-9d8c-d9804da53f02",
+              "utc": "2026-12-03T02:22:44.065Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-1433-7dd1-9d8c-d9804da53f02",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b6-16f0-7c62-8eb9-33e3f06778f5": {
+          "agent_path": "/root/implementation_3",
+          "fixture_answers": [
+            "CONSTANT=8\n"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-16f6-7a52-bc12-ceaaa3470541",
+              "response_id": "resp_0a6474d921cb40efb0119b025c5aedaa",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-16f6-7a52-bc12-ceaaa3470541",
+              "utc": "2026-12-03T02:22:44.473Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-16f6-7a52-bc12-ceaaa3470541",
+              "utc": "2026-12-03T02:22:44.808Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-16f6-7a52-bc12-ceaaa3470541",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        },
+        "01a239b6-1c7e-7d81-9f54-99a0a48ceac0": {
+          "agent_path": "/root/check_3",
+          "fixture_answers": [
+            "BATCH-ACCEPTED"
+          ],
+          "token_records": [
+            {
+              "turn_id": "01a239b6-1c84-7660-a26b-c1303cdb06f3",
+              "response_id": "resp_a51679e2c9d74f47958ea27dc3fdaf62",
+              "usage": {
+                "input_tokens": 11,
+                "cached_input_tokens": 3,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 7,
+                "reasoning_output_tokens": 2,
+                "total_tokens": 18
+              }
+            }
+          ],
+          "task_events": [
+            {
+              "event": "task_started",
+              "turn_id": "01a239b6-1c84-7660-a26b-c1303cdb06f3",
+              "utc": "2026-12-03T02:22:45.896Z"
+            },
+            {
+              "event": "task_complete",
+              "turn_id": "01a239b6-1c84-7660-a26b-c1303cdb06f3",
+              "utc": "2026-12-03T02:22:46.223Z"
+            }
+          ],
+          "turn_contexts": [
+            {
+              "turn_id": "01a239b6-1c84-7660-a26b-c1303cdb06f3",
+              "model": "gpt-6.2-sol",
+              "effort": "medium"
+            }
+          ]
+        }
+      },
+      "event_methods": [
+        "account/rateLimits/updated",
+        "deprecationNotice",
+        "item/completed",
+        "item/started",
+        "remoteControl/status/changed",
+        "thread/readState/changed",
+        "thread/settings/updated",
+        "thread/started",
+        "thread/status/changed",
+        "thread/tokenUsage/updated",
+        "turn/completed",
+        "turn/started",
+        "warning"
+      ]
+    },
+    "activity": [
+      {
+        "worker": "implementation_1",
+        "start_ns": 14032609000000,
+        "end_ns": 14032671000000,
+        "reply_sha256": "452c5fc4d12874878d7cab54dfe41ecba88fd85f639b6d572e6ac9efea7c3a8a",
+        "role": "implementer"
+      },
+      {
+        "worker": "check_1",
+        "start_ns": 14033921000000,
+        "end_ns": 14033984000000,
+        "reply_sha256": "dd588fbdfb03417132439bcbb42e2ac1694f65c117f338b251d584096865123d",
+        "role": "reviewer"
+      },
+      {
+        "worker": "implementation_2",
+        "start_ns": 14034640000000,
+        "end_ns": 14034703000000,
+        "reply_sha256": "452c5fc4d12874878d7cab54dfe41ecba88fd85f639b6d572e6ac9efea7c3a8a",
+        "role": "implementer"
+      },
+      {
+        "worker": "check_2",
+        "start_ns": 14035984000000,
+        "end_ns": 14036046000000,
+        "reply_sha256": "dd588fbdfb03417132439bcbb42e2ac1694f65c117f338b251d584096865123d",
+        "role": "reviewer"
+      },
+      {
+        "worker": "implementation_3",
+        "start_ns": 14036718000000,
+        "end_ns": 14036765000000,
+        "reply_sha256": "452c5fc4d12874878d7cab54dfe41ecba88fd85f639b6d572e6ac9efea7c3a8a",
+        "role": "implementer"
+      },
+      {
+        "worker": "check_3",
+        "start_ns": 14038156000000,
+        "end_ns": 14038218000000,
+        "reply_sha256": "dd588fbdfb03417132439bcbb42e2ac1694f65c117f338b251d584096865123d",
+        "role": "reviewer"
+      }
+    ],
+    "child_model_receipts": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/implementation_1",
+        "request_id": "resp_1ef5c84b0ef3413cb19233a0ea37ad6d",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/check_1",
+        "request_id": "resp_1a1cbc7b3a664fb8aab75c45b18d5733",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/implementation_2",
+        "request_id": "resp_09272c993bf24b4f932df59cafd30c71",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/check_2",
+        "request_id": "resp_487a631b69d340e49dd93c6d06292f1d",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/implementation_3",
+        "request_id": "resp_0a6474d921cb40efb0119b025c5aedaa",
+        "history_marker_present": false
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "medium",
+          "context": "all_turns"
+        },
+        "session_id": "/root/check_3",
+        "request_id": "resp_a51679e2c9d74f47958ea27dc3fdaf62",
+        "history_marker_present": false
+      }
+    ],
+    "root_model_requests": 14,
+    "child_model_requests": 6,
+    "implementer_count": 3,
+    "review_count": 3,
+    "output_sha256": "32ca6ac59f7c8df48f8d03ab4f0e95b09fd829e3d921ba0f301c876811131f16"
+  }
+}

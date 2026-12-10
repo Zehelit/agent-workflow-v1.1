@@ -1,0 +1,19 @@
+{
+  "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "checkpoint_while_running": true,
+  "copied_content_stable": true,
+  "finish_with_running_writer": {
+    "code": "COMMAND_CONSTRAINT",
+    "message": "writer still running or unknown"
+  },
+  "snapshot_after_done_and_reject": true,
+  "role_default": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "explicit_lower_effort": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "observations": "synthetic"
+}

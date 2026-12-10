@@ -1,0 +1,8 @@
+{
+  "case": "CXP-01",
+  "before": [],
+  "after_has_registered_server": true,
+  "config_has_product_mode": true,
+  "config_has_isolated_state_dir": true,
+  "provider_session_started": false
+}

@@ -1,0 +1,121 @@
+{
+  "tests": [
+    {
+      "file": "test-sdd-helper-paths.log",
+      "status": "passed",
+      "reported_pass": 0,
+      "reported_fail": 0,
+      "reason": "14 relative references checked"
+    },
+    {
+      "file": "test-sdd-workspace.log",
+      "status": "failed",
+      "reported_pass": 66,
+      "reported_fail": 1,
+      "reason": "One Windows path formatting assertion. The script returned code 2 and Git dubious ownership as expected, but cwd format differed."
+    },
+    {
+      "file": "test-executing-plans-scripts.log",
+      "status": "passed",
+      "reported_pass": 20,
+      "reported_fail": 0,
+      "reason": "Test success and failure ledger gates"
+    },
+    {
+      "file": "test-worktree-native-preference-retry.log",
+      "status": "blocked",
+      "reported_pass": 0,
+      "reported_fail": 0,
+      "reason": "Claude Code CLI not available"
+    },
+    {
+      "file": "test-worktree-path-policy.log",
+      "status": "passed",
+      "reported_pass": 9,
+      "reported_fail": 0,
+      "reason": "Source strategy assertions"
+    },
+    {
+      "file": "test-session-start.log",
+      "status": "passed",
+      "reported_pass": 17,
+      "reported_fail": 0,
+      "reason": "Linux strace process-count check skipped"
+    },
+    {
+      "file": "test-package-codex-plugin-winpaths.log",
+      "status": "blocked",
+      "reported_pass": 1,
+      "reported_fail": 7,
+      "reason": "Upstream ZIP suite needs zip/unzip and dependencies. Separate tar build passed."
+    },
+    {
+      "file": "test-marketplace-manifest-retry.log",
+      "status": "passed",
+      "reported_pass": 0,
+      "reported_fail": 0,
+      "reason": "Resolved python3 through an isolated wrapper"
+    },
+    {
+      "file": "test-sync-to-codex-plugin-winpaths.log",
+      "status": "failed",
+      "reported_pass": 33,
+      "reported_fail": 24,
+      "reason": "24 Windows sync preview/apply assertions failed, separate from runtime"
+    },
+    {
+      "file": "test-no-dev-files-in-skills.log",
+      "status": "passed",
+      "reported_pass": 0,
+      "reported_fail": 0,
+      "reason": "Source layout"
+    },
+    {
+      "file": "test-lint-shell-retry.log",
+      "status": "passed",
+      "reported_pass": 18,
+      "reported_fail": 0,
+      "reason": "Clean stub tool test"
+    },
+    {
+      "file": "test-bootstrap-caching.mjs",
+      "status": "passed",
+      "host": "mock OpenCode API and real plugin JS"
+    },
+    {
+      "file": "test-skill-registration.mjs",
+      "status": "passed",
+      "host": "mock OpenCode API and real plugin JS"
+    },
+    {
+      "file": "test-session-bootstrap.mjs",
+      "status": "passed",
+      "host": "mock OpenCode API and real plugin JS"
+    },
+    {
+      "file": "test-hook-registration.mjs",
+      "status": "passed",
+      "host": "mock OpenCode API and real plugin JS"
+    },
+    {
+      "file": "test-pi-extension.mjs",
+      "status": "passed",
+      "tests": 6,
+      "host": "mock Pi API and real extension"
+    },
+    {
+      "file": "test-subagent-driven-development-integration.sh",
+      "status": "blocked",
+      "reason": "Claude Code CLI not available in Windows fixture"
+    }
+  ],
+  "package": {
+    "kind": "tar.gz",
+    "metadata": "synthetic agent YAML for packaging, original skill bodies",
+    "sha256": "a6dc2452b364a1896f2f837053db8999d81cc8140df7e79247540777cc0e5cbf",
+    "package_files": 102,
+    "package_version": "7.0.2",
+    "skills_matched": 5,
+    "plugin_hooks": {}
+  }
+}

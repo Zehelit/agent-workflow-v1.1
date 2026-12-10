@@ -1,0 +1,226 @@
+{
+  "thread": "01a24311-fe0a-7272-94bd-57c19ab55a5d",
+  "marker": "HDR-d95af975b909",
+  "pane": "w1:p1",
+  "start": {
+    "exit": 0,
+    "body": ""
+  },
+  "before": {
+    "expected": "BEFORE HDR-d95af975b909",
+    "native_match": {
+      "turn": "01a24312-38f4-73a3-a141-3ae872a967a9",
+      "text": "BEFORE HDR-d95af975b909"
+    },
+    "submission_exit": 0,
+    "screen_if_missing": null
+  },
+  "process_before": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 38932,
+          "foreground_processes": [
+            {
+              "argv": [
+                "codex",
+                "resume",
+                "01a24311-fe0a-7272-94bd-57c19ab55a5d",
+                "--model",
+                "gpt-6.1-sol",
+                "-c",
+                "model_reasoning_effort=medium",
+                "--disable",
+                "hooks",
+                "--disable",
+                "plugins",
+                "--no-alt-screen"
+              ],
+              "argv0": "codex",
+              "cmdline": "codex  resume 01a24311-fe0a-7272-94bd-57c19ab55a5d --model gpt-6.1-sol -c model_reasoning_effort=medium --disable hooks --disable plugins --no-alt-screen",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-source-ready\\codex-fixture\\",
+              "name": "codex-x86_64-pc-windows-msvc.exe",
+              "pid": 38932
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 37852
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "resume_report": {
+    "exit": 0,
+    "body": ""
+  },
+  "server_stop": 0,
+  "after_layout": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:list",
+      "result": {
+        "panes": [
+          {
+            "agent": "codex",
+            "agent_status": "idle",
+            "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-source-ready\\codex-fixture\\",
+            "focused": true,
+            "pane_id": "w1:p1",
+            "revision": 0,
+            "tab_id": "w1:t1",
+            "terminal_id": "term_661d5ffa19b231",
+            "workspace_id": "w1"
+          }
+        ],
+        "type": "pane_list"
+      }
+    }
+  },
+  "process_after": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 36304,
+          "foreground_processes": [
+            {
+              "argv": [
+                "codex",
+                "resume",
+                "01a24311-fe0a-7272-94bd-57c19ab55a5d",
+                "--model",
+                "gpt-6.1-sol",
+                "-c",
+                "model_reasoning_effort=medium",
+                "--disable",
+                "hooks",
+                "--disable",
+                "plugins",
+                "--no-alt-screen"
+              ],
+              "argv0": "codex",
+              "cmdline": "codex  resume 01a24311-fe0a-7272-94bd-57c19ab55a5d --model gpt-6.1-sol -c model_reasoning_effort=medium --disable hooks --disable plugins --no-alt-screen",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-source-ready\\codex-fixture\\",
+              "name": "codex-x86_64-pc-windows-msvc.exe",
+              "pid": 36304
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 17996
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "after": {
+    "expected": "AFTER HDR-d95af975b909",
+    "native_match": {
+      "turn": "01a24312-6a79-7100-b860-751f4426a4c8",
+      "text": "AFTER HDR-d95af975b909"
+    },
+    "submission_exit": 0,
+    "screen_if_missing": null
+  },
+  "last_server_stop": 0,
+  "native_rollout": {
+    "events": [
+      {
+        "kind": "task_started",
+        "turn": "01a24312-0174-7da0-bd02-47f530bf461e",
+        "utc": "2026-12-04T21:59:43.249Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24312-0174-7da0-bd02-47f530bf461e",
+        "utc": "2026-12-04T21:59:47.253Z"
+      },
+      {
+        "kind": "task_started",
+        "turn": "01a24312-38f4-73a3-a141-3ae872a967a9",
+        "utc": "2026-12-04T21:59:57.439Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24312-38f4-73a3-a141-3ae872a967a9",
+        "utc": "2026-12-04T22:00:03.894Z"
+      },
+      {
+        "kind": "task_started",
+        "turn": "01a24312-6a79-7100-b860-751f4426a4c8",
+        "utc": "2026-12-04T22:00:10.120Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24312-6a79-7100-b860-751f4426a4c8",
+        "utc": "2026-12-04T22:00:15.601Z"
+      }
+    ],
+    "usage": {
+      "resp_07619de24fd49f2c016b1337d16cf887d298696ef8c22566e5": {
+        "turn": "01a24312-0174-7da0-bd02-47f530bf461e",
+        "usage": {
+          "input_tokens": 19680,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 19686
+        }
+      },
+      "resp_075817bdc603243b016b1337de628087d2806467d9541ea763": {
+        "turn": "01a24312-38f4-73a3-a141-3ae872a967a9",
+        "usage": {
+          "input_tokens": 19711,
+          "cached_input_tokens": 19456,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 13,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 19724
+        }
+      },
+      "resp_0f16b59807ef30e9016b1337eaf4f487d2b9f6197311ace65e": {
+        "turn": "01a24312-6a79-7100-b860-751f4426a4c8",
+        "usage": {
+          "input_tokens": 19749,
+          "cached_input_tokens": 19584,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 13,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 19762
+        }
+      }
+    },
+    "models": {
+      "01a24312-0174-7da0-bd02-47f530bf461e": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "01a24312-38f4-73a3-a141-3ae872a967a9": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "01a24312-6a79-7100-b860-751f4426a4c8": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      }
+    },
+    "answers": [
+      {
+        "turn": "01a24312-0174-7da0-bd02-47f530bf461e",
+        "text": "SEEDED"
+      },
+      {
+        "turn": "01a24312-38f4-73a3-a141-3ae872a967a9",
+        "text": "BEFORE HDR-d95af975b909"
+      },
+      {
+        "turn": "01a24312-6a79-7100-b860-751f4426a4c8",
+        "text": "AFTER HDR-d95af975b909"
+      }
+    ]
+  }
+}

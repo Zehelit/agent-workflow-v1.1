@@ -1,0 +1,30 @@
+
+ RUN  v4.1.8 C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/rerun/apps/engine
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:148:5 > delegate_tasks > leaves what the child wrote with its caller, and deletes only the child
+{"child":"eam9tuj31s37ebytpjhql","initial":"EBUSY","gcAvailable":true}
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:148:5 > delegate_tasks > leaves what the child wrote with its caller, and deletes only the child
+{"child":"eam9tuj31s37ebytpjhql","initial":"EBUSY","afterGc":"ok"}
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:313:5 > delegate_tasks > deletes every child, whether it succeeded or failed
+{"child":"tqm7e48670vz4c09h0d79","initial":"EBUSY","gcAvailable":true}
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:313:5 > delegate_tasks > deletes every child, whether it succeeded or failed
+{"child":"zmvlx96vf53lmdpak8yss","initial":"EBUSY","gcAvailable":true}
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:313:5 > delegate_tasks > deletes every child, whether it succeeded or failed
+{"child":"tqm7e48670vz4c09h0d79","initial":"EBUSY","afterGc":"ok"}
+
+stdout | src/tools/builtin/delegate.windows-gc-retest.test.ts:313:5 > delegate_tasks > deletes every child, whether it succeeded or failed
+{"child":"zmvlx96vf53lmdpak8yss","initial":"EBUSY","afterGc":"ok"}
+
+ ✓ src/tools/builtin/delegate.windows-gc-retest.test.ts (24 tests | 22 skipped) 556ms
+     ✓ leaves what the child wrote with its caller, and deletes only the child  332ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 22 skipped (24)
+   Start at  20:01:07
+   Duration  5.78s (transform 1.60s, setup 0ms, import 4.95s, tests 556ms, environment 0ms)
+
+JSON report written to C:/Users/Doruk/Desktop/agent-workflow/docs/orkestrasyon-arastirmasi/rerun/kanit/tekrar-2026-12-05/delegate-windows-gc-fork-retest.json

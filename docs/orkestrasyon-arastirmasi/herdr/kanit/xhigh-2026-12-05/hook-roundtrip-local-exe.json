@@ -1,0 +1,64 @@
+{
+  "root": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-g9s98k76",
+  "provider": "scripted loopback",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "resume_launcher": "temporary workdir codex.exe forwards UUID resume with --no-daemon --no-alt-screen",
+  "hook": {
+    "key": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-g9s98k76\\codex-home\\hooks.json:session_start:0:0",
+    "eventName": "sessionStart",
+    "currentHash": "sha256:7b156c1cc170cafd9429dfb7219fc6b3173d8b55e1c717b5df415089514de9dd",
+    "trustStatus": "untrusted"
+  },
+  "pane": "w1:p1",
+  "start_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a24751-b52e-7ea3-a3d5-5317f75671f5"
+  },
+  "restart_exit": 0,
+  "restored_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a24751-b52e-7ea3-a3d5-5317f75671f5"
+  },
+  "turn_contexts": [
+    {
+      "turn_id": "01a24751-c9b4-7723-88b4-7ff8239b153f",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "turn_id": "01a24751-e864-7cf1-8742-80ec991b7a34",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    }
+  ],
+  "requests": [
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": {
+        "effort": "xhigh",
+        "context": "all_turns"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": {
+        "effort": "xhigh",
+        "context": "all_turns"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": {
+        "effort": "xhigh",
+        "context": "all_turns"
+      }
+    }
+  ],
+  "accepted": true,
+  "last_server_exit": 0
+}

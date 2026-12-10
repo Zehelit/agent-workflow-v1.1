@@ -1,0 +1,219 @@
+{
+  "initial_configuration": {
+    "servers": [
+      {
+        "status": 200,
+        "environmentId": "67ba2aec-bc94-43d8-9c9b-9f0d9ae829e7",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 7756,
+        "port": 52964,
+        "has_isolated_user_data": true
+      },
+      {
+        "status": 200,
+        "environmentId": "e20a7d60-5188-47a7-b721-08bc4fee9994",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 21232,
+        "port": 52965,
+        "has_isolated_user_data": true
+      }
+    ],
+    "link": {
+      "status": 1,
+      "message": "http://127.0.0.1:52965: failed: Linked environments is off on this machine. Turn it on in Settings → Labs."
+    }
+  },
+  "feature_enabled": {
+    "servers": [
+      {
+        "status": 200,
+        "environmentId": "0e664c8c-2b05-4984-a0ba-b7df75c02919",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 33116,
+        "port": 54454,
+        "has_isolated_user_data": true
+      },
+      {
+        "status": 200,
+        "environmentId": "4c017496-4f3b-417e-b30c-37a63fc7cc4a",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 16048,
+        "port": 54455,
+        "has_isolated_user_data": true
+      }
+    ],
+    "link": {
+      "pair_exit": 0,
+      "link_exit": 0,
+      "list_exit": 0,
+      "expected_peer_listed": true,
+      "access_confirmed": true
+    }
+  },
+  "scripted_acp": {
+    "servers": [
+      {
+        "status": 200,
+        "environmentId": "436e91b8-3538-4efa-8d26-967197d28c74",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 34108,
+        "port": 57818,
+        "has_isolated_user_data": true
+      },
+      {
+        "status": 200,
+        "environmentId": "1268c29d-a7f2-4c2a-ac53-cce1f878b334",
+        "version": "0.1.13",
+        "protocol_version": 2,
+        "fields": [
+          "capabilities",
+          "databaseMigration",
+          "environmentId",
+          "label",
+          "orchestrationProtocolVersion",
+          "platform",
+          "serverVersion"
+        ],
+        "pid": 35808,
+        "port": 57819,
+        "has_isolated_user_data": true
+      }
+    ],
+    "link": {
+      "pair_exit": 0,
+      "link_exit": 0,
+      "list_exit": 0,
+      "expected_peer_listed": true,
+      "access_confirmed": true
+    },
+    "threads": [
+      {
+        "label": "project",
+        "started_s": 13523.421,
+        "ended_s": 13531.015,
+        "exit": 0,
+        "thread": {
+          "threadId": "mcp:712b216a-1248-4d9b-9250-218dd2c327e9",
+          "runId": "run:thread:mcp%3A712b216a-1248-4d9b-9250-218dd2c327e9:ordinal:1",
+          "status": "completed",
+          "reply": "## Done\n\nI added `clamp` next to `sum` and the tests pass.\n\n- Reads the manifest first\n- Asks before it writes\n- Streams a terminal result\n\n```ts\nclamp(12, 0, 10); // 10\nclamp(-3, 0, 10); // 0\n```\n\n| Step | Tool | Result |\n| --- | --- | --- |\n| Read | `read` | 1 file |\n| Edit | `edit` | +4 lines |\n| Test | `execute` | 12 passed |\n\nThis turn is a replay. It costs nothing, so send it again as often as you need.",
+          "error": null
+        },
+        "git_worktrees": "worktree <fixture>/left/project\nHEAD 0c718cf457939f7c6ccb0300fa492a0ca42eb1fa\nbranch refs/heads/main\n\n",
+        "events": [
+          {
+            "stage": "prompt",
+            "pid": 33276,
+            "monotonic_ns": "13525465350000",
+            "session_id": "a8cf6dd4-6d1e-4ffa-96d1-95f0925a1fed",
+            "request_id": 1073741826,
+            "cwd": "project"
+          },
+          {
+            "stage": "settled",
+            "pid": 33276,
+            "monotonic_ns": "13530891077300",
+            "session_id": "a8cf6dd4-6d1e-4ffa-96d1-95f0925a1fed",
+            "request_id": 1073741826,
+            "stop_reason": "end_turn"
+          }
+        ],
+        "proof_files": [
+          {
+            "path": "project\\t3-worker-proof.txt",
+            "content": "T3-WORKER-PROOF a8cf6dd4-6d1e-4ffa-96d1-95f0925a1fed"
+          }
+        ]
+      },
+      {
+        "label": "worktree",
+        "started_s": 13523.421,
+        "ended_s": 13532.515,
+        "exit": 0,
+        "thread": {
+          "threadId": "mcp:be5ba96b-2015-469a-8395-c0111b58de35",
+          "runId": "run:thread:mcp%3Abe5ba96b-2015-469a-8395-c0111b58de35:ordinal:1",
+          "status": "completed",
+          "reply": "## Done\n\nI added `clamp` next to `sum` and the tests pass.\n\n- Reads the manifest first\n- Asks before it writes\n- Streams a terminal result\n\n```ts\nclamp(12, 0, 10); // 10\nclamp(-3, 0, 10); // 0\n```\n\n| Step | Tool | Result |\n| --- | --- | --- |\n| Read | `read` | 1 file |\n| Edit | `edit` | +4 lines |\n| Test | `execute` | 12 passed |\n\nThis turn is a replay. It costs nothing, so send it again as often as you need.",
+          "error": null
+        },
+        "git_worktrees": "worktree <fixture>/right/project\nHEAD c6fb47e8bb792039545b4ac33ce24ea4159b3b7d\nbranch refs/heads/main\n\nworktree <fixture>/right/t3/worktrees/project/fixture-t3-checkout-63ac086a3ef52616\nHEAD c6fb47e8bb792039545b4ac33ce24ea4159b3b7d\nbranch refs/heads/fixture/t3-checkout\n\n",
+        "events": [
+          {
+            "stage": "prompt",
+            "pid": 26016,
+            "monotonic_ns": "13526937230500",
+            "session_id": "454cb16c-bce8-4ce2-a2d8-7701a423aa1d",
+            "request_id": 1073741826,
+            "cwd": "t3\\worktrees\\project\\fixture-t3-checkout-63ac086a3ef52616"
+          },
+          {
+            "stage": "settled",
+            "pid": 26016,
+            "monotonic_ns": "13532327223500",
+            "session_id": "454cb16c-bce8-4ce2-a2d8-7701a423aa1d",
+            "request_id": 1073741826,
+            "stop_reason": "end_turn"
+          }
+        ],
+        "proof_files": [
+          {
+            "path": "t3\\worktrees\\project\\fixture-t3-checkout-63ac086a3ef52616\\t3-worker-proof.txt",
+            "content": "T3-WORKER-PROOF 454cb16c-bce8-4ce2-a2d8-7701a423aa1d"
+          }
+        ]
+      }
+    ],
+    "overlap_ms": 3953.8468
+  }
+}

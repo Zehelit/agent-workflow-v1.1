@@ -1,0 +1,98 @@
+[
+  {
+    "line": 1,
+    "timestamp": "2026-12-03T07:47:56.085Z",
+    "type": "session_meta",
+    "payload": {
+      "id": "01a23adf-d015-7b21-9c04-77e6957dee66",
+      "session_id": "01a23adf-b02d-7ad2-a420-bc65dab1bd48",
+      "cli_version": "0.173.0-alpha.4.1",
+      "model_provider": "openai"
+    }
+  },
+  {
+    "line": 2,
+    "timestamp": "2026-12-03T07:47:56.085Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_started",
+      "turn_id": "01a23adf-d024-7950-8358-cba7cd0e4a6d",
+      "root_turn_id": "01a23adf-b03c-7b41-acd9-de62f905c374"
+    }
+  },
+  {
+    "line": 4,
+    "timestamp": "2026-12-03T07:47:57.248Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 5,
+    "timestamp": "2026-12-03T07:47:57.248Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 6,
+    "timestamp": "2026-12-03T07:47:57.249Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 7,
+    "timestamp": "2026-12-03T07:47:57.249Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 8,
+    "timestamp": "2026-12-03T07:47:57.249Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "user"
+    }
+  },
+  {
+    "line": 10,
+    "timestamp": "2026-12-03T07:47:57.259Z",
+    "type": "turn_context",
+    "payload": {
+      "turn_id": "01a23adf-d024-7950-8358-cba7cd0e4a6d",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  },
+  {
+    "line": 14,
+    "timestamp": "2026-12-03T07:47:57.592Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 15,
+    "timestamp": "2026-12-03T07:47:57.604Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "turn_aborted",
+      "turn_id": "01a23adf-d024-7950-8358-cba7cd0e4a6d",
+      "root_turn_id": "01a23adf-b03c-7b41-acd9-de62f905c374",
+      "reason": "interrupted"
+    }
+  }
+]

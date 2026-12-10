@@ -1,0 +1,194 @@
+[
+  {
+    "run": 1,
+    "utc": "2026-12-02T23:52:53.253Z",
+    "server": {
+      "name": "context-mode",
+      "version": "dev"
+    },
+    "tools": [
+      "ctx_execute",
+      "ctx_batch",
+      "ctx_index",
+      "ctx_search",
+      "ctx_resume",
+      "ctx_stats",
+      "ctx_doctor",
+      "ctx_upgrade",
+      "ctx_purge"
+    ],
+    "corpus_sha256": "45f3ac3cf256feb407c5b3ec36e5d0afd0a0fe9e2fcf0490a8a292852786762f",
+    "raw_bytes": 185998,
+    "execute_visible_bytes": 1821,
+    "search_visible_bytes": 2579,
+    "batch": {
+      "isError": false,
+      "visible_bytes": 96,
+      "reply": "## CM_BATCH_FIRST\nCM_BATCH_FIRST\n## CM_BATCH_FAIL\nCM_BATCH_FAIL\n## CM_BATCH_AFTER\nCM_BATCH_AFTER",
+      "markers": [
+        {
+          "marker": "first",
+          "exists": true
+        },
+        {
+          "marker": "fail",
+          "exists": true
+        },
+        {
+          "marker": "after",
+          "exists": true
+        }
+      ]
+    },
+    "findings": [
+      {
+        "query": "begin-marker-U57",
+        "found": true,
+        "reply_bytes": 863,
+        "ms": 23
+      },
+      {
+        "query": "middle-marker-N64",
+        "found": true,
+        "reply_bytes": 861,
+        "ms": 16
+      },
+      {
+        "query": "end-marker-Z81",
+        "found": true,
+        "reply_bytes": 855,
+        "ms": 22
+      }
+    ],
+    "absent_query_returned_no_fixture_values": true,
+    "stats_visible_bytes": 3074
+  },
+  {
+    "run": 2,
+    "utc": "2026-12-02T23:52:54.679Z",
+    "server": {
+      "name": "context-mode",
+      "version": "dev"
+    },
+    "tools": [
+      "ctx_execute",
+      "ctx_batch",
+      "ctx_index",
+      "ctx_search",
+      "ctx_resume",
+      "ctx_stats",
+      "ctx_doctor",
+      "ctx_upgrade",
+      "ctx_purge"
+    ],
+    "corpus_sha256": "45f3ac3cf256feb407c5b3ec36e5d0afd0a0fe9e2fcf0490a8a292852786762f",
+    "raw_bytes": 185998,
+    "execute_visible_bytes": 1821,
+    "search_visible_bytes": 2579,
+    "batch": {
+      "isError": false,
+      "visible_bytes": 96,
+      "reply": "## CM_BATCH_FIRST\nCM_BATCH_FIRST\n## CM_BATCH_FAIL\nCM_BATCH_FAIL\n## CM_BATCH_AFTER\nCM_BATCH_AFTER",
+      "markers": [
+        {
+          "marker": "first",
+          "exists": true
+        },
+        {
+          "marker": "fail",
+          "exists": true
+        },
+        {
+          "marker": "after",
+          "exists": true
+        }
+      ]
+    },
+    "findings": [
+      {
+        "query": "begin-marker-U57",
+        "found": true,
+        "reply_bytes": 863,
+        "ms": 47
+      },
+      {
+        "query": "middle-marker-N64",
+        "found": true,
+        "reply_bytes": 861,
+        "ms": 38
+      },
+      {
+        "query": "end-marker-Z81",
+        "found": true,
+        "reply_bytes": 855,
+        "ms": 40
+      }
+    ],
+    "absent_query_returned_no_fixture_values": true,
+    "stats_visible_bytes": 3074
+  },
+  {
+    "run": 3,
+    "utc": "2026-12-02T23:52:55.866Z",
+    "server": {
+      "name": "context-mode",
+      "version": "dev"
+    },
+    "tools": [
+      "ctx_execute",
+      "ctx_batch",
+      "ctx_index",
+      "ctx_search",
+      "ctx_resume",
+      "ctx_stats",
+      "ctx_doctor",
+      "ctx_upgrade",
+      "ctx_purge"
+    ],
+    "corpus_sha256": "45f3ac3cf256feb407c5b3ec36e5d0afd0a0fe9e2fcf0490a8a292852786762f",
+    "raw_bytes": 185998,
+    "execute_visible_bytes": 1821,
+    "search_visible_bytes": 2579,
+    "batch": {
+      "isError": false,
+      "visible_bytes": 96,
+      "reply": "## CM_BATCH_FIRST\nCM_BATCH_FIRST\n## CM_BATCH_FAIL\nCM_BATCH_FAIL\n## CM_BATCH_AFTER\nCM_BATCH_AFTER",
+      "markers": [
+        {
+          "marker": "first",
+          "exists": true
+        },
+        {
+          "marker": "fail",
+          "exists": true
+        },
+        {
+          "marker": "after",
+          "exists": true
+        }
+      ]
+    },
+    "findings": [
+      {
+        "query": "begin-marker-U57",
+        "found": true,
+        "reply_bytes": 863,
+        "ms": 27
+      },
+      {
+        "query": "middle-marker-N64",
+        "found": true,
+        "reply_bytes": 861,
+        "ms": 14
+      },
+      {
+        "query": "end-marker-Z81",
+        "found": true,
+        "reply_bytes": 855,
+        "ms": 19
+      }
+    ],
+    "absent_query_returned_no_fixture_values": true,
+    "stats_visible_bytes": 3074
+  }
+]

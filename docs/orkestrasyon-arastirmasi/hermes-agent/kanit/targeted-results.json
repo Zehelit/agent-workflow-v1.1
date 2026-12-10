@@ -1,0 +1,1074 @@
+[
+  {
+    "suite": "delegation",
+    "summary": {
+      "tests": "118",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "145.241"
+    },
+    "cases": [
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchDuplicateGoalsAllowed",
+        "name": "test_case_whitespace_variant_duplicates_accepted",
+        "seconds": 18.237,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchDuplicateGoalsAllowed",
+        "name": "test_exact_duplicate_goals_accepted",
+        "seconds": 0.936,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_bare_todo_rejected_case_insensitive",
+        "seconds": 0.071,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_code_shaped_brackets_not_rejected",
+        "seconds": 2.09,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_multiword_placeholder_shapes_still_rejected",
+        "seconds": 0.071,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_task_n_placeholder_rejected",
+        "seconds": 0.05,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_too_short_goal_rejected",
+        "seconds": 0.05,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_unexpanded_angle_template_marker_rejected",
+        "seconds": 0.06,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestBatchPlaceholderGoals",
+        "name": "test_unexpanded_brace_template_marker_rejected",
+        "seconds": 0.056,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestSingleTaskBatch",
+        "name": "test_one_task_batch_is_valid_single_task_shape",
+        "seconds": 0.719,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestValidBatchStillRuns",
+        "name": "test_single_goal_form_unaffected_by_batch_checks",
+        "seconds": 0.722,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestValidBatchStillRuns",
+        "name": "test_two_distinct_goals_pass_validation",
+        "seconds": 0.953,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_batch_validation.TestOwnerRefusalMidBatch",
+        "name": "test_siblings_built_before_a_refusal_release_their_reservations",
+        "seconds": 0.076,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_route_tier_reaches_the_child_and_its_sibling_keeps_the_default",
+        "seconds": 0.634,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_a_tier_the_route_does_not_offer_refuses_that_task_and_its_sibling_runs[route0-not available]",
+        "seconds": 0.655,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_a_tier_the_route_does_not_offer_refuses_that_task_and_its_sibling_runs[route1-turbo]",
+        "seconds": 0.603,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_a_tier_the_route_does_not_offer_refuses_that_task_and_its_sibling_runs[route2-auto]",
+        "seconds": 0.595,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_ultrafast_follows_the_codex_account_like_the_fast_command[False-None]",
+        "seconds": 0.055,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_ultrafast_follows_the_codex_account_like_the_fast_command[True-ultrafast]",
+        "seconds": 0.568,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_ultrafast_follows_the_codex_account_like_the_fast_command[None-ultrafast]",
+        "seconds": 0.559,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_ultrafast_is_checked_against_the_routes_own_account",
+        "seconds": 0.57,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_route_tier_survives_a_provider_extra_body_merged_at_construction",
+        "seconds": 0.592,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_default_backend_never_reads_a_tier_from_the_delegation_section",
+        "seconds": 0.565,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_unknown_route_reasoning_effort_refuses_the_task_never_the_parents_level",
+        "seconds": 0.736,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_the_delegation_sections_own_effort_keeps_its_warn_and_inherit_rule",
+        "seconds": 0.579,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_labelled_route_result_reports_what_the_child_ran_on",
+        "seconds": 0.563,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_every_backend_routed_result_names_its_backend_and_the_default_keeps_its_shape",
+        "seconds": 0.593,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegation_route_fields",
+        "name": "test_an_inherited_fast_tier_is_reported_as_what_ran",
+        "seconds": 0.561,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-absent-None]",
+        "seconds": 0.031,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-None-None]",
+        "seconds": 0.026,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-declared2-None]",
+        "seconds": 0.027,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-declared3-expected3]",
+        "seconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-absent-expected4]",
+        "seconds": 0.024,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-None-expected5]",
+        "seconds": 0.028,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-declared6-None]",
+        "seconds": 0.026,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-declared7-expected7]",
+        "seconds": 0.027,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-not-a-list-None]",
+        "seconds": 0.026,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-not-a-list-expected9]",
+        "seconds": 0.028,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[True-declared10-None]",
+        "seconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-declared11-expected11]",
+        "seconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_child_fallback_chain_matrix[False-declared12-expected12]",
+        "seconds": 0.025,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_pin_is_derived_from_provider_base_url_or_model[overrides0-expected0]",
+        "seconds": 0.565,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_pin_is_derived_from_provider_base_url_or_model[overrides1-None]",
+        "seconds": 0.557,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_pin_is_derived_from_provider_base_url_or_model[overrides2-None]",
+        "seconds": 0.629,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_declared_chain_flows_through_real_profile_config_loader",
+        "seconds": 0.567,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_explicit_empty_chain_survives_real_profile_config_loader",
+        "seconds": 0.525,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_pinned_review_does_not_borrow_general_worker_chain",
+        "seconds": 0.16,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_fallback_matrix",
+        "name": "test_declared_child_chain_activates_on_primary_failure",
+        "seconds": 0.944,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_interrupted_partial_output",
+        "name": "test_interrupted_child_entry_carries_its_partial_output",
+        "seconds": 0.03,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_parallel_interrupt_join",
+        "name": "test_interrupt_does_not_join_wedged_child",
+        "seconds": 0.046,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_parallel_interrupt_join",
+        "name": "test_normal_completion_still_joins_cleanly",
+        "seconds": 0.045,
+        "status": "passed"
+      },
+      {
+        "class": "tests.hermes_cli.test_cli_async_delegation_delivery",
+        "name": "test_cli_completion_drain_uses_visible_session_identity",
+        "seconds": 0.342,
+        "status": "passed"
+      },
+      {
+        "class": "tests.hermes_cli.test_cli_async_delegation_delivery",
+        "name": "test_cli_completion_ownership_rejects_foreign_session",
+        "seconds": 0.027,
+        "status": "passed"
+      },
+      {
+        "class": "tests.hermes_cli.test_cli_async_delegation_delivery",
+        "name": "test_cli_completion_ownership_accepts_compression_lineage",
+        "seconds": 0.027,
+        "status": "passed"
+      },
+      {
+        "class": "tests.gateway.test_api_delegation_delivery_contract",
+        "name": "test_detached_dispatch_requires_a_declared_consumer",
+        "seconds": 1.334,
+        "status": "passed"
+      },
+      {
+        "class": "tests.gateway.test_api_delegation_delivery_contract",
+        "name": "test_delivery_replay_is_atomic_across_continuation_and_busy_turn",
+        "seconds": 0.379,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_group_schema",
+        "name": "test_group_schema_tracks_delivery_policy_without_mutating_previous_definitions",
+        "seconds": 0.06,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_group_schema",
+        "name": "test_joined_variant_asks_for_no_delivery_group",
+        "seconds": 0.045,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_group_schema",
+        "name": "test_tasks_schema_states_the_limit_the_handler_enforces",
+        "seconds": 0.049,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_group_schema",
+        "name": "test_legacy_group_replay_remains_accepted_and_delivery_policy_controls_units",
+        "seconds": 0.024,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_apiserver_background",
+        "name": "test_apiserver_session_with_id_dispatches_background",
+        "seconds": 0.905,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_apiserver_background",
+        "name": "test_apiserver_session_without_id_stays_synchronous",
+        "seconds": 0.64,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_process_handoff",
+        "name": "test_handed_off_process_completion_reaches_parent_and_leftover_is_reported",
+        "seconds": 4.168,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_process_handoff",
+        "name": "test_handoff_refuses_exited_foreign_or_non_child_callers",
+        "seconds": 1.5,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildNeverPrompts",
+        "name": "test_interactive_env_does_not_prompt_in_child",
+        "seconds": 0.105,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildNeverPrompts",
+        "name": "test_stale_thread_callback_does_not_prompt_in_child",
+        "seconds": 0.027,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildNeverPrompts",
+        "name": "test_parent_context_still_prompts",
+        "seconds": 0.069,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildNeverPrompts",
+        "name": "test_configured_password_still_works_in_child",
+        "seconds": 0.026,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildFailureMessaging",
+        "name": "test_child_gets_headless_sudo_tip",
+        "seconds": 0.024,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildFailureMessaging",
+        "name": "test_parent_output_unchanged",
+        "seconds": 0.031,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt.TestDelegatedChildFailureMessaging",
+        "name": "test_gateway_tip_preserved",
+        "seconds": 0.029,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt",
+        "name": "test_single_query_never_prompts",
+        "seconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_subagent_sudo_prompt",
+        "name": "test_single_query_sudo_failure_gets_the_headless_tip_and_no_reprompt_promise",
+        "seconds": 0.029,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_timeout_cleanup",
+        "name": "test_timeout_does_not_close_child_while_worker_is_unwinding",
+        "seconds": 0.583,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_auto_resume",
+        "name": "test_a_child_that_keeps_hitting_the_limit_is_resumed_at_most_twice_and_says_why",
+        "seconds": 4.493,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_auto_resume",
+        "name": "test_the_parent_wins_a_child_is_not_resumed_once_its_parent_moved_on[new_work_same_repo]",
+        "seconds": 4.831,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_auto_resume",
+        "name": "test_the_parent_wins_a_child_is_not_resumed_once_its_parent_moved_on[parent_reset]",
+        "seconds": 2.554,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_auto_resume",
+        "name": "test_the_parent_wins_a_child_is_not_resumed_once_its_parent_moved_on[new_work_other_repo]",
+        "seconds": 4.862,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_auto_resume",
+        "name": "test_stop_on_a_waiting_child_dismisses_it_and_releases_its_pin",
+        "seconds": 2.076,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-running-capacity]",
+        "seconds": 0.812,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-running-schedule_failure]",
+        "seconds": 0.814,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-running-partial_schedule_failure]",
+        "seconds": 1.051,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-during_admission-capacity]",
+        "seconds": 0.752,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-during_admission-schedule_failure]",
+        "seconds": 0.85,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[soft-during_admission-partial_schedule_failure]",
+        "seconds": 1.07,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-running-capacity]",
+        "seconds": 0.802,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-running-schedule_failure]",
+        "seconds": 0.914,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-running-partial_schedule_failure]",
+        "seconds": 1.222,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-during_admission-capacity]",
+        "seconds": 0.86,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-during_admission-schedule_failure]",
+        "seconds": 0.707,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_rejected_background_child_stops_with_parent[hard-during_admission-partial_schedule_failure]",
+        "seconds": 0.92,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_capacity_interrupt",
+        "name": "test_accepted_background_child_keeps_registry_cancellation_ownership",
+        "seconds": 1.081,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_orphaned_terminal_completion_is_offered_once_while_the_process_runs",
+        "seconds": 2.842,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_row_owned_by_a_live_process_is_never_swept",
+        "seconds": 0.541,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_live_owner_row_whose_queue_copy_was_lost_is_re_offered_after_a_lease",
+        "seconds": 1.159,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_offered_copy_lost_without_hand_back_is_re_offered_after_a_lease",
+        "seconds": 2.523,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_sweep_is_bound_to_the_profile_home_it_runs_under",
+        "seconds": 4.806,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_restart_replay_and_sweep_never_offer_the_same_row_twice",
+        "seconds": 2.715,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_orphan_past_its_delivery_budget_converges_to_dropped[attempts]",
+        "seconds": 2.605,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_orphan_past_its_delivery_budget_converges_to_dropped[age]",
+        "seconds": 2.368,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_in_flight_claim_is_left_to_its_holder",
+        "seconds": 2.369,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_gateway_watcher_sweeps_each_served_ledger_in_its_own_scope",
+        "seconds": 2.379,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_tui_notification_poller_sweeps_under_its_session_profile",
+        "seconds": 1.063,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_offer_dropped_by_a_session_that_cannot_own_it_is_re_offered_to_the_owner",
+        "seconds": 3.744,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_offer_released_after_a_failed_tui_turn_is_re_offered",
+        "seconds": 2.603,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation_orphan_sweep",
+        "name": "test_throttle_runs_at_most_one_sweep_per_home_per_interval",
+        "seconds": 0.425,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-True-None]",
+        "seconds": 0.632,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-True-leaf]",
+        "seconds": 0.677,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-True-orchestrator]",
+        "seconds": 0.792,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-3-True-None]",
+        "seconds": 0.719,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-3-True-leaf]",
+        "seconds": 0.837,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-3-True-orchestrator]",
+        "seconds": 1.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[2-3-True-None]",
+        "seconds": 0.717,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[2-3-True-leaf]",
+        "seconds": 0.752,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[2-3-True-orchestrator]",
+        "seconds": 0.938,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-False-None]",
+        "seconds": 0.649,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-False-leaf]",
+        "seconds": 0.726,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_depth_prompt",
+        "name": "test_dispatched_child_prompt_matches_depth_capability[1-5-False-orchestrator]",
+        "seconds": 0.728,
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "suite": "lifecycle",
+    "summary": {
+      "tests": "56",
+      "failures": "2",
+      "errors": "0",
+      "skipped": "2",
+      "time": "97.141"
+    },
+    "cases": [
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_ledger_write_keeps_configured_state_db_journal_mode[delete]",
+        "seconds": 4.739,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_ledger_write_keeps_configured_state_db_journal_mode[wal]",
+        "seconds": 0.33,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_ledger_store_preserves_wal_and_applies_macos_durability_barriers",
+        "seconds": 0.0,
+        "status": "skipped",
+        "reason": "platforms(macos); host is win32"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_async_executor_workers_are_daemon_threads",
+        "seconds": 0.922,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_completion_event_lands_on_shared_queue_with_session_key",
+        "seconds": 0.385,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_rich_reinjection_block_is_self_contained",
+        "seconds": 0.346,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_dispatch_rejected_at_capacity",
+        "seconds": 0.445,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_interrupt_all_signals_running_children",
+        "seconds": 0.361,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_stalled_runner_is_interrupted_then_finalized",
+        "seconds": 1.219,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_progressing_runner_is_never_stalled",
+        "seconds": 1.006,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_stalling_runner_that_honors_interrupt_keeps_its_result",
+        "seconds": 0.537,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_streaming_child_counts_as_alive",
+        "seconds": 0.931,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_stalled_event_carries_structured_stall_metadata",
+        "seconds": 0.862,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_list_async_delegations_exposes_live_activity",
+        "seconds": 0.541,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_in_tool_stall_uses_higher_threshold",
+        "seconds": 0.846,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_real_process_restart_restores_owned_completion_once",
+        "seconds": 6.799,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_delegate_task_background_routes_async_and_does_not_block",
+        "seconds": 2.245,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_delegate_task_background_uses_live_tui_agent_session_id",
+        "seconds": 3.818,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_concurrent_dispatch_respects_capacity",
+        "seconds": 0.37,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_gateway_formatter_renders_async_block",
+        "seconds": 0.265,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_gateway_cli_origin_event_left_unrouted",
+        "seconds": 0.022,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_single_task_truncation_banner_when_max_iterations",
+        "seconds": 0.046,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_single_task_no_banner_when_clean",
+        "seconds": 0.043,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_batch_truncation_banner_marks_only_truncated_task",
+        "seconds": 0.045,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_batch_model_rejection_notice_prepended",
+        "seconds": 0.022,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_batch_model_rejection_notice_absent_when_clean",
+        "seconds": 0.023,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_batch_model_rejection_notice_requires_configured_model_in_text",
+        "seconds": 0.022,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_ungrouped_task_completes_alone_and_group_completes_together",
+        "seconds": 1.741,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_units_of_one_call_share_a_single_capacity_slot",
+        "seconds": 0.478,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_multi_task_call_is_one_completion_unless_independent_completions",
+        "seconds": 1.479,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_units_beyond_slot_count_still_start_and_are_not_stalled_while_queued",
+        "seconds": 1.214,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_child_finished_before_crash_is_recovered_with_its_result",
+        "seconds": 8.853,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_one_child_unit_keeps_its_finished_child_when_the_owner_dies",
+        "seconds": 6.876,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_ledger_write_creates_state_db_0o600_under_permissive_umask",
+        "seconds": 0.001,
+        "status": "skipped",
+        "reason": "platforms(posix); host is win32"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_persist_failure_still_delivers_result_and_frees_slot",
+        "seconds": 0.338,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_async_delegation",
+        "name": "test_prune_never_evicts_live_records",
+        "seconds": 2.051,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_async_delegation_requeue",
+        "name": "test_requeue_returns_an_acknowledged_completion_to_pending_and_offers_it",
+        "seconds": 0.459,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_async_delegation_requeue",
+        "name": "test_requeue_past_the_delivery_budget_drops_the_completion",
+        "seconds": 0.448,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_async_delegation_requeue",
+        "name": "test_requeue_leaves_rows_it_cannot_offer[not_delivered]",
+        "seconds": 0.427,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_async_delegation_requeue",
+        "name": "test_requeue_leaves_rows_it_cannot_offer[no_stored_event]",
+        "seconds": 0.464,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_control_child_inherits_what_the_parent_exported_before_the_spawn[gateway-session]",
+        "seconds": 2.319,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_control_child_inherits_what_the_parent_exported_before_the_spawn[cli]",
+        "seconds": 1.857,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_control_parent_sees_files_the_child_writes[gateway-session]",
+        "seconds": 2.412,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_control_parent_sees_files_the_child_writes[cli]",
+        "seconds": 2.255,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_export_persists_in_the_child_but_not_the_parent[gateway-session]",
+        "seconds": 2.799,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_export_persists_in_the_child_but_not_the_parent[cli]",
+        "seconds": 2.642,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_unset_does_not_remove_the_parents_export[gateway-session]",
+        "seconds": 2.418,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_unset_does_not_remove_the_parents_export[cli]",
+        "seconds": 2.445,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_export_does_not_reach_a_sibling[gateway-session]",
+        "seconds": 2.084,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_child_export_does_not_reach_a_sibling[cli]",
+        "seconds": 2.137,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_grandchild_starts_from_its_parent_child_and_stays_out_of_it[gateway-session]",
+        "seconds": 3.624,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_shell_state",
+        "name": "test_grandchild_starts_from_its_parent_child_and_stays_out_of_it[cli]",
+        "seconds": 3.128,
+        "status": "passed"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_cwd",
+        "name": "test_continued_children_each_run_in_their_own_worktree_after_a_sibling_finished",
+        "seconds": 7.89,
+        "status": "failure",
+        "reason": "Windows Git Bash pwd returned /c/... and the assertion used native os.path.realpath"
+      },
+      {
+        "class": "tests.tools.test_delegate_child_cwd",
+        "name": "test_a_new_child_starts_in_its_own_worktree_not_the_previous_siblings",
+        "seconds": 4.598,
+        "status": "failure",
+        "reason": "Windows Git Bash pwd returned /c/... and the assertion used native os.path.realpath"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_external_provider",
+        "name": "test_pinned_command_retains_the_selected_provider[True]",
+        "seconds": 0.039,
+        "status": "passed"
+      },
+      {
+        "class": "tests.agent.subagents.test_delegate_external_provider",
+        "name": "test_pinned_command_retains_the_selected_provider[False]",
+        "seconds": 0.027,
+        "status": "passed"
+      }
+    ]
+  }
+]

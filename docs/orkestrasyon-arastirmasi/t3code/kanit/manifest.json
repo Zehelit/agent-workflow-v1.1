@@ -1,0 +1,28 @@
+{
+  "candidate": "T3 Code",
+  "local_date": "2026-12-03",
+  "revision": "6fce38c9423b9cf0c69c70a7def06ba1e747d608",
+  "observed_main": "ea96d22eeb340003703902f044aab2b32c633f9e",
+  "stable": "v0.1.13",
+  "stable_revision": "bc0f04da94f64b5e487c598761a43b4cf06b2ac9",
+  "windows_zip_sha256": "691457b9fb0fec2de132a0da1e801997a79e9be9c148981d291c37bf6d312a3e",
+  "node_version": "26.13.1",
+  "node_windows_zip_sha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+  "pnpm": "12.14.0",
+  "os": "Windows x64",
+  "provider": "Recorded ACP showcase and Codex fixture replays without real model calls",
+  "commands": [
+    "corepack pnpm --filter t3... --filter @t3tools/provider-core... install --frozen-lockfile --ignore-scripts",
+    "vp test run --maxWorkers 2 --reporter=json --outputFile <result> <test files recorded in targeted-tests.json>",
+    "node instructions-probe.mjs <checkout> <result>",
+    "python portable-probe.py <t3.exe> <fresh-output> <Node.exe> <checkout>/apps/server/scripts/dev-replay-agent.ts"
+  ],
+  "sha256": {
+    "acp-observer.mjs": "a6171ec1895b35556b2aee247103e8563d507a83ef3308395d88ef730864f985",
+    "instructions-observations.json": "325a5a1940f573f8b4b74b0588967a97477f0d46520a59365f5fc1309771b2f3",
+    "instructions-probe.mjs": "706240a48e0fcceea0c6bb8752b36534d1caffea009bae0151f7dcb813769bdc",
+    "portable-observations.json": "3506eedc029a83eac6b50e04f8391d336d0eb89e6684285e90194e0ef26f0209",
+    "portable-probe.py": "67e3a7d768b7117b2247d4f3af8807fe87eedadfbc404616d2821b286542ae4e",
+    "targeted-tests.json": "04717f57d8b933e375dcf6d0b70a74ac37747050141b34494ebf77ae5e797808"
+  }
+}

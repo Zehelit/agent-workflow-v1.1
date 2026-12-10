@@ -1,0 +1,604 @@
+{
+  "fixture_directory": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\rerun-native-loopback-ak0pfsmt",
+  "exit": 0,
+  "requests": [
+    {
+      "actor": "parent",
+      "effort": "xhigh",
+      "model": "gpt-6.2-sol",
+      "delegate_tool": [
+        [
+          "mcp__rerun",
+          "delegate_tasks"
+        ]
+      ],
+      "deferred": [
+        {
+          "name": "functions",
+          "members": [
+            "exec",
+            "wait",
+            "send_message_to_user_async"
+          ]
+        },
+        {
+          "name": "clock",
+          "members": [
+            "sleep"
+          ]
+        },
+        {
+          "name": "mcp__rerun",
+          "members": [
+            "ai_status",
+            "browser_navigate",
+            "db_execute",
+            "db_query",
+            "db_schema",
+            "delegate_tasks",
+            "fs_edit",
+            "fs_list",
+            "fs_read",
+            "fs_search",
+            "fs_write",
+            "mcp_login",
+            "mcp_login_complete",
+            "mcp_register",
+            "mcp_status",
+            "memory_delete",
+            "memory_recall",
+            "memory_write",
+            "request_approval",
+            "request_mcp_sign_in",
+            "request_secret",
+            "shared_db_execute",
+            "shared_db_query",
+            "shared_db_schema",
+            "shared_edit",
+            "shared_list",
+            "shared_read",
+            "shared_search",
+            "shared_write",
+            "skill_create",
+            "skill_delete",
+            "skill_delete_file",
+            "skill_edit",
+            "skill_import",
+            "skill_list",
+            "skill_propose",
+            "skill_read",
+            "skill_read_file",
+            "skill_update",
+            "skill_write_file",
+            "soul_update",
+            "suggest_service",
+            "team_get_run",
+            "team_list_runs",
+            "team_list_schedules",
+            "team_list_triggers",
+            "team_status",
+            "tool_install",
+            "tool_result_read",
+            "verbosity_set",
+            "vision_analyze"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "pricing",
+      "effort": "xhigh",
+      "model": "gpt-6.2-sol",
+      "delegate_tool": [],
+      "deferred": [
+        {
+          "name": "functions",
+          "members": [
+            "exec",
+            "wait",
+            "send_message_to_user_async"
+          ]
+        },
+        {
+          "name": "clock",
+          "members": [
+            "sleep"
+          ]
+        },
+        {
+          "name": "mcp__rerun",
+          "members": [
+            "ai_status",
+            "browser_navigate",
+            "db_execute",
+            "db_query",
+            "db_schema",
+            "fs_edit",
+            "fs_list",
+            "fs_read",
+            "fs_search",
+            "fs_write",
+            "memory_delete",
+            "memory_recall",
+            "memory_write",
+            "shared_db_execute",
+            "shared_db_query",
+            "shared_db_schema",
+            "shared_edit",
+            "shared_list",
+            "shared_read",
+            "shared_search",
+            "shared_write",
+            "skill_create",
+            "skill_delete",
+            "skill_delete_file",
+            "skill_edit",
+            "skill_import",
+            "skill_list",
+            "skill_read",
+            "skill_read_file",
+            "skill_update",
+            "skill_write_file",
+            "team_get_run",
+            "team_list_runs",
+            "team_list_schedules",
+            "team_list_triggers",
+            "team_status",
+            "tool_result_read",
+            "vision_analyze"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "validation",
+      "effort": "xhigh",
+      "model": "gpt-6.2-sol",
+      "delegate_tool": [],
+      "deferred": [
+        {
+          "name": "functions",
+          "members": [
+            "exec",
+            "wait",
+            "send_message_to_user_async"
+          ]
+        },
+        {
+          "name": "clock",
+          "members": [
+            "sleep"
+          ]
+        },
+        {
+          "name": "mcp__rerun",
+          "members": [
+            "ai_status",
+            "browser_navigate",
+            "db_execute",
+            "db_query",
+            "db_schema",
+            "fs_edit",
+            "fs_list",
+            "fs_read",
+            "fs_search",
+            "fs_write",
+            "memory_delete",
+            "memory_recall",
+            "memory_write",
+            "shared_db_execute",
+            "shared_db_query",
+            "shared_db_schema",
+            "shared_edit",
+            "shared_list",
+            "shared_read",
+            "shared_search",
+            "shared_write",
+            "skill_create",
+            "skill_delete",
+            "skill_delete_file",
+            "skill_edit",
+            "skill_import",
+            "skill_list",
+            "skill_read",
+            "skill_read_file",
+            "skill_update",
+            "skill_write_file",
+            "team_get_run",
+            "team_list_runs",
+            "team_list_schedules",
+            "team_list_triggers",
+            "team_status",
+            "tool_result_read",
+            "vision_analyze"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "parent",
+      "effort": "xhigh",
+      "model": "gpt-6.2-sol",
+      "delegate_tool": [
+        [
+          "mcp__rerun",
+          "delegate_tasks"
+        ]
+      ],
+      "deferred": [
+        {
+          "name": "functions",
+          "members": [
+            "exec",
+            "wait",
+            "send_message_to_user_async"
+          ]
+        },
+        {
+          "name": "clock",
+          "members": [
+            "sleep"
+          ]
+        },
+        {
+          "name": "mcp__rerun",
+          "members": [
+            "ai_status",
+            "browser_navigate",
+            "db_execute",
+            "db_query",
+            "db_schema",
+            "delegate_tasks",
+            "fs_edit",
+            "fs_list",
+            "fs_read",
+            "fs_search",
+            "fs_write",
+            "mcp_login",
+            "mcp_login_complete",
+            "mcp_register",
+            "mcp_status",
+            "memory_delete",
+            "memory_recall",
+            "memory_write",
+            "request_approval",
+            "request_mcp_sign_in",
+            "request_secret",
+            "shared_db_execute",
+            "shared_db_query",
+            "shared_db_schema",
+            "shared_edit",
+            "shared_list",
+            "shared_read",
+            "shared_search",
+            "shared_write",
+            "skill_create",
+            "skill_delete",
+            "skill_delete_file",
+            "skill_edit",
+            "skill_import",
+            "skill_list",
+            "skill_propose",
+            "skill_read",
+            "skill_read_file",
+            "skill_update",
+            "skill_write_file",
+            "soul_update",
+            "suggest_service",
+            "team_get_run",
+            "team_list_runs",
+            "team_list_schedules",
+            "team_list_triggers",
+            "team_status",
+            "tool_install",
+            "tool_result_read",
+            "verbosity_set",
+            "vision_analyze"
+          ]
+        }
+      ],
+      "received_worker_answers": true
+    }
+  ],
+  "output_tail": "Rerun native parent opened: gyarw0vms07s47h33vgtd\n{\"level\":40,\"time\":1796494957317,\"pid\":20248,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\n{\"level\":40,\"time\":1796494958269,\"pid\":20248,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\n{\"level\":40,\"time\":1796494958343,\"pid\":20248,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\nAI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n{\"level\":30,\"time\":1796494958836,\"pid\":20248,\"hostname\":\"pc\",\"agent\":\"pqctpfaqoyfiirrtu57zu\",\"provider\":\"codex\",\"cachedInputTokens\":0,\"costMicros\":null,\"msg\":\"run usage\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n{\"level\":30,\"time\":1796494958875,\"pid\":20248,\"hostname\":\"pc\",\"agent\":\"0eijt95h9akqy6eeiraem\",\"provider\":\"codex\",\"cachedInputTokens\":0,\"costMicros\":null,\"msg\":\"run usage\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n{\"level\":30,\"time\":1796494959027,\"pid\":20248,\"hostname\":\"pc\",\"agent\":\"u47183km1j601jjjn7vur\",\"provider\":\"codex\",\"cachedInputTokens\":0,\"costMicros\":null,\"msg\":\"run usage\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n{\"level\":40,\"time\":1796494959045,\"pid\":20248,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\n{\"accepted\":true,\"status\":\"done\",\"childStates\":[\"done\",\"done\"],\"nativeRoles\":[\"parent\",\"validation\",\"pricing\"]}\n",
+  "error_tail": "[WARN] Codex App Server Provider: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server Provider: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server Provider: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server: autoApprove overrides approvalPolicy for server-initiated approval requests.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"tools\" is not supported. Codex CLI does not support tools; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"toolChoice\" is not supported. Codex CLI does not support toolChoice; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"tools\" is not supported. Codex CLI does not support tools; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"toolChoice\" is not supported. Codex CLI does not support toolChoice; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"tools\" is not supported. Codex CLI does not support tools; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"toolChoice\" is not supported. Codex CLI does not support toolChoice; it will be ignored.\n",
+  "product_and_native": {
+    "parentAnswer": "{\"validation\":2,\"pricing\":65,\"total\":67}",
+    "accepted": true,
+    "delegateFrames": [
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "queued",
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "queued",
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "queued",
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "done",
+          "startedAt": 1796494958195,
+          "finishedAt": 1796494958870,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "running",
+          "startedAt": 1796494958195,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "done",
+          "startedAt": 1796494958195,
+          "finishedAt": 1796494958870,
+          "failures": 0
+        }
+      ],
+      [
+        {
+          "id": "yx6l8dq72hv0wmxmubx8j",
+          "title": "Validation",
+          "status": "done",
+          "startedAt": 1796494958195,
+          "finishedAt": 1796494958895,
+          "failures": 0
+        },
+        {
+          "id": "gil3dqr8l6rkpn67f4g0c",
+          "title": "Pricing",
+          "status": "done",
+          "startedAt": 1796494958195,
+          "finishedAt": 1796494958870,
+          "failures": 0
+        }
+      ]
+    ],
+    "native": [
+      {
+        "role": "parent",
+        "threadId": "01a24771-9c78-74d2-822e-c95fef4bbfaf",
+        "contexts": [
+          {
+            "timestamp": "2026-12-05T18:22:38.074Z",
+            "turnId": "01a24771-9d18-7872-9ce3-5bc99edad2f9",
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "usage": [
+          {
+            "timestamp": "2026-12-05T18:22:38.162Z",
+            "responseId": "resp_223f6ecec0bb4c8d9f2c7ef9e6d839a3",
+            "threadId": "01a24771-9c78-74d2-822e-c95fef4bbfaf",
+            "usage": {
+              "input_tokens": 19,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 24
+            }
+          },
+          {
+            "timestamp": "2026-12-05T18:22:38.986Z",
+            "responseId": "resp_16d76f0e11994b4ebee5c8dd4f3899c9",
+            "threadId": "01a24771-9c78-74d2-822e-c95fef4bbfaf",
+            "usage": {
+              "input_tokens": 19,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 24
+            }
+          }
+        ],
+        "terminal": [
+          {
+            "timestamp": "2026-12-05T18:22:37.889Z",
+            "type": "task_started",
+            "turnId": "01a24771-9d18-7872-9ce3-5bc99edad2f9"
+          },
+          {
+            "timestamp": "2026-12-05T18:22:39.010Z",
+            "type": "task_complete",
+            "turnId": "01a24771-9d18-7872-9ce3-5bc99edad2f9"
+          }
+        ]
+      },
+      {
+        "role": "validation",
+        "threadId": "01a24771-9f9f-7b43-855a-95a989a828a3",
+        "contexts": [
+          {
+            "timestamp": "2026-12-05T18:22:38.639Z",
+            "turnId": "01a24771-9fb8-7850-8b79-8c2c65a3f8f3",
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "usage": [
+          {
+            "timestamp": "2026-12-05T18:22:38.781Z",
+            "responseId": "resp_723201f504964d20b715ba14df95358a",
+            "threadId": "01a24771-9f9f-7b43-855a-95a989a828a3",
+            "usage": {
+              "input_tokens": 19,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 24
+            }
+          }
+        ],
+        "terminal": [
+          {
+            "timestamp": "2026-12-05T18:22:38.536Z",
+            "type": "task_started",
+            "turnId": "01a24771-9fb8-7850-8b79-8c2c65a3f8f3"
+          },
+          {
+            "timestamp": "2026-12-05T18:22:38.834Z",
+            "type": "task_complete",
+            "turnId": "01a24771-9fb8-7850-8b79-8c2c65a3f8f3"
+          }
+        ]
+      },
+      {
+        "role": "pricing",
+        "threadId": "01a24771-9fa0-77c2-9219-fff722abdd3c",
+        "contexts": [
+          {
+            "timestamp": "2026-12-05T18:22:38.620Z",
+            "turnId": "01a24771-9fbb-7563-81a2-ddcb7fb0d903",
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "usage": [
+          {
+            "timestamp": "2026-12-05T18:22:38.742Z",
+            "responseId": "resp_f8552686b03747afa838b70c2b767899",
+            "threadId": "01a24771-9fa0-77c2-9219-fff722abdd3c",
+            "usage": {
+              "input_tokens": 19,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 24
+            }
+          }
+        ],
+        "terminal": [
+          {
+            "timestamp": "2026-12-05T18:22:38.538Z",
+            "type": "task_started",
+            "turnId": "01a24771-9fbb-7563-81a2-ddcb7fb0d903"
+          },
+          {
+            "timestamp": "2026-12-05T18:22:38.801Z",
+            "type": "task_complete",
+            "turnId": "01a24771-9fbb-7563-81a2-ddcb7fb0d903"
+          }
+        ]
+      }
+    ],
+    "runId": "gyarw0vms07s47h33vgtd",
+    "effortOrigin": "isolated Codex connection config",
+    "windowsEnvKeys": [
+      "SystemRoot"
+    ],
+    "parentRun": {
+      "status": "done",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "inputTokens": 38,
+      "outputTokens": 10,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0,
+      "totalTokens": 48
+    },
+    "streamErrors": []
+  }
+}

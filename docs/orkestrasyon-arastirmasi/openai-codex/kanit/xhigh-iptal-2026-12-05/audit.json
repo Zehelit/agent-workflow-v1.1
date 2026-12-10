@@ -1,0 +1,48 @@
+[
+  {
+    "arm": "before-usage",
+    "worker_effective": null,
+    "worker_state": "interrupted",
+    "parent_state": "completed",
+    "native_starts": 1,
+    "native_ends": 1,
+    "response_count": 0,
+    "native_usage": null,
+    "app_usage": null,
+    "native_start": "2026-12-05T17:03:28.765Z",
+    "native_end": "2026-12-05T17:03:28.779Z",
+    "interrupt_requested_at": "2026-12-05T17:03:28.771143+00:00"
+  },
+  {
+    "arm": "after-usage",
+    "worker_effective": {
+      "turn_id": "01a24729-c843-73d0-98ee-8950deeec842",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    "worker_state": "interrupted",
+    "parent_state": "completed",
+    "native_starts": 1,
+    "native_ends": 1,
+    "response_count": 1,
+    "native_usage": {
+      "input_tokens": 21427,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 59,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 21486
+    },
+    "app_usage": {
+      "totalTokens": 21486,
+      "inputTokens": 21427,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 59,
+      "reasoningOutputTokens": 0
+    },
+    "native_start": "2026-12-05T17:04:10.431Z",
+    "native_end": "2026-12-05T17:04:18.779Z",
+    "interrupt_requested_at": "2026-12-05T17:04:18.746812+00:00"
+  }
+]

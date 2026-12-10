@@ -1,0 +1,84 @@
+{
+  "installed": true,
+  "hooks": {
+    "hooks": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-fixture-tbowd76p\\codex-home\\herdr-agent-state.ps1\" session",
+              "timeout": 10,
+              "type": "command"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "workspace": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-fixture-tbowd76p",
+  "pane": "w1:p1",
+  "fake": "c65873fa-c68c-46f4-a95a-72c731a7bbf9",
+  "before": {
+    "pane": {
+      "agent_status": "unknown",
+      "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-fixture-tbowd76p\\work\\",
+      "focused": true,
+      "pane_id": "w1:p1",
+      "revision": 0,
+      "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+      },
+      "tab_id": "w1:t1",
+      "terminal_id": "term_661e63de1cc111",
+      "workspace_id": "w1"
+    },
+    "type": "pane_info"
+  },
+  "control": {
+    "pane": {
+      "agent_status": "unknown",
+      "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-fixture-tbowd76p\\work\\",
+      "focused": true,
+      "pane_id": "w1:p1",
+      "revision": 0,
+      "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+      },
+      "tab_id": "w1:t1",
+      "terminal_id": "term_661e63de1cc111",
+      "workspace_id": "w1"
+    },
+    "type": "pane_info"
+  },
+  "after": {
+    "pane": {
+      "agent_session": {
+        "agent": "codex",
+        "kind": "id",
+        "source": "herdr:codex",
+        "value": "c65873fa-c68c-46f4-a95a-72c731a7bbf9"
+      },
+      "agent_status": "unknown",
+      "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-fixture-tbowd76p\\work\\",
+      "focused": true,
+      "pane_id": "w1:p1",
+      "revision": 0,
+      "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+      },
+      "tab_id": "w1:t1",
+      "terminal_id": "term_661e63de1cc111",
+      "workspace_id": "w1"
+    },
+    "type": "pane_info"
+  },
+  "mismatched_exit": 0,
+  "matching_exit": 0,
+  "server_exit": 0
+}

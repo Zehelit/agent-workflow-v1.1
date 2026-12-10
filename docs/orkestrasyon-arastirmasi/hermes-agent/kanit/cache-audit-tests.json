@@ -1,0 +1,18 @@
+{
+  "passed": 12,
+  "provider": "mock; no usage measured",
+  "cases": [
+    "tests.agent.subagents.test_delegate_prefix_cache_gate::test_cache_sharing_siblings_start_only_after_the_leaders_first_response_begins",
+    "tests.agent.subagents.test_delegate_prefix_cache_gate::test_gate_is_off_by_default_bounded_by_the_cap_and_a_stopped_sibling_never_starts",
+    "tests.agent.subagents.test_delegate_prefix_cache_gate::test_background_siblings_ignore_a_parent_stop_and_a_sibling_stopped_while_waiting_is_released",
+    "tests.agent.subagents.test_delegate_prefix_cache_gate::test_a_non_streamed_first_response_or_a_failed_leader_releases_siblings_before_the_cap",
+    "tests.agent.subagents.test_delegate_prefix_cache_gate::test_queued_children_cancelled_by_a_parent_stop_are_detached_and_closed",
+    "tests.agent.subagents.test_delegate_cost_footer.TestCostInResultEntry::test_entry_carries_cost_usd_and_status",
+    "tests.agent.subagents.test_delegate_cost_footer.TestCostInResultEntry::test_internal_child_cost_field_still_stripped",
+    "tests.agent.subagents.test_delegate_cost_footer.TestCostInResultEntry::test_non_numeric_child_cost_degrades_to_zero",
+    "tests.agent.subagents.test_delegate_cost_footer.TestCostInResultEntry::test_parent_rollup_unchanged",
+    "tests.agent.subagents.test_delegate_child_cache_ttl::test_child_1h_becomes_5m_and_wire_markers_drop_ttl",
+    "tests.agent.subagents.test_delegate_child_cache_ttl::test_disabled_and_5m_are_left_alone",
+    "tests.agent.subagents.test_delegate_child_cache_ttl::test_real_spawn_path_applies_it"
+  ]
+}

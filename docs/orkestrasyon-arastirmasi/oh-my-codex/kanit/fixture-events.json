@@ -1,0 +1,387 @@
+[
+  {
+    "id": "OMX-01",
+    "action": "planning_gate",
+    "elapsed_ms": 341,
+    "utc": "2026-12-02T22:59:58.326Z",
+    "approved": "dag_sidecar",
+    "selected": "team-dag-demo.json",
+    "ordinary": "legacy_text",
+    "fallback_reason": "dag_handoff_not_approved_for_invocation"
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 344,
+    "utc": "2026-12-02T22:59:58.329Z",
+    "requested": 1,
+    "explicit": false,
+    "ready": 2,
+    "useful": 4,
+    "effective": 1,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-1",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 346,
+    "utc": "2026-12-02T22:59:58.331Z",
+    "requested": 2,
+    "explicit": false,
+    "ready": 2,
+    "useful": 4,
+    "effective": 2,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-2",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 348,
+    "utc": "2026-12-02T22:59:58.332Z",
+    "requested": 5,
+    "explicit": false,
+    "ready": 2,
+    "useful": 4,
+    "effective": 4,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-2",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 349,
+    "utc": "2026-12-02T22:59:58.333Z",
+    "requested": 1,
+    "explicit": true,
+    "ready": 2,
+    "useful": 4,
+    "effective": 1,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-1",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 350,
+    "utc": "2026-12-02T22:59:58.335Z",
+    "requested": 2,
+    "explicit": true,
+    "ready": 2,
+    "useful": 4,
+    "effective": 2,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-2",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "allocated",
+    "elapsed_ms": 351,
+    "utc": "2026-12-02T22:59:58.336Z",
+    "requested": 5,
+    "explicit": true,
+    "ready": 2,
+    "useful": 4,
+    "effective": 5,
+    "allocation": [
+      [
+        "A",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "B",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "C",
+        "worker-1",
+        "executor"
+      ],
+      [
+        "V",
+        "worker-2",
+        "verifier"
+      ]
+    ]
+  },
+  {
+    "id": "OMX-03",
+    "action": "worktree_marker",
+    "elapsed_ms": 1030,
+    "utc": "2026-12-02T22:59:59.014Z",
+    "worker": "worker-1",
+    "checkout": "worker-1",
+    "head": "634958a4c6db36c7b93b2cd54bfea06419019609",
+    "status": "?? worker-1.txt",
+    "sha256": "13029f9e83d15b3d437c2a7568fc1ca7990ecf3ff79bef6da08f13ff5ae12af8"
+  },
+  {
+    "id": "OMX-03",
+    "action": "worktree_marker",
+    "elapsed_ms": 1418,
+    "utc": "2026-12-02T22:59:59.402Z",
+    "worker": "worker-2",
+    "checkout": "worker-2",
+    "head": "634958a4c6db36c7b93b2cd54bfea06419019609",
+    "status": "?? worker-2.txt",
+    "sha256": "1ce9fa3f65c172f1dfe3dc4ceb81f824a79b4451b3da90e0b454ea7a6d4333bc"
+  },
+  {
+    "id": "OMX-04",
+    "action": "dispatch_pending",
+    "elapsed_ms": 1889,
+    "utc": "2026-12-02T22:59:59.874Z",
+    "request": "2e5399a4-7a25-4c85-9a9c-f80ba6bc9f92",
+    "attempt_count": 0
+  },
+  {
+    "id": "OMX-04",
+    "action": "dispatch_reconciled",
+    "elapsed_ms": 1961,
+    "utc": "2026-12-02T22:59:59.946Z",
+    "request": "2e5399a4-7a25-4c85-9a9c-f80ba6bc9f92",
+    "deduped": true,
+    "sequence": [
+      "pending",
+      "notified",
+      "delivered"
+    ],
+    "transport": "typescript-local-fallback",
+    "physical_worker_not_launched": true
+  },
+  {
+    "id": "OMX-02",
+    "action": "readiness_before",
+    "elapsed_ms": 3007,
+    "utc": "2026-12-02T23:00:00.992Z",
+    "task": "3",
+    "result": "blocked_dependency",
+    "dependencies": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id": "OMX-02",
+    "action": "dependency_completed",
+    "elapsed_ms": 3176,
+    "utc": "2026-12-02T23:00:01.161Z",
+    "task": "1",
+    "worker": "worker-1"
+  },
+  {
+    "id": "OMX-02",
+    "action": "dependency_completed",
+    "elapsed_ms": 3401,
+    "utc": "2026-12-02T23:00:01.386Z",
+    "task": "2",
+    "worker": "worker-2"
+  },
+  {
+    "id": "OMX-02",
+    "action": "readiness_after",
+    "elapsed_ms": 3807,
+    "utc": "2026-12-02T23:00:01.791Z",
+    "integration_id": "3",
+    "verification_id": "4"
+  },
+  {
+    "id": "OMX-05",
+    "action": "claim_transferred",
+    "elapsed_ms": 4454,
+    "utc": "2026-12-02T23:00:02.439Z",
+    "task": "5",
+    "first_worker": "worker-1",
+    "next_worker": "worker-2",
+    "while_lease_active": "lease_active",
+    "first_version": 2,
+    "next_version": 4,
+    "prior_accepted_task_preserved": "1",
+    "lease_expiry_injected": true
+  },
+  {
+    "id": "OMX-06",
+    "action": "worker_report_refused",
+    "elapsed_ms": 4695,
+    "utc": "2026-12-02T23:00:02.679Z",
+    "task": "6",
+    "error": "invalid_completion_evidence",
+    "state": "in_progress"
+  },
+  {
+    "id": "OMX-06",
+    "action": "external_oracle",
+    "elapsed_ms": 4697,
+    "utc": "2026-12-02T23:00:02.682Z",
+    "passed": false,
+    "scope": "result.txt"
+  },
+  {
+    "id": "OMX-06",
+    "action": "external_oracle_and_acceptance",
+    "elapsed_ms": 5140,
+    "utc": "2026-12-02T23:00:03.124Z",
+    "sha256": "5a330e74447f502cf3d3f8f3c5b2b9db7f40151978d8a56d325546cfe91fa8d9",
+    "passed": true,
+    "state": "completed"
+  },
+  {
+    "id": "OMX-07",
+    "action": "usage_deduplicated",
+    "elapsed_ms": 5976,
+    "utc": "2026-12-02T23:00:03.961Z",
+    "fixture_files": 2,
+    "sessions": 1,
+    "counted": {
+      "input_tokens": {
+        "known": 120,
+        "known_sessions": 1,
+        "unknown_sessions": 0
+      },
+      "cached_input_tokens": {
+        "known": 50,
+        "known_sessions": 1,
+        "unknown_sessions": 0
+      },
+      "output_tokens": {
+        "known": 25,
+        "known_sessions": 1,
+        "unknown_sessions": 0
+      },
+      "reasoning_output_tokens": {
+        "known": null,
+        "known_sessions": 0,
+        "unknown_sessions": 1
+      },
+      "total_tokens": {
+        "known": 145,
+        "known_sessions": 1,
+        "unknown_sessions": 0
+      }
+    },
+    "real_provider_tokens": false
+  },
+  {
+    "id": "OMX-08",
+    "action": "team_shutdown",
+    "elapsed_ms": 7359,
+    "utc": "2026-12-02T23:00:05.343Z",
+    "mode": "normal",
+    "receipt_config_existed": true,
+    "state_removed": true,
+    "workers_spawned": 0
+  },
+  {
+    "id": "OMX-08",
+    "action": "team_shutdown",
+    "elapsed_ms": 7885,
+    "utc": "2026-12-02T23:00:05.869Z",
+    "mode": "forced",
+    "receipt_config_existed": true,
+    "state_removed": true,
+    "workers_spawned": 0
+  }
+]

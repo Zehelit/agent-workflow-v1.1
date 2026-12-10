@@ -1,0 +1,873 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.1 C:/Users/Doruk/AppData/Local/Temp/t3-research-2026-12-03/src/apps/server
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:12.930] INFO (#63): Running database migrations
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:13.371] INFO (#63): Migrations ran successfully {
+  migrations: [
+    '1_OrchestrationEvents',
+    '2_OrchestrationCommandReceipts',
+    '3_CheckpointDiffBlobs',
+    '4_ProviderSessionRuntime',
+    '5_Projections',
+    '6_ProjectionThreadSessionRuntimeModeColumns',
+    '7_ProjectionThreadMessageAttachments',
+    '8_ProjectionThreadActivitySequence',
+    '9_ProviderSessionRuntimeMode',
+    '10_ProjectionThreadsRuntimeMode',
+    '11_OrchestrationThreadCreatedRuntimeMode',
+    '12_ProjectionThreadsInteractionMode',
+    '13_ProjectionThreadProposedPlans',
+    '14_ProjectionThreadProposedPlanImplementation',
+    '15_ProjectionTurnsSourceProposedPlan',
+    '16_CanonicalizeModelSelections',
+    '17_ProjectionThreadsArchivedAt',
+    '18_ProjectionThreadsArchivedAtIndex',
+    '19_ProjectionSnapshotLookupIndexes',
+    '20_AuthAccessManagement',
+    '21_AuthSessionClientMetadata',
+    '22_AuthSessionLastConnectedAt',
+    '23_ProjectionThreadShellSummary',
+    '24_BackfillProjectionThreadShellSummary',
+    '25_CleanupInvalidProjectionPendingApprovals',
+    '26_CanonicalizeModelSelectionOptions',
+    '27_ProviderSessionRuntimeInstanceId',
+    '28_ProjectionThreadSessionInstanceId',
+    '29_ProjectionThreadDetailOrderingIndexes',
+    '30_ProjectionThreadShellArchiveIndexes',
+    '31_AuthAuthorizationScopes',
+    '32_AuthPairingProofKeyThumbprint',
+    '33_ProjectionThreadsSettled',
+    '34_ProjectionThreadsSnoozed',
+    '35_ProjectionThreadTitleRegeneration',
+    '36_ProjectionThreadsPinned',
+    '37_ProjectionTurnsKeysetIndex',
+    '38_ProjectionThreadsPinOrderKey',
+    '39_ProjectionProjectsDefaultThreadEnvMode',
+    '40_ProjectionProjectFaviconPath',
+    '41_AuthSessionClientConnection',
+    '42_ProjectionThreadLinkedPullRequest',
+    '43_ProjectionThreadsUnsettledAt',
+    '44_ClearAutomaticProjectModelDefaults',
+    '45_ProjectionProjectsAutoPull',
+    '46_RepairAutomaticSettlementTimestamps',
+    '47_ProjectionProjectIcon',
+    '48_ProjectionThreadBranchPullRequest',
+    '49_ProjectionThreadsActiveOrderKey',
+    '50_ProjectionThreadPullRequests',
+    '51_ProjectionThreadMessageContext',
+    '52_ProjectionThreadTitleState',
+    '53_PullRequestFilesViewed',
+    '54_ProjectionThreadsAutoSettleDisabledAt',
+    '55_OrchestrationV2',
+    '56_RemoveRedundantProjectionIndexes',
+    '57_ScheduledTaskWebhooks',
+    '58_WebhookRelayDeliveries',
+    '59_McpAppModelContext',
+    '60_ThreadSnapshotWindowIndexes',
+    '61_PullRequestReviewGuides',
+    '62_ThreadFailureLookupIndex',
+    '63_DropUnusedV1Projections',
+    '64_CanonicalizeThreadPullRequestLinks',
+    '65_CodexUsageNativeTurnIndex',
+    '66_RepairClientSettlementTimestamps',
+    '67_WebhookDedupe',
+    '68_ShellStopRequestIndex',
+    '69_ThreadMessageSearch',
+    '70_PeerLinks',
+    '71_PeerLinkFence',
+    '72_WaitingLinkRequestIndex',
+    '73_ActiveTurnItemIndexes',
+    '74_ExcludeAttachmentPlaceholdersFromSearch',
+    '75_SubagentDeliveryState',
+    '76_ProjectionProjectsPinArchive',
+    '77_RepairBooleanSettledOverride',
+    '78_DropOrchestrationEventCorrelationIndex',
+    '79_DelegatedRecoveryIndexes',
+    '80_ScheduledTaskThreadMode',
+    '81_ProjectionMessageSearchText',
+    '82_TurnItemConversationIndex',
+    '83_CommandReadIndexes',
+    '84_LastExecutedRunIndex',
+    '85_TurnItemCounts',
+    '86_QueuedTurnInputIndex',
+    '87_ProjectionProjectsCustomTitle',
+    '88_TurnItemTypeStatusIndex',
+    '89_ShellThreadReadIndexes',
+    '90_AuthConnectDevices',
+    '91_AuthConnectDeniedRequests',
+    '92_QueuedTurnInputIndexJsonValid',
+    '93_ProviderTurnAttemptIndex',
+    '94_TurnItemMessageOrdinalIndex',
+    '95_TurnItemInlineWorkOutput',
+    '96_RepairStaleTitleRegeneration',
+    '97_IssueTrackerBindings',
+    '98_ActiveShellIndexIndexes',
+    '99_BackgroundRecoveryIndexes',
+    '100_TurnStartReadIndexes',
+    ... 25 more items
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:14.618] WARN (#749): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-3d5f6ab89c9b78e1 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:14.725] WARN (#749): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:14.814] WARN (#749): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-3d5f6ab89c9b78e1 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:14.951] WARN (#749): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited',
+  threadId: 'thread:limited',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.245] WARN (#878): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-3d5f6ab89c9b78e1-2 (stderr length 139).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.349] WARN (#878): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1-2',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1-2',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.441] WARN (#878): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-3d5f6ab89c9b78e1-2 (stderr length 139).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.540] WARN (#878): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited:retry',
+  threadId: 'thread:limited',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-3d5f6ab89c9b78e1-2',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.826] WARN (#1029): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-empty-158f9ea4e890fec7 (stderr length 143).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.905] WARN (#1029): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-empty-158f9ea4e890fec7',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-empty-158f9ea4e890fec7',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:15.984] WARN (#1029): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ebc57f\worktrees\shop\feature-limited-empty-158f9ea4e890fec7 (stderr length 143).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:16.061] WARN (#1029): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited-empty',
+  threadId: 'thread:limited-empty',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-limited-empty-158f9ea4e890fec7',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+{"label":"plain","branch":"full","status":"starting","path":"C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ebc57f\\worktrees\\shop\\feature-full-103eb48859b55fcc","marker":"create\n","turnItems":[{"id":"turn-item:message:Start%3Aid","threadId":"thread:full","runId":"run:thread:thread%3Afull:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Afull%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000001,"status":"completed","title":null,"startedAt":"2026-12-05T05:29:16.075Z","completedAt":"2026-12-05T05:29:16.075Z","updatedAt":"2026-12-05T05:29:16.075Z","createdBy":"agent","creationSource":"mcp","type":"user_message","messageId":"Start:id","inputIntent":"turn_start","text":"Start","attachments":[]},{"id":"turn-item:provider:codex:native-item:workspace-preparation%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","threadId":"thread:full","runId":"run:thread:thread%3Afull:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Afull%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000002,"status":"completed","title":"Workspace ready","startedAt":"2026-12-05T05:29:16.075Z","completedAt":"2026-12-05T05:29:16.868Z","updatedAt":"2026-12-05T05:29:16.868Z","type":"command_execution","input":"Preparing workspace","output":"Workspace preparation completed.","exitCode":0}]}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:17.461] INFO (#1482): Running database migrations
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:17.821] INFO (#1482): Migrations ran successfully {
+  migrations: [
+    '1_OrchestrationEvents',
+    '2_OrchestrationCommandReceipts',
+    '3_CheckpointDiffBlobs',
+    '4_ProviderSessionRuntime',
+    '5_Projections',
+    '6_ProjectionThreadSessionRuntimeModeColumns',
+    '7_ProjectionThreadMessageAttachments',
+    '8_ProjectionThreadActivitySequence',
+    '9_ProviderSessionRuntimeMode',
+    '10_ProjectionThreadsRuntimeMode',
+    '11_OrchestrationThreadCreatedRuntimeMode',
+    '12_ProjectionThreadsInteractionMode',
+    '13_ProjectionThreadProposedPlans',
+    '14_ProjectionThreadProposedPlanImplementation',
+    '15_ProjectionTurnsSourceProposedPlan',
+    '16_CanonicalizeModelSelections',
+    '17_ProjectionThreadsArchivedAt',
+    '18_ProjectionThreadsArchivedAtIndex',
+    '19_ProjectionSnapshotLookupIndexes',
+    '20_AuthAccessManagement',
+    '21_AuthSessionClientMetadata',
+    '22_AuthSessionLastConnectedAt',
+    '23_ProjectionThreadShellSummary',
+    '24_BackfillProjectionThreadShellSummary',
+    '25_CleanupInvalidProjectionPendingApprovals',
+    '26_CanonicalizeModelSelectionOptions',
+    '27_ProviderSessionRuntimeInstanceId',
+    '28_ProjectionThreadSessionInstanceId',
+    '29_ProjectionThreadDetailOrderingIndexes',
+    '30_ProjectionThreadShellArchiveIndexes',
+    '31_AuthAuthorizationScopes',
+    '32_AuthPairingProofKeyThumbprint',
+    '33_ProjectionThreadsSettled',
+    '34_ProjectionThreadsSnoozed',
+    '35_ProjectionThreadTitleRegeneration',
+    '36_ProjectionThreadsPinned',
+    '37_ProjectionTurnsKeysetIndex',
+    '38_ProjectionThreadsPinOrderKey',
+    '39_ProjectionProjectsDefaultThreadEnvMode',
+    '40_ProjectionProjectFaviconPath',
+    '41_AuthSessionClientConnection',
+    '42_ProjectionThreadLinkedPullRequest',
+    '43_ProjectionThreadsUnsettledAt',
+    '44_ClearAutomaticProjectModelDefaults',
+    '45_ProjectionProjectsAutoPull',
+    '46_RepairAutomaticSettlementTimestamps',
+    '47_ProjectionProjectIcon',
+    '48_ProjectionThreadBranchPullRequest',
+    '49_ProjectionThreadsActiveOrderKey',
+    '50_ProjectionThreadPullRequests',
+    '51_ProjectionThreadMessageContext',
+    '52_ProjectionThreadTitleState',
+    '53_PullRequestFilesViewed',
+    '54_ProjectionThreadsAutoSettleDisabledAt',
+    '55_OrchestrationV2',
+    '56_RemoveRedundantProjectionIndexes',
+    '57_ScheduledTaskWebhooks',
+    '58_WebhookRelayDeliveries',
+    '59_McpAppModelContext',
+    '60_ThreadSnapshotWindowIndexes',
+    '61_PullRequestReviewGuides',
+    '62_ThreadFailureLookupIndex',
+    '63_DropUnusedV1Projections',
+    '64_CanonicalizeThreadPullRequestLinks',
+    '65_CodexUsageNativeTurnIndex',
+    '66_RepairClientSettlementTimestamps',
+    '67_WebhookDedupe',
+    '68_ShellStopRequestIndex',
+    '69_ThreadMessageSearch',
+    '70_PeerLinks',
+    '71_PeerLinkFence',
+    '72_WaitingLinkRequestIndex',
+    '73_ActiveTurnItemIndexes',
+    '74_ExcludeAttachmentPlaceholdersFromSearch',
+    '75_SubagentDeliveryState',
+    '76_ProjectionProjectsPinArchive',
+    '77_RepairBooleanSettledOverride',
+    '78_DropOrchestrationEventCorrelationIndex',
+    '79_DelegatedRecoveryIndexes',
+    '80_ScheduledTaskThreadMode',
+    '81_ProjectionMessageSearchText',
+    '82_TurnItemConversationIndex',
+    '83_CommandReadIndexes',
+    '84_LastExecutedRunIndex',
+    '85_TurnItemCounts',
+    '86_QueuedTurnInputIndex',
+    '87_ProjectionProjectsCustomTitle',
+    '88_TurnItemTypeStatusIndex',
+    '89_ShellThreadReadIndexes',
+    '90_AuthConnectDevices',
+    '91_AuthConnectDeniedRequests',
+    '92_QueuedTurnInputIndexJsonValid',
+    '93_ProviderTurnAttemptIndex',
+    '94_TurnItemMessageOrdinalIndex',
+    '95_TurnItemInlineWorkOutput',
+    '96_RepairStaleTitleRegeneration',
+    '97_IssueTrackerBindings',
+    '98_ActiveShellIndexIndexes',
+    '99_BackgroundRecoveryIndexes',
+    '100_TurnStartReadIndexes',
+    ... 25 more items
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:18.969] WARN (#2168): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-unnamed-4946b29e1edd83ec (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.082] WARN (#2168): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-unnamed-4946b29e1edd83ec',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-unnamed-4946b29e1edd83ec',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.166] WARN (#2168): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-unnamed-4946b29e1edd83ec (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.242] WARN (#2168): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:unnamed',
+  threadId: 'thread:unnamed',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-unnamed-4946b29e1edd83ec',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.489] WARN (#2298): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-below-55327972a35870c5 (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.578] WARN (#2298): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.650] WARN (#2298): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-below-55327972a35870c5 (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.735] WARN (#2298): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:below',
+  threadId: 'thread:below',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:19.952] WARN (#2416): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-below-55327972a35870c5-2 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.033] WARN (#2416): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5-2',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5-2',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.110] WARN (#2416): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-below-55327972a35870c5-2 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.193] WARN (#2416): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:below:retry',
+  threadId: 'thread:below',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-below-55327972a35870c5-2',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.446] WARN (#2546): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-gone-69c76e5fb5ebb74f (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.525] WARN (#2546): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-gone-69c76e5fb5ebb74f',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-gone-69c76e5fb5ebb74f',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.600] WARN (#2546): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-EcdT9i\worktrees\shop\feature-gone-69c76e5fb5ebb74f (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:20.692] WARN (#2546): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:gone',
+  threadId: 'thread:gone',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-gone-69c76e5fb5ebb74f',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+{"label":"plain","branch":"above","status":"starting","path":"C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-EcdT9i\\worktrees\\shop\\feature-above-81585806c34e3fdf","marker":"create\n","turnItems":[{"id":"turn-item:message:Start%3Aid","threadId":"thread:above","runId":"run:thread:thread%3Aabove:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Aabove%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000001,"status":"completed","title":null,"startedAt":"2026-12-05T05:29:20.714Z","completedAt":"2026-12-05T05:29:20.714Z","updatedAt":"2026-12-05T05:29:20.714Z","createdBy":"agent","creationSource":"mcp","type":"user_message","messageId":"Start:id","senderThreadId":"thread:asker-above","inputIntent":"turn_start","text":"Start","attachments":[]},{"id":"turn-item:provider:codex:native-item:workspace-preparation%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","threadId":"thread:above","runId":"run:thread:thread%3Aabove:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Aabove%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000002,"status":"completed","title":"Workspace ready","startedAt":"2026-12-05T05:29:20.714Z","completedAt":"2026-12-05T05:29:21.421Z","updatedAt":"2026-12-05T05:29:21.421Z","type":"command_execution","input":"Preparing workspace","output":"Workspace preparation completed.","exitCode":0}]}
+
+ ✓ src/orchestration-v2/ThreadLaunchService.windows-plain-layout.test.ts (94 tests | 92 skipped) 9872ms
+   ✓ a thread started through a link below full access gets no worktree from a project's layout command 5346ms
+   ✓ an agent's launch runs a project's approved layout command only when the thread that asked is in Full access 4520ms
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:28.639] INFO (#63): Running database migrations
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:29.099] INFO (#63): Migrations ran successfully {
+  migrations: [
+    '1_OrchestrationEvents',
+    '2_OrchestrationCommandReceipts',
+    '3_CheckpointDiffBlobs',
+    '4_ProviderSessionRuntime',
+    '5_Projections',
+    '6_ProjectionThreadSessionRuntimeModeColumns',
+    '7_ProjectionThreadMessageAttachments',
+    '8_ProjectionThreadActivitySequence',
+    '9_ProviderSessionRuntimeMode',
+    '10_ProjectionThreadsRuntimeMode',
+    '11_OrchestrationThreadCreatedRuntimeMode',
+    '12_ProjectionThreadsInteractionMode',
+    '13_ProjectionThreadProposedPlans',
+    '14_ProjectionThreadProposedPlanImplementation',
+    '15_ProjectionTurnsSourceProposedPlan',
+    '16_CanonicalizeModelSelections',
+    '17_ProjectionThreadsArchivedAt',
+    '18_ProjectionThreadsArchivedAtIndex',
+    '19_ProjectionSnapshotLookupIndexes',
+    '20_AuthAccessManagement',
+    '21_AuthSessionClientMetadata',
+    '22_AuthSessionLastConnectedAt',
+    '23_ProjectionThreadShellSummary',
+    '24_BackfillProjectionThreadShellSummary',
+    '25_CleanupInvalidProjectionPendingApprovals',
+    '26_CanonicalizeModelSelectionOptions',
+    '27_ProviderSessionRuntimeInstanceId',
+    '28_ProjectionThreadSessionInstanceId',
+    '29_ProjectionThreadDetailOrderingIndexes',
+    '30_ProjectionThreadShellArchiveIndexes',
+    '31_AuthAuthorizationScopes',
+    '32_AuthPairingProofKeyThumbprint',
+    '33_ProjectionThreadsSettled',
+    '34_ProjectionThreadsSnoozed',
+    '35_ProjectionThreadTitleRegeneration',
+    '36_ProjectionThreadsPinned',
+    '37_ProjectionTurnsKeysetIndex',
+    '38_ProjectionThreadsPinOrderKey',
+    '39_ProjectionProjectsDefaultThreadEnvMode',
+    '40_ProjectionProjectFaviconPath',
+    '41_AuthSessionClientConnection',
+    '42_ProjectionThreadLinkedPullRequest',
+    '43_ProjectionThreadsUnsettledAt',
+    '44_ClearAutomaticProjectModelDefaults',
+    '45_ProjectionProjectsAutoPull',
+    '46_RepairAutomaticSettlementTimestamps',
+    '47_ProjectionProjectIcon',
+    '48_ProjectionThreadBranchPullRequest',
+    '49_ProjectionThreadsActiveOrderKey',
+    '50_ProjectionThreadPullRequests',
+    '51_ProjectionThreadMessageContext',
+    '52_ProjectionThreadTitleState',
+    '53_PullRequestFilesViewed',
+    '54_ProjectionThreadsAutoSettleDisabledAt',
+    '55_OrchestrationV2',
+    '56_RemoveRedundantProjectionIndexes',
+    '57_ScheduledTaskWebhooks',
+    '58_WebhookRelayDeliveries',
+    '59_McpAppModelContext',
+    '60_ThreadSnapshotWindowIndexes',
+    '61_PullRequestReviewGuides',
+    '62_ThreadFailureLookupIndex',
+    '63_DropUnusedV1Projections',
+    '64_CanonicalizeThreadPullRequestLinks',
+    '65_CodexUsageNativeTurnIndex',
+    '66_RepairClientSettlementTimestamps',
+    '67_WebhookDedupe',
+    '68_ShellStopRequestIndex',
+    '69_ThreadMessageSearch',
+    '70_PeerLinks',
+    '71_PeerLinkFence',
+    '72_WaitingLinkRequestIndex',
+    '73_ActiveTurnItemIndexes',
+    '74_ExcludeAttachmentPlaceholdersFromSearch',
+    '75_SubagentDeliveryState',
+    '76_ProjectionProjectsPinArchive',
+    '77_RepairBooleanSettledOverride',
+    '78_DropOrchestrationEventCorrelationIndex',
+    '79_DelegatedRecoveryIndexes',
+    '80_ScheduledTaskThreadMode',
+    '81_ProjectionMessageSearchText',
+    '82_TurnItemConversationIndex',
+    '83_CommandReadIndexes',
+    '84_LastExecutedRunIndex',
+    '85_TurnItemCounts',
+    '86_QueuedTurnInputIndex',
+    '87_ProjectionProjectsCustomTitle',
+    '88_TurnItemTypeStatusIndex',
+    '89_ShellThreadReadIndexes',
+    '90_AuthConnectDevices',
+    '91_AuthConnectDeniedRequests',
+    '92_QueuedTurnInputIndexJsonValid',
+    '93_ProviderTurnAttemptIndex',
+    '94_TurnItemMessageOrdinalIndex',
+    '95_TurnItemInlineWorkOutput',
+    '96_RepairStaleTitleRegeneration',
+    '97_IssueTrackerBindings',
+    '98_ActiveShellIndexIndexes',
+    '99_BackgroundRecoveryIndexes',
+    '100_TurnStartReadIndexes',
+    ... 25 more items
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:30.399] WARN (#749): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-ef80f4aa7ed9f78d (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:30.522] WARN (#749): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:30.641] WARN (#749): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-ef80f4aa7ed9f78d (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:30.755] WARN (#749): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited',
+  threadId: 'thread:limited',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.023] WARN (#878): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-ef80f4aa7ed9f78d-2 (stderr length 139).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.133] WARN (#878): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d-2',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d-2',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.223] WARN (#878): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-ef80f4aa7ed9f78d-2 (stderr length 139).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.327] WARN (#878): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited:retry',
+  threadId: 'thread:limited',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-ef80f4aa7ed9f78d-2',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.669] WARN (#1029): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-empty-6c55dcb08cee9780 (stderr length 143).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.783] WARN (#1029): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-empty-6c55dcb08cee9780',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-empty-6c55dcb08cee9780',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.866] WARN (#1029): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-limited-empty-6c55dcb08cee9780 (stderr length 143).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:31.953] WARN (#1029): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:limited-empty',
+  threadId: 'thread:limited-empty',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-limited-empty-6c55dcb08cee9780',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:32.448] WARN (#1145): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-full-308a51e00627c101 (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:32.546] WARN (#1145): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-full-308a51e00627c101',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-full-308a51e00627c101',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:32.991] WARN (#1145): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-ZRBlep\worktrees\shop\feature-full-308a51e00627c101 (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+[08:29:33.083] WARN (#1145): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:full',
+  threadId: 'thread:full',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-ZRBlep\\worktrees\\shop\\feature-full-308a51e00627c101',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > a thread started through a link below full access gets no worktree from a project's layout command
+{"label":"quoted","branch":"full","status":"failed","path":null,"marker":"","turnItems":[{"id":"turn-item:message:Start%3Aid","threadId":"thread:full","runId":"run:thread:thread%3Afull:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Afull%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000001,"status":"completed","title":null,"startedAt":"2026-12-05T05:29:32.007Z","completedAt":"2026-12-05T05:29:32.007Z","updatedAt":"2026-12-05T05:29:32.007Z","createdBy":"agent","creationSource":"mcp","type":"user_message","messageId":"Start:id","inputIntent":"turn_start","text":"Start","attachments":[]},{"id":"turn-item:provider:codex:native-item:workspace-preparation%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","threadId":"thread:full","runId":"run:thread:thread%3Afull:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Afull%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000002,"status":"failed","title":"Workspace preparation failed","startedAt":"2026-12-05T05:29:32.007Z","completedAt":"2026-12-05T05:29:33.087Z","updatedAt":"2026-12-05T05:29:33.087Z","type":"command_execution","input":"Preparing workspace","output":"Workspace preparation failed during provision worktree: The project's worktree layout command failed: Process exited with a non-zero status.","exitCode":1},{"id":"turn-item:provider:codex:native-item:workspace-preparation-failure%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","threadId":"thread:full","runId":"run:thread:thread%3Afull:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Afull%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Afull%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000003,"status":"failed","title":"Workspace preparation failed","startedAt":"2026-12-05T05:29:33.087Z","completedAt":"2026-12-05T05:29:33.087Z","updatedAt":"2026-12-05T05:29:33.087Z","type":"error","failure":{"class":"validation_error","message":"Workspace preparation failed during provision worktree: The project's worktree layout command failed: Process exited with a non-zero status.","code":"workspace_preparation_failed","retryable":false}}]}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:33.726] INFO (#1580): Running database migrations
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:34.038] INFO (#1580): Migrations ran successfully {
+  migrations: [
+    '1_OrchestrationEvents',
+    '2_OrchestrationCommandReceipts',
+    '3_CheckpointDiffBlobs',
+    '4_ProviderSessionRuntime',
+    '5_Projections',
+    '6_ProjectionThreadSessionRuntimeModeColumns',
+    '7_ProjectionThreadMessageAttachments',
+    '8_ProjectionThreadActivitySequence',
+    '9_ProviderSessionRuntimeMode',
+    '10_ProjectionThreadsRuntimeMode',
+    '11_OrchestrationThreadCreatedRuntimeMode',
+    '12_ProjectionThreadsInteractionMode',
+    '13_ProjectionThreadProposedPlans',
+    '14_ProjectionThreadProposedPlanImplementation',
+    '15_ProjectionTurnsSourceProposedPlan',
+    '16_CanonicalizeModelSelections',
+    '17_ProjectionThreadsArchivedAt',
+    '18_ProjectionThreadsArchivedAtIndex',
+    '19_ProjectionSnapshotLookupIndexes',
+    '20_AuthAccessManagement',
+    '21_AuthSessionClientMetadata',
+    '22_AuthSessionLastConnectedAt',
+    '23_ProjectionThreadShellSummary',
+    '24_BackfillProjectionThreadShellSummary',
+    '25_CleanupInvalidProjectionPendingApprovals',
+    '26_CanonicalizeModelSelectionOptions',
+    '27_ProviderSessionRuntimeInstanceId',
+    '28_ProjectionThreadSessionInstanceId',
+    '29_ProjectionThreadDetailOrderingIndexes',
+    '30_ProjectionThreadShellArchiveIndexes',
+    '31_AuthAuthorizationScopes',
+    '32_AuthPairingProofKeyThumbprint',
+    '33_ProjectionThreadsSettled',
+    '34_ProjectionThreadsSnoozed',
+    '35_ProjectionThreadTitleRegeneration',
+    '36_ProjectionThreadsPinned',
+    '37_ProjectionTurnsKeysetIndex',
+    '38_ProjectionThreadsPinOrderKey',
+    '39_ProjectionProjectsDefaultThreadEnvMode',
+    '40_ProjectionProjectFaviconPath',
+    '41_AuthSessionClientConnection',
+    '42_ProjectionThreadLinkedPullRequest',
+    '43_ProjectionThreadsUnsettledAt',
+    '44_ClearAutomaticProjectModelDefaults',
+    '45_ProjectionProjectsAutoPull',
+    '46_RepairAutomaticSettlementTimestamps',
+    '47_ProjectionProjectIcon',
+    '48_ProjectionThreadBranchPullRequest',
+    '49_ProjectionThreadsActiveOrderKey',
+    '50_ProjectionThreadPullRequests',
+    '51_ProjectionThreadMessageContext',
+    '52_ProjectionThreadTitleState',
+    '53_PullRequestFilesViewed',
+    '54_ProjectionThreadsAutoSettleDisabledAt',
+    '55_OrchestrationV2',
+    '56_RemoveRedundantProjectionIndexes',
+    '57_ScheduledTaskWebhooks',
+    '58_WebhookRelayDeliveries',
+    '59_McpAppModelContext',
+    '60_ThreadSnapshotWindowIndexes',
+    '61_PullRequestReviewGuides',
+    '62_ThreadFailureLookupIndex',
+    '63_DropUnusedV1Projections',
+    '64_CanonicalizeThreadPullRequestLinks',
+    '65_CodexUsageNativeTurnIndex',
+    '66_RepairClientSettlementTimestamps',
+    '67_WebhookDedupe',
+    '68_ShellStopRequestIndex',
+    '69_ThreadMessageSearch',
+    '70_PeerLinks',
+    '71_PeerLinkFence',
+    '72_WaitingLinkRequestIndex',
+    '73_ActiveTurnItemIndexes',
+    '74_ExcludeAttachmentPlaceholdersFromSearch',
+    '75_SubagentDeliveryState',
+    '76_ProjectionProjectsPinArchive',
+    '77_RepairBooleanSettledOverride',
+    '78_DropOrchestrationEventCorrelationIndex',
+    '79_DelegatedRecoveryIndexes',
+    '80_ScheduledTaskThreadMode',
+    '81_ProjectionMessageSearchText',
+    '82_TurnItemConversationIndex',
+    '83_CommandReadIndexes',
+    '84_LastExecutedRunIndex',
+    '85_TurnItemCounts',
+    '86_QueuedTurnInputIndex',
+    '87_ProjectionProjectsCustomTitle',
+    '88_TurnItemTypeStatusIndex',
+    '89_ShellThreadReadIndexes',
+    '90_AuthConnectDevices',
+    '91_AuthConnectDeniedRequests',
+    '92_QueuedTurnInputIndexJsonValid',
+    '93_ProviderTurnAttemptIndex',
+    '94_TurnItemMessageOrdinalIndex',
+    '95_TurnItemInlineWorkOutput',
+    '96_RepairStaleTitleRegeneration',
+    '97_IssueTrackerBindings',
+    '98_ActiveShellIndexIndexes',
+    '99_BackgroundRecoveryIndexes',
+    '100_TurnStartReadIndexes',
+    ... 25 more items
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.133] WARN (#2266): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-unnamed-69dfd15590e39983 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.228] WARN (#2266): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-unnamed-69dfd15590e39983',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-unnamed-69dfd15590e39983',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.318] WARN (#2266): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-unnamed-69dfd15590e39983 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.415] WARN (#2266): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:unnamed',
+  threadId: 'thread:unnamed',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-unnamed-69dfd15590e39983',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.661] WARN (#2396): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-below-da986fd5620b2013 (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.783] WARN (#2396): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:35.899] WARN (#2396): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-below-da986fd5620b2013 (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.006] WARN (#2396): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:below',
+  threadId: 'thread:below',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.265] WARN (#2514): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-below-da986fd5620b2013-2 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.360] WARN (#2514): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013-2',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013-2',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.449] WARN (#2514): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-below-da986fd5620b2013-2 (stderr length 137).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.552] WARN (#2514): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:below:retry',
+  threadId: 'thread:below',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-below-da986fd5620b2013-2',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.819] WARN (#2644): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-gone-1cc4343afb5f5c29 (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.904] WARN (#2644): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-gone-1cc4343afb5f5c29',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-gone-1cc4343afb5f5c29',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:36.987] WARN (#2644): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-gone-1cc4343afb5f5c29 (stderr length 134).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:37.070] WARN (#2644): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:gone',
+  threadId: 'thread:gone',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-gone-1cc4343afb5f5c29',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:37.449] WARN (#2759): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-above-7034be04e9d5bc5a (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:37.538] WARN (#2759): A failed task folder was not fully removed {
+  root: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-above-7034be04e9d5bc5a',
+  kept: [
+    {
+      path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-above-7034be04e9d5bc5a',
+      reason: 'git worktree remove failed'
+    }
+  ]
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:37.911] WARN (#2759): GitVcsDriver.removeWorktree: git worktree remove exited with code 128 for C:\Users\Doruk\AppData\Local\Temp\t3-launch-layout-AaAkr5\worktrees\shop\feature-above-7034be04e9d5bc5a (stderr length 135).
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+[08:29:37.996] WARN (#2759): Failed to remove an abandoned thread worktree {
+  commandId: 'launch:above',
+  threadId: 'thread:above',
+  path: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-launch-layout-AaAkr5\\worktrees\\shop\\feature-above-7034be04e9d5bc5a',
+  cause: { _id: 'Cause', reasons: [ [Object] ] }
+}
+
+stdout | src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts > an agent's launch runs a project's approved layout command only when the thread that asked is in Full access
+{"label":"quoted","branch":"above","status":"failed","path":null,"marker":"","turnItems":[{"id":"turn-item:message:Start%3Aid","threadId":"thread:above","runId":"run:thread:thread%3Aabove:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Aabove%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000001,"status":"completed","title":null,"startedAt":"2026-12-05T05:29:37.096Z","completedAt":"2026-12-05T05:29:37.096Z","updatedAt":"2026-12-05T05:29:37.096Z","createdBy":"agent","creationSource":"mcp","type":"user_message","messageId":"Start:id","senderThreadId":"thread:asker-above","inputIntent":"turn_start","text":"Start","attachments":[]},{"id":"turn-item:provider:codex:native-item:workspace-preparation%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","threadId":"thread:above","runId":"run:thread:thread%3Aabove:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Aabove%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000002,"status":"failed","title":"Workspace preparation failed","startedAt":"2026-12-05T05:29:37.096Z","completedAt":"2026-12-05T05:29:38.000Z","updatedAt":"2026-12-05T05:29:38.000Z","type":"command_execution","input":"Preparing workspace","output":"Workspace preparation failed during provision worktree: The project's worktree layout command failed: Process exited with a non-zero status.","exitCode":1},{"id":"turn-item:provider:codex:native-item:workspace-preparation-failure%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","threadId":"thread:above","runId":"run:thread:thread%3Aabove:ordinal:1","nodeId":"node:run:run%3Athread%3Athread%253Aabove%3Aordinal%3A1:root","providerThreadId":"provider-thread:provider:codex:native-thread:pending%3Arun%3Athread%3Athread%253Aabove%3Aordinal%3A1","providerTurnId":null,"nativeItemRef":null,"parentItemId":null,"ordinal":1000003,"status":"failed","title":"Workspace preparation failed","startedAt":"2026-12-05T05:29:38.000Z","completedAt":"2026-12-05T05:29:38.000Z","updatedAt":"2026-12-05T05:29:38.000Z","type":"error","failure":{"class":"validation_error","message":"Workspace preparation failed during provision worktree: The project's worktree layout command failed: Process exited with a non-zero status.","code":"workspace_preparation_failed","retryable":false}}]}
+
+ ✓ src/orchestration-v2/ThreadLaunchService.windows-quoted-layout.test.ts (94 tests | 92 skipped) 9977ms
+   ✓ a thread started through a link below full access gets no worktree from a project's layout command 5090ms
+   ✓ an agent's launch runs a project's approved layout command only when the thread that asked is in Full access 4882ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed | 184 skipped (188)
+   Start at  08:27:46
+   Duration  111.54s (transform 40%, import 36%, tests 18%, setup 6%)
+
+     Import  1110 modules were evaluated 2049 times · 39.26s total, 36% of tracked time
+             ~17.99s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to C:/Users/Doruk/Desktop/agent-workflow/docs/orkestrasyon-arastirmasi/t3code/kanit/windows-layout-2026-12-05/test-report.json

@@ -1,0 +1,377 @@
+[
+  {
+    "arm": "plugins-default",
+    "started": "2026-12-05T18:27:13.501443+00:00",
+    "model_turns": 0,
+    "thread_start_at": "2026-12-05T18:27:13.937938+00:00",
+    "thread_opened": true,
+    "plugin_list_at": "2026-12-05T18:27:21.012128+00:00",
+    "marketplace_count": 5,
+    "exit": 0,
+    "git_events": [
+      {
+        "time": "2026-12-05T18:27:14.050748Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674",
+        "event": "start",
+        "operation": "ls-remote",
+        "git_marketplaces": [
+          "feder-cr"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.086361Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "feder-cr"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.112668Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "feder-cr"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.135880Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "feder-cr"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.175370Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c/20261205T182714.167678Z-H793d6d7c-P00002154",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "feder-cr"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.612910Z",
+        "sid": "20261205T182714.601744Z-H793d6d7c-P0000719c",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.656196Z",
+        "sid": "20261205T182714.601744Z-H793d6d7c-P0000719c",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.716792Z",
+        "sid": "20261205T182714.712647Z-H793d6d7c-P000057e8",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.722808Z",
+        "sid": "20261205T182714.717791Z-H793d6d7c-P00004db8",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.726835Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c/20261205T182714.167678Z-H793d6d7c-P00002154",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.730991Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c",
+        "event": "child_exit",
+        "child_id": 0,
+        "code": 0,
+        "t_rel": 0.59501,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.730991Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674/20261205T182714.107386Z-H793d6d7c-P0000634c",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.735064Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674",
+        "event": "child_exit",
+        "child_id": 0,
+        "code": 0,
+        "t_rel": 0.648929,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.735064Z",
+        "sid": "20261205T182714.042071Z-H793d6d7c-P00006674",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.735064Z",
+        "sid": "20261205T182714.730991Z-H793d6d7c-P00004fd0",
+        "event": "start",
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.744907Z",
+        "sid": "20261205T182714.712647Z-H793d6d7c-P000057e8",
+        "event": "exit",
+        "code": 128,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.748904Z",
+        "sid": "20261205T182714.717791Z-H793d6d7c-P00004db8",
+        "event": "exit",
+        "code": 128,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.759937Z",
+        "sid": "20261205T182714.730991Z-H793d6d7c-P00004fd0",
+        "event": "exit",
+        "code": 2,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:14.849930Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c",
+        "event": "start",
+        "operation": "ls-remote",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.884211Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.921623Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:14.965952Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:15.002536Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434/20261205T182714.996630Z-H793d6d7c-P00006f00",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:15.748667Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434/20261205T182714.996630Z-H793d6d7c-P00006f00",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.751771Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434",
+        "event": "child_exit",
+        "child_id": 0,
+        "code": 0,
+        "t_rel": 0.784112,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.751771Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c/20261205T182714.913297Z-H793d6d7c-P00005434",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.754773Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c",
+        "event": "child_exit",
+        "child_id": 0,
+        "code": 0,
+        "t_rel": 0.869917,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.755632Z",
+        "sid": "20261205T182714.845105Z-H793d6d7c-P0000482c",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.847747Z",
+        "sid": "20261205T182715.840947Z-H793d6d7c-P00007a24",
+        "event": "start",
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.869913Z",
+        "sid": "20261205T182715.840947Z-H793d6d7c-P00007a24",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:15.963496Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458",
+        "event": "start",
+        "operation": "clone",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:16.020452Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:16.040097Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:16.070452Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458",
+        "event": "child_start",
+        "child_id": 0,
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:16.100172Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458/20261205T182716.095103Z-H793d6d7c-P00001020",
+        "event": "start",
+        "operation": "remote-https",
+        "git_marketplaces": [
+          "rea"
+        ]
+      },
+      {
+        "time": "2026-12-05T18:27:16.749651Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458",
+        "event": "child_start",
+        "child_id": 1,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:16.837899Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458",
+        "event": "child_exit",
+        "child_id": 1,
+        "code": 0,
+        "t_rel": 0.091,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:17.498374Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458",
+        "event": "child_start",
+        "child_id": 2,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:17.531083Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182717.525081Z-H793d6d7c-P00001e40",
+        "event": "start",
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:20.585369Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458/20261205T182716.095103Z-H793d6d7c-P00001020",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:20.590687Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458",
+        "event": "child_exit",
+        "child_id": 0,
+        "code": 0,
+        "t_rel": 4.518739,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:20.591425Z",
+        "sid": "20261205T182715.961782Z-H793d6d7c-P00005458/20261205T182716.037391Z-H793d6d7c-P00001458",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      }
+    ]
+  }
+]

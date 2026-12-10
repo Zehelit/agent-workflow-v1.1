@@ -1,0 +1,23 @@
+{
+  "candidate": "Rerun",
+  "local_date": "2026-12-03",
+  "revision": "8a0b679396ef200f01410ed60c247236ec28545c",
+  "stable": "v0.29.0",
+  "stable_revision": "18a9b9cc78662267396aff0650a7a5ea32ab16c4",
+  "dev": "c57eafcbbd6377d943b4f207e5a4e27a94200038",
+  "node": "24.21.0",
+  "pnpm": "8.15.4",
+  "os": "Windows x64",
+  "provider": "scripted loopback, 10 input and 5 output per response",
+  "reproduction": [
+    "pnpm --filter rerun-engine... install --frozen-lockfile --ignore-scripts",
+    "pnpm --filter @rerun/contracts build",
+    "tsx engine-probe.mjs <checkout> <unused-output-dir>",
+    "vitest run --maxWorkers 2 --reporter=json --outputFile <report> <targeted-test-files>"
+  ],
+  "sha256": {
+    "engine-observations.json": "68d7dbdfb5fed922e034406953edbd1dd2973932aa81cde776c00362120918f8",
+    "engine-probe.mjs": "4f7a63c9ab7ffbd31365ed82dc609f2af3ed9fd800d34ad21d0f511cc8bc9510",
+    "targeted-tests.json": "d73d1eb4cdcde193f42d508626d092a14026c038b3c524149f1649fc3c6b7578"
+  }
+}

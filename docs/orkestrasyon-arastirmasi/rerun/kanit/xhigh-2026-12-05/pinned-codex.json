@@ -1,0 +1,6 @@
+{
+  "npmPackage": "@openai/codex@0.170.0-win32-x64",
+  "binary": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\rerun-pinned-codex-0.170.0\\package\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+  "integrity": "sha512-eNlCGvSTKMegqo1R0PPfAf0jOQp8OGfWH8WX2UyTtRN6E/YOecJnz4n1X9lIb02O8Zda/Lv6/WST7+8mufTVSw==",
+  "version": "codex-cli 0.170.0"
+}

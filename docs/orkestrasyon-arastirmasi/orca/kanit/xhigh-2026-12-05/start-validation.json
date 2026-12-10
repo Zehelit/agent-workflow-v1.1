@@ -1,0 +1,135 @@
+{
+  "seconds": 57.938,
+  "exit": 1,
+  "response": {
+    "id": "b8242f24-0205-49d1-80df-38b79a687439",
+    "ok": true,
+    "result": {
+      "runId": "run_f2816e640a57",
+      "taskId": "task_11cdda1398bc",
+      "dispatchId": "ctx_d15c41067364",
+      "state": "outcome_unknown",
+      "stage": "turn_start_unobserved",
+      "turnStart": "unobserved",
+      "lastError": "Dispatch input (text and Enter) was written, but codex's turn start was not observed (waited up to 30s). The agent may still be starting, may be wedged (for example waiting on network), or may hold the prompt unsent in its composer: check with `terminal read` before resending. This is unverifiable, not proof the worker is dead. If the worker recovers and reports, this Dispatch settles normally.",
+      "setup": {
+        "requested": "skip",
+        "effective": "skip",
+        "source": "explicit_request",
+        "hookFound": false,
+        "startupPolicy": "start-immediately",
+        "state": "not_configured"
+      },
+      "launch": {
+        "requested": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
+        },
+        "effective": {
+          "agent": "codex",
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
+        }
+      },
+      "mode": {
+        "mode": "terminal",
+        "preferred": "terminal",
+        "reason": "user_default",
+        "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+      },
+      "timeoutMs": 65000,
+      "effects": [
+        {
+          "kind": "worktree",
+          "action": "created_child",
+          "id": "55b712df-32ed-46c8-9b92-b7ce94bc8b47::C:/Users/Doruk/orca/workspaces/fixture-orca-xhigh-long/validation",
+          "name": "validation"
+        },
+        {
+          "kind": "terminal",
+          "role": "agent",
+          "action": "created",
+          "id": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+          "tabId": "545534ab-b00c-444e-8565-5e03aa8a505f",
+          "leafId": "3360d557-f8da-4e71-8cac-a0c2dde46371"
+        },
+        {
+          "kind": "setup",
+          "action": "skip",
+          "requested": "skip",
+          "effective": "skip",
+          "source": "explicit_request",
+          "hookFound": false,
+          "startupPolicy": "start-immediately",
+          "state": "not_configured"
+        },
+        {
+          "kind": "dispatch_input",
+          "role": "agent",
+          "id": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+          "state": "accepted"
+        },
+        {
+          "kind": "dispatch_input",
+          "role": "agent",
+          "id": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+          "state": "turn_unobserved"
+        }
+      ],
+      "prompt": {
+        "requestId": "fabed87a-b2fe-4cf8-8d6d-c5382a47640f",
+        "stages": [
+          "input_accepted"
+        ],
+        "provider": "codex",
+        "observation": "supported",
+        "processIncarnation": "53e0754d-7549-494f-b1bf-8a990d98b325",
+        "generation": 2,
+        "baselineWorkingSequence": 0,
+        "baselineExplicitWorkingStartedAt": null,
+        "baselinePermissionSequence": 0,
+        "submit": {
+          "pastedAt": 1796423291264,
+          "renderWait": "cap",
+          "enteredAt": 1796423299330
+        }
+      },
+      "residualResources": [
+        {
+          "kind": "worktree",
+          "action": "created_child",
+          "id": "55b712df-32ed-46c8-9b92-b7ce94bc8b47::C:/Users/Doruk/orca/workspaces/fixture-orca-xhigh-long/validation",
+          "name": "validation"
+        },
+        {
+          "kind": "terminal",
+          "role": "agent",
+          "action": "created",
+          "id": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+          "tabId": "545534ab-b00c-444e-8565-5e03aa8a505f",
+          "leafId": "3360d557-f8da-4e71-8cac-a0c2dde46371"
+        }
+      ],
+      "nextCommands": [
+        "orca orchestration worker-show --dispatch ctx_d15c41067364 --json",
+        "orca terminal read --terminal term_4b178a7d-507c-479f-8822-93dca15a56c1 --screen",
+        "orca orchestration worker-abandon --dispatch ctx_d15c41067364 --json"
+      ],
+      "keepOpenByDefault": true,
+      "run": {
+        "id": "run_f2816e640a57",
+        "objective": "Isolated arithmetic workers",
+        "created": false
+      },
+      "mutation": {
+        "requestId": "fabed87a-b2fe-4cf8-8d6d-c5382a47640f",
+        "replayed": false
+      },
+      "keptOpen": true
+    },
+    "_meta": {
+      "runtimeId": "610a9767-a36b-4df5-81a9-ce0e3730bbfe"
+    }
+  }
+}

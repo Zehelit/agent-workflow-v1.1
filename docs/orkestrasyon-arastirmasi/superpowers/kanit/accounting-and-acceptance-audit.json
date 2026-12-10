@@ -1,0 +1,33 @@
+{
+  "source": "workflow-observations.json",
+  "synthetic_usage": true,
+  "arms": {
+    "grouped": {
+      "root_task_responses": 5,
+      "child_task_responses": 2,
+      "task_tokens_root": 90,
+      "task_tokens_children": 36,
+      "task_tokens_total": 126,
+      "warmup_provider_requests": 1,
+      "provider_fixture_tokens_including_warmup": 144,
+      "output_sha256": "32ca6ac59f7c8df48f8d03ab4f0e95b09fd829e3d921ba0f301c876811131f16"
+    },
+    "separate": {
+      "root_task_responses": 13,
+      "child_task_responses": 6,
+      "task_tokens_root": 234,
+      "task_tokens_children": 108,
+      "task_tokens_total": 342,
+      "warmup_provider_requests": 1,
+      "provider_fixture_tokens_including_warmup": 360,
+      "output_sha256": "32ca6ac59f7c8df48f8d03ab4f0e95b09fd829e3d921ba0f301c876811131f16"
+    }
+  },
+  "unchanged_head_fixture": {
+    "task_done_exit": 0,
+    "ledger_entry": "Task 1: complete (commits 3c2ba0e..3c2ba0e, tests: bash -c 'exit 0' → (no output))",
+    "head_unchanged": true,
+    "review_package_exit": 3,
+    "review_error": "empty commit range: 3c2ba0e6e14a7c0c9c172b74e5f13346911ad038..3c2ba0e6e14a7c0c9c172b74e5f13346911ad038"
+  }
+}

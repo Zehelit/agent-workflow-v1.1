@@ -1,0 +1,40 @@
+{
+  "tasks_ok": true,
+  "workers_ok": true,
+  "tasks": [
+    {
+      "id": "task_931f8f2045bd",
+      "title": "validation",
+      "status": "completed",
+      "dispatchId": null
+    },
+    {
+      "id": "task_dac35933ce19",
+      "title": "pricing",
+      "status": "completed",
+      "dispatchId": null
+    },
+    {
+      "id": "task_feeb80ded3b8",
+      "title": "external audit",
+      "status": "ready",
+      "dispatchId": null
+    }
+  ],
+  "workers": [
+    {
+      "dispatchId": "ctx_c0a3d0bb1cf3",
+      "taskId": "task_dac35933ce19",
+      "workerState": "succeeded",
+      "dispatchStatus": "completed",
+      "terminalState": "retained"
+    },
+    {
+      "dispatchId": "ctx_b3f2f27a25a7",
+      "taskId": "task_931f8f2045bd",
+      "workerState": "succeeded",
+      "dispatchStatus": "completed",
+      "terminalState": "retained"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "node": "v24.21.0",
+  "platform": "win32",
+  "cases": [
+    {
+      "name": "node-sqlite-0",
+      "variant": "node-sqlite",
+      "immediate": "ok"
+    },
+    {
+      "name": "node-sqlite-1",
+      "variant": "node-sqlite",
+      "immediate": "ok"
+    },
+    {
+      "name": "node-sqlite-2",
+      "variant": "node-sqlite",
+      "immediate": "ok"
+    },
+    {
+      "name": "node-sqlite-3",
+      "variant": "node-sqlite",
+      "immediate": "ok"
+    },
+    {
+      "name": "libsql-default-0",
+      "variant": "libsql-default",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-default-0"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-default-0"
+      }
+    },
+    {
+      "name": "libsql-default-1",
+      "variant": "libsql-default",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-default-1"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-default-1"
+      }
+    },
+    {
+      "name": "libsql-default-2",
+      "variant": "libsql-default",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-default-2"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-default-2"
+      }
+    },
+    {
+      "name": "libsql-default-3",
+      "variant": "libsql-default",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-default-3"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-default-3"
+      }
+    },
+    {
+      "name": "libsql-drain-0",
+      "variant": "libsql-drain",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-drain-0"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-drain-0"
+      }
+    },
+    {
+      "name": "libsql-drain-1",
+      "variant": "libsql-drain",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-drain-1"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-drain-1"
+      }
+    },
+    {
+      "name": "libsql-drain-2",
+      "variant": "libsql-drain",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-drain-2"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-drain-2"
+      }
+    },
+    {
+      "name": "libsql-drain-3",
+      "variant": "libsql-drain",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-drain-3"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-drain-3"
+      }
+    },
+    {
+      "name": "libsql-gc-0",
+      "variant": "libsql-gc",
+      "immediate": "ok"
+    },
+    {
+      "name": "libsql-gc-1",
+      "variant": "libsql-gc",
+      "immediate": "ok"
+    },
+    {
+      "name": "libsql-gc-2",
+      "variant": "libsql-gc",
+      "immediate": "ok"
+    },
+    {
+      "name": "libsql-gc-3",
+      "variant": "libsql-gc",
+      "immediate": "ok"
+    },
+    {
+      "name": "libsql-unopened-0",
+      "variant": "libsql-unopened",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-unopened-0"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-unopened-0"
+      }
+    },
+    {
+      "name": "libsql-unopened-1",
+      "variant": "libsql-unopened",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-unopened-1"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-unopened-1"
+      }
+    },
+    {
+      "name": "libsql-unopened-2",
+      "variant": "libsql-unopened",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-unopened-2"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-unopened-2"
+      }
+    },
+    {
+      "name": "libsql-unopened-3",
+      "variant": "libsql-unopened",
+      "immediate": {
+        "code": "EPERM",
+        "file": "libsql-unopened-3"
+      },
+      "delayed": {
+        "code": "EPERM",
+        "file": "libsql-unopened-3"
+      }
+    }
+  ],
+  "afterExit": [
+    {
+      "name": "libsql-default-0",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-default-1",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-default-2",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-default-3",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-drain-0",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-drain-1",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-drain-2",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-drain-3",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-unopened-0",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-unopened-1",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-unopened-2",
+      "result": "ok"
+    },
+    {
+      "name": "libsql-unopened-3",
+      "result": "ok"
+    }
+  ]
+}

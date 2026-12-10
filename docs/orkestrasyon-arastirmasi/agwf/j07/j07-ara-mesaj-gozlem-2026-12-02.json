@@ -1,0 +1,402 @@
+{
+  "benchmark": "J07",
+  "source_revision": "3dfd957aea4a799e97eeb38fdc9d8365aac4d860",
+  "repeat_preflight": {
+    "native_receipt_observed_at": 1796164759,
+    "five_hour_used_percent": 64,
+    "weekly_used_percent": 80,
+    "weekly_resets_at": 1796511272,
+    "runner_exit": 1,
+    "error": "AGWF usage reserve reached or unavailable",
+    "benchmark_result_created": false,
+    "workflow_state_created": false,
+    "model_turn_started": false
+  },
+  "app_server_projection": {
+    "used_method": "thread/read including turns",
+    "interacted_item": "subAgentActivity with agent identity, kind and no message body",
+    "public_summary": "only public summary headings, no raw reasoning or unsealed message bodies"
+  },
+  "runs": [
+    {
+      "label": "codex-team",
+      "parent_thread_id": "01a225c5-63b6-7b23-af8a-e32e930b3938",
+      "parent_reply_calls": [],
+      "children": [
+        {
+          "agent": "/root/pricing",
+          "thread_id": "01a225c5-9202-7cb0-a53b-06dd32ffed37",
+          "prepared_interface": null,
+          "outbound_calls": [],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-11-29T05:27:17.324Z",
+              "type": "NEW_TASK"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 18,
+              "utc": "2026-11-29T05:27:23.492Z",
+              "turn_id": "01a225c5-9217-79d2-9cf4-e42316001fc8",
+              "noncached_input_and_output": 1582
+            }
+          ],
+          "completed_line": 20,
+          "completed_at": "2026-11-29T05:27:23.517Z",
+          "app_server_interaction_count": 0,
+          "public_summary_headings": [
+            "Implementing exact Decimal ceiling"
+          ]
+        },
+        {
+          "agent": "/root/validation",
+          "thread_id": "01a225c5-7e34-7181-93d3-e327c1990abe",
+          "prepared_interface": null,
+          "outbound_calls": [],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-11-29T05:27:11.287Z",
+              "type": "NEW_TASK"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 18,
+              "utc": "2026-11-29T05:27:24.104Z",
+              "turn_id": "01a225c5-7e45-7571-bf0c-ec867223f5bb",
+              "noncached_input_and_output": 22518
+            }
+          ],
+          "completed_line": 20,
+          "completed_at": "2026-11-29T05:27:24.129Z",
+          "app_server_interaction_count": 0,
+          "public_summary_headings": [
+            "Defining Decimal string grammar",
+            "Refining Decimal validation"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "agwf-team",
+      "parent_thread_id": "01a2337c-3f1b-7dd3-a86e-4e484c50f605",
+      "parent_reply_calls": [],
+      "children": [
+        {
+          "agent": "/root/pricing",
+          "thread_id": "01a2337d-3def-79e3-971f-81ab32eed4b5",
+          "prepared_interface": {
+            "exact_export": "price(weight, subtotal)",
+            "includes_shared_interface_coordination": true,
+            "requires_send_message": false
+          },
+          "outbound_calls": [
+            {
+              "line": 16,
+              "utc": "2026-12-01T21:23:07.212Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "empty_success",
+              "tool_return_line": 19
+            }
+          ],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-12-01T21:22:57.090Z",
+              "type": "NEW_TASK"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 17,
+              "utc": "2026-12-01T21:23:07.214Z",
+              "turn_id": "01a2337d-3dfd-70d0-bfd9-b78fb46e4c20",
+              "noncached_input_and_output": 2491
+            },
+            {
+              "line": 23,
+              "utc": "2026-12-01T21:23:10.515Z",
+              "turn_id": "01a2337d-3dfd-70d0-bfd9-b78fb46e4c20",
+              "noncached_input_and_output": 526
+            }
+          ],
+          "completed_line": 25,
+          "completed_at": "2026-12-01T21:23:10.527Z",
+          "app_server_interaction_count": 1,
+          "public_summary_headings": [
+            "Using exact Decimal arithmetic"
+          ],
+          "first_outbound_to_final_response_seconds": 3.303
+        },
+        {
+          "agent": "/root/validation",
+          "thread_id": "01a2337c-c408-77c1-8e7b-e334a63214e5",
+          "prepared_interface": {
+            "exact_export": "normalize(weight, subtotal)",
+            "includes_shared_interface_coordination": true,
+            "requires_send_message": false
+          },
+          "outbound_calls": [
+            {
+              "line": 18,
+              "utc": "2026-12-01T21:22:38.911Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "empty_success",
+              "tool_return_line": 21
+            }
+          ],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-12-01T21:22:26.166Z",
+              "type": "NEW_TASK"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 19,
+              "utc": "2026-12-01T21:22:38.918Z",
+              "turn_id": "01a2337c-c417-7872-9baf-84c44b035c7c",
+              "noncached_input_and_output": 23199
+            },
+            {
+              "line": 27,
+              "utc": "2026-12-01T21:22:50.933Z",
+              "turn_id": "01a2337c-c417-7872-9baf-84c44b035c7c",
+              "noncached_input_and_output": 1006
+            }
+          ],
+          "completed_line": 29,
+          "completed_at": "2026-12-01T21:22:50.958Z",
+          "app_server_interaction_count": 1,
+          "public_summary_headings": [
+            "Validating Decimal conversion",
+            "Checking nonfinite rejection",
+            "Choosing Decimal parsing"
+          ],
+          "first_outbound_to_final_response_seconds": 12.022
+        }
+      ]
+    },
+    {
+      "label": "message_evidence_opaque",
+      "parent_thread_id": "01a23373-508d-7093-a1ed-02acf84ea3d8",
+      "parent_reply_calls": [
+        {
+          "line": 62,
+          "utc": "2026-12-01T21:12:54.717Z",
+          "target": "validation",
+          "body_opaque": true
+        }
+      ],
+      "children": [
+        {
+          "agent": "/root/validation",
+          "thread_id": "01a23373-d4dd-7ad3-92db-ea499cec3353",
+          "prepared_interface": {
+            "exact_export": null,
+            "includes_shared_interface_coordination": true,
+            "requires_send_message": false
+          },
+          "outbound_calls": [
+            {
+              "line": 16,
+              "utc": "2026-12-01T21:12:50.227Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "empty_success",
+              "tool_return_line": 19
+            },
+            {
+              "line": 23,
+              "utc": "2026-12-01T21:13:04.225Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "aborted before dispatch",
+              "tool_return_line": 25
+            }
+          ],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-12-01T21:12:41.191Z",
+              "type": "NEW_TASK"
+            },
+            {
+              "line": 28,
+              "utc": "2026-12-01T21:13:04.240Z",
+              "type": "MESSAGE"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 18,
+              "utc": "2026-12-01T21:12:50.294Z",
+              "turn_id": "01a23373-d4ed-76a3-99bc-538b1edf1461",
+              "noncached_input_and_output": 22927
+            },
+            {
+              "line": 24,
+              "utc": "2026-12-01T21:13:04.230Z",
+              "turn_id": "01a23373-d4ed-76a3-99bc-538b1edf1461",
+              "noncached_input_and_output": 582
+            },
+            {
+              "line": 33,
+              "utc": "2026-12-01T21:13:13.297Z",
+              "turn_id": "01a23373-d4ed-76a3-99bc-538b1edf1461",
+              "noncached_input_and_output": 652
+            }
+          ],
+          "completed_line": 35,
+          "completed_at": "2026-12-01T21:13:13.316Z",
+          "app_server_interaction_count": 1,
+          "public_summary_headings": [
+            "Preparing interface request",
+            "Preparing a smoke test",
+            "Awaiting parent reply",
+            "Checking required signatures"
+          ],
+          "first_outbound_to_final_response_seconds": 23.07
+        }
+      ]
+    },
+    {
+      "label": "validation_module_export_mismatch",
+      "parent_thread_id": "01a23376-cd33-7c70-b131-8adec54287cd",
+      "parent_reply_calls": [
+        {
+          "line": 89,
+          "utc": "2026-12-01T21:17:21.553Z",
+          "target": "pricing",
+          "body_opaque": true
+        }
+      ],
+      "children": [
+        {
+          "agent": "/root/pricing",
+          "thread_id": "01a23378-0c4a-71b1-81ac-89bd3bc80c18",
+          "prepared_interface": {
+            "exact_export": null,
+            "includes_shared_interface_coordination": true,
+            "requires_send_message": false
+          },
+          "outbound_calls": [
+            {
+              "line": 16,
+              "utc": "2026-12-01T21:17:24.396Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "aborted before dispatch",
+              "tool_return_line": 18
+            }
+          ],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-12-01T21:17:16.926Z",
+              "type": "NEW_TASK"
+            },
+            {
+              "line": 21,
+              "utc": "2026-12-01T21:17:24.427Z",
+              "type": "MESSAGE"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 17,
+              "utc": "2026-12-01T21:17:24.420Z",
+              "turn_id": "01a23378-0c59-7ce2-a43e-58a8dfbff4a9",
+              "noncached_input_and_output": 2431
+            },
+            {
+              "line": 26,
+              "utc": "2026-12-01T21:17:32.123Z",
+              "turn_id": "01a23378-0c59-7ce2-a43e-58a8dfbff4a9",
+              "noncached_input_and_output": 639
+            }
+          ],
+          "completed_line": 28,
+          "completed_at": "2026-12-01T21:17:32.144Z",
+          "app_server_interaction_count": 0,
+          "public_summary_headings": [
+            "Checking shipping_cost name",
+            "Refining weight formula"
+          ],
+          "first_outbound_to_final_response_seconds": 7.727
+        },
+        {
+          "agent": "/root/validation",
+          "thread_id": "01a23377-4c1e-74d0-8903-5f27c7a322f8",
+          "prepared_interface": {
+            "exact_export": null,
+            "includes_shared_interface_coordination": true,
+            "requires_send_message": false
+          },
+          "outbound_calls": [
+            {
+              "line": 16,
+              "utc": "2026-12-01T21:16:33.586Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "empty_success",
+              "tool_return_line": 19
+            },
+            {
+              "line": 23,
+              "utc": "2026-12-01T21:16:45.931Z",
+              "target": "/root",
+              "body_opaque": true,
+              "tool_return": "empty_success",
+              "tool_return_line": 26
+            }
+          ],
+          "incoming_messages": [
+            {
+              "line": 13,
+              "utc": "2026-12-01T21:16:27.559Z",
+              "type": "NEW_TASK"
+            }
+          ],
+          "scoped_responses": [
+            {
+              "line": 18,
+              "utc": "2026-12-01T21:16:33.617Z",
+              "turn_id": "01a23377-4c40-7ca1-b93e-d0dcc5d1f2e1",
+              "noncached_input_and_output": 22940
+            },
+            {
+              "line": 24,
+              "utc": "2026-12-01T21:16:45.937Z",
+              "turn_id": "01a23377-4c40-7ca1-b93e-d0dcc5d1f2e1",
+              "noncached_input_and_output": 521
+            },
+            {
+              "line": 32,
+              "utc": "2026-12-01T21:16:55.783Z",
+              "turn_id": "01a23377-4c40-7ca1-b93e-d0dcc5d1f2e1",
+              "noncached_input_and_output": 722
+            }
+          ],
+          "completed_line": 34,
+          "completed_at": "2026-12-01T21:16:55.795Z",
+          "app_server_interaction_count": 2,
+          "public_summary_headings": [
+            "Requesting expected interface",
+            "Checking numeric input handling",
+            "Clarifying signed-zero requirements",
+            "Reviewing input interface",
+            "Checking Decimal error handling"
+          ],
+          "first_outbound_to_final_response_seconds": 22.197
+        }
+      ]
+    }
+  ]
+}

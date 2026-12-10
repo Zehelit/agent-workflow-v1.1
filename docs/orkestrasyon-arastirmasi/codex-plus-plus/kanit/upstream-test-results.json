@@ -1,0 +1,68 @@
+{
+  "gateway-tests.log": {
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 2889,
+    "test_lines": [
+      "test gateway::usage::tests::days_shift_and_format ... ok",
+      "test gateway::usage::tests::unknown_fields_survive_recording ... ok",
+      "test gateway::usage::tests::all_time_totals_are_independent_of_unknown_dates_and_chart_limits ... ok",
+      "test gateway::usage::tests::today_returns_observed_hours_without_allocating_legacy_daily_rows ... ok",
+      "test gateway::usage::tests::records_accumulate_per_day_and_summarize_with_costs ... ok"
+    ],
+    "raw_log_sha256": "e7a8c81cc5e22422a7005ac50e80f46dca4ac7c30e7371697a5a570f311e3e65"
+  },
+  "gateway-parser.log": {
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 2893,
+    "test_lines": [
+      "test gateway::server::tests::native_observer_collects_usage_and_stop ... ok"
+    ],
+    "raw_log_sha256": "1036197318338e5fb998a05e7de0dc554a8c00548a57dcc6dcf872a361864193"
+  },
+  "collaboration-core-tests.log": {
+    "passed": 29,
+    "failed": 0,
+    "ignored": 1,
+    "measured": 0,
+    "filtered": 2864,
+    "test_lines": [
+      "test agent_collaboration::dsh::tests::default_keeps_headless_unchanged_and_auth_and_route_are_independent ... ok",
+      "test agent_collaboration::dsh::tests::per_task_patch_is_private_and_never_overwrites_an_existing_file ... ok",
+      "test agent_collaboration::executor::tests::antigravity_cannot_replace_or_omit_the_root_conversation ... ok",
+      "test agent_collaboration::executor::tests::antigravity_fake_cli_covers_encoded_input_and_terminal_failures ... ok",
+      "test agent_collaboration::executor::tests::antigravity_help_and_private_progress_are_checked ... ok",
+      "test agent_collaboration::executor::tests::antigravity_ignores_child_progress_but_rejects_child_results ... ok",
+      "test agent_collaboration::executor::tests::antigravity_live_adapter_round_trip_and_continuation ... ignored, requires an installed, signed-in agy CLI and consumes native account quota",
+      "test agent_collaboration::executor::tests::antigravity_requires_root_success_and_response ... ok",
+      "test agent_collaboration::executor::tests::antigravity_uses_jsonl_input_and_conversation_resume ... ok",
+      "test agent_collaboration::executor::tests::claude_child_messages_cannot_replace_root_session_or_answer ... ok",
+      "test agent_collaboration::executor::tests::configured_models_are_single_arguments_and_empty_models_preserve_native_defaults ... ok",
+      "test agent_collaboration::executor::tests::deepseek_overlay_is_a_single_launcher_argument_for_new_and_resumed_sessions ... ok",
+      "test agent_collaboration::executor::tests::each_provider_requires_its_own_explicit_terminal_contract ... ok",
+      "test agent_collaboration::executor::tests::invalid_or_oversized_output_and_changed_identity_are_rejected ... ok",
+      "test agent_collaboration::executor::tests::only_the_exact_deepseek_account_model_listing_diagnostic_can_bypass_json ... ok",
+      "test agent_collaboration::executor::tests::resume_uses_the_exact_session_and_stdin_without_bypass_flags ... ok",
+      "test agent_collaboration::executor::tests::stale_custom_or_non_codex_paths_report_missing_without_fallback ... ok",
+      "test agent_collaboration::executor::tests::stale_managed_codex_path_matches_windows_separators ... ok",
+      "test agent_collaboration::executor::tests::stale_managed_codex_path_recovers_to_current_hash_dir ... ok",
+      "test agent_collaboration::executor::tests::stale_managed_path_without_new_install_uses_auto_detect ... ok",
+      "test agent_collaboration::executor::tests::stale_non_managed_codex_path_falls_back_to_auto_detect ... ok",
+      "test agent_collaboration::mcp::tests::disabled_default_is_an_error_without_fallback_or_creating_a_task ... ok",
+      "test agent_collaboration::mcp::tests::fixed_delegation_routes_cannot_be_changed_by_default_or_arguments ... ok",
+      "test agent_collaboration::mcp::tests::generic_delegation_uses_default_only_when_agent_id_is_absent ... ok",
+      "test agent_collaboration::mcp::tests::instructions_connect_natural_language_delegation_to_results_and_honest_boundaries ... ok",
+      "test agent_collaboration::mcp::tests::oversized_line_is_drained_without_losing_next_request ... ok",
+      "test agent_collaboration::mcp::tests::wait_is_bounded_and_terminal_failure_is_never_reported_as_success ... ok",
+      "test agent_collaboration::queue_owner::tests::foreign_owner_is_alive_only_while_its_marker_is_locked ... ok",
+      "test agent_collaboration::queue_owner::tests::own_marker_stays_alive_and_invalid_tokens_are_never_alive ... ok",
+      "test agent_collaboration::executor::tests::antigravity_cancellation_and_timeout_stop_owned_descendants ... ok"
+    ],
+    "raw_log_sha256": "f55587eb48362f4e890cd9ed65c8cf98376a5700e5863ee95e02b306fa30ccf4"
+  }
+}

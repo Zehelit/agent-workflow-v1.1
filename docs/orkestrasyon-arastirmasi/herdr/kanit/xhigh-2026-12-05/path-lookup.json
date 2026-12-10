@@ -1,0 +1,109 @@
+{
+  "thread": "01a24332-6791-7001-9baa-74b44845fb74",
+  "marker": "HDR-4b231873844f",
+  "pane": "w1:p1",
+  "start": {
+    "exit": 0,
+    "body": ""
+  },
+  "before": {
+    "expected": "BEFORE HDR-4b231873844f",
+    "native_match": null,
+    "submission_exit": 0,
+    "screen_if_missing": {
+      "exit": 0,
+      "body": "\n\u203a Return exactly BEFORE followed by a space and the synthetic token from the first request. No tools.\n\n\n\u25a0 {\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'gpt-6.2-sol' model is not\nsupported when using Codex with a ChatGPT\naccount.\",\"code\":\"model_not_found\",\"subreason\":\"model_not_in_accessible_catalog\"}}\n\n\n\u203a Ask Codex to do anything\n\n  gpt-6.2-sol xhigh \u00b7 ~\\App"
+    }
+  },
+  "process_before": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 18544,
+          "foreground_processes": [
+            {
+              "argv": [
+                "codex",
+                "resume",
+                "01a24332-6791-7001-9baa-74b44845fb74",
+                "--model",
+                "gpt-6.2-sol",
+                "-c",
+                "model_reasoning_effort=xhigh",
+                "--disable",
+                "hooks",
+                "--disable",
+                "plugins",
+                "--no-alt-screen"
+              ],
+              "argv0": "codex",
+              "cmdline": "codex  resume 01a24332-6791-7001-9baa-74b44845fb74 --model gpt-6.2-sol -c model_reasoning_effort=xhigh --disable hooks --disable plugins --no-alt-screen",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh\\codex-fixture\\",
+              "name": "codex-x86_64-pc-windows-msvc.exe",
+              "pid": 18544
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 37320
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "last_server_stop": 0,
+  "native_rollout": {
+    "events": [
+      {
+        "kind": "task_started",
+        "turn": "01a24332-6b19-71b2-bb27-af4850817757",
+        "utc": "2026-12-04T22:35:07.446Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24332-6b19-71b2-bb27-af4850817757",
+        "utc": "2026-12-04T22:35:10.406Z"
+      },
+      {
+        "kind": "task_started",
+        "turn": "01a24332-a721-7fa2-ac8c-5bbd596529b7",
+        "utc": "2026-12-04T22:35:22.799Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24332-a721-7fa2-ac8c-5bbd596529b7",
+        "utc": "2026-12-04T22:35:24.436Z"
+      }
+    ],
+    "usage": {
+      "resp_08b2f74d74d8988d016b13401cf83087d28a88d860b370d899": {
+        "turn": "01a24332-6b19-71b2-bb27-af4850817757",
+        "usage": {
+          "input_tokens": 21649,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 40,
+          "reasoning_output_tokens": 32,
+          "total_tokens": 21689
+        }
+      }
+    },
+    "models": {
+      "01a24332-6b19-71b2-bb27-af4850817757": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "01a24332-a721-7fa2-ac8c-5bbd596529b7": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      }
+    },
+    "answers": [
+      {
+        "turn": "01a24332-6b19-71b2-bb27-af4850817757",
+        "text": "SEEDED"
+      }
+    ]
+  }
+}

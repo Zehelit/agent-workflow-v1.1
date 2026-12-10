@@ -1,0 +1,903 @@
+{
+  "accepted_arms": [
+    {
+      "acceptance_passed": true,
+      "acceptance_tests_passed": 7,
+      "arm": "codex-single",
+      "delivery_error": null,
+      "elapsed_seconds": 16.157,
+      "goal_mode": "none",
+      "initial_sha256": {
+        "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+        "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+        "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31",
+        "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562"
+      },
+      "output_sha256": {
+        "pricing.py": "734316fba87904f786fefbbc3cf96e1e03389f4afc47681b40b991cd369e31f5",
+        "quote.py": "179252909db86a091b9c2d6c0ab09933c002b61f1bb619ef3427d3f2aa56fa1b",
+        "validation.py": "1750b5a184c96e8b540e290db082ef59457b9c603492a3de55b51370c99e4ef7"
+      },
+      "requested_effort": "medium",
+      "requested_model": "gpt-6.2-sol",
+      "response_count": 1,
+      "sources": [
+        {
+          "agent": "/root",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 20,
+            "scanned_prefix_bytes": 199186,
+            "sha256": "230003b6aff49840003bdc1bd67e4b9c53d8bc5e60257a96998c2068b2913b20",
+            "source_id": "/root"
+          },
+          "range": [
+            2,
+            20
+          ],
+          "response_count": 1,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a225c5-2015-7fb0-93ee-5e9ca699ad8e",
+          "tokens": {
+            "cache_excluded_input_tokens": 22620,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 0,
+            "input_tokens": 22620,
+            "output_tokens": 636,
+            "reasoning_output_tokens": 193,
+            "total_tokens": 23256
+          }
+        }
+      ],
+      "thread_id": "01a225c5-2015-7fb0-93ee-5e9ca699ad8e",
+      "totals": {
+        "cache_excluded_input_tokens": 22620,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 22620,
+        "output_tokens": 636,
+        "reasoning_output_tokens": 193,
+        "total_tokens": 23256
+      },
+      "turn_error": null,
+      "turn_id": "01a225c5-209e-7970-a93f-6bcd07e48192",
+      "turn_status": "completed"
+    },
+    {
+      "acceptance_passed": true,
+      "acceptance_tests_passed": 7,
+      "arm": "codex-team",
+      "child_timing": {
+        "gap_seconds": 0,
+        "intervals": [
+          {
+            "agent": "/root/validation",
+            "finished_at": "2026-11-29T05:27:24.129Z",
+            "started_at": "2026-11-29T05:27:09.645Z"
+          },
+          {
+            "agent": "/root/pricing",
+            "finished_at": "2026-11-29T05:27:23.517Z",
+            "started_at": "2026-11-29T05:27:14.719Z"
+          }
+        ],
+        "overlap_seconds": 8.798
+      },
+      "delivery_error": null,
+      "elapsed_seconds": 33.656,
+      "goal_mode": "none",
+      "initial_sha256": {
+        "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+        "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+        "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31",
+        "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562"
+      },
+      "output_sha256": {
+        "pricing.py": "7935de6129f2986f0bbf21d39db99cebf1b4d27df6079eb064e44cc5eb0a8681",
+        "quote.py": "179252909db86a091b9c2d6c0ab09933c002b61f1bb619ef3427d3f2aa56fa1b",
+        "validation.py": "5e0fcd1785e5057624a4c4a869b17e336ca34410e5ebc0fdeb132307de396941"
+      },
+      "requested_effort": "medium",
+      "requested_model": "gpt-6.2-sol",
+      "response_count": 7,
+      "sources": [
+        {
+          "agent": "/root",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 52,
+            "scanned_prefix_bytes": 225158,
+            "sha256": "5cead6b8450d178cc4c19b6ead94b4462e1827320dde5e11aab6e63c52683710",
+            "source_id": "/root"
+          },
+          "range": [
+            2,
+            52
+          ],
+          "response_count": 5,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [
+            {
+              "fork_turns": "none",
+              "line": 16,
+              "task": "validation",
+              "timestamp": "2026-11-29T05:27:09.607Z"
+            },
+            {
+              "fork_turns": "none",
+              "line": 22,
+              "task": "pricing",
+              "timestamp": "2026-11-29T05:27:14.674Z"
+            }
+          ],
+          "state": "task_complete",
+          "thread_id": "01a225c5-63b6-7b23-af8a-e32e930b3938",
+          "tokens": {
+            "cache_excluded_input_tokens": 24343,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 91392,
+            "input_tokens": 115735,
+            "output_tokens": 988,
+            "reasoning_output_tokens": 100,
+            "total_tokens": 116723
+          }
+        },
+        {
+          "agent": "/root/validation",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 20,
+            "scanned_prefix_bytes": 193561,
+            "sha256": "5ee685f4d75c5d93bd71345cf51015ca5c00f8758ef498b8aabf88df02c94744",
+            "source_id": "/root/validation"
+          },
+          "range": [
+            2,
+            20
+          ],
+          "response_count": 1,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a225c5-7e34-7181-93d3-e327c1990abe",
+          "tokens": {
+            "cache_excluded_input_tokens": 21954,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 0,
+            "input_tokens": 21954,
+            "output_tokens": 564,
+            "reasoning_output_tokens": 289,
+            "total_tokens": 22518
+          }
+        },
+        {
+          "agent": "/root/pricing",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 20,
+            "scanned_prefix_bytes": 188108,
+            "sha256": "413a8d15a01a58dcb4630c93a0c2968d62822f23a02b4bd3473c10fb8d9bbcf8",
+            "source_id": "/root/pricing"
+          },
+          "range": [
+            2,
+            20
+          ],
+          "response_count": 1,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a225c5-9202-7cb0-a53b-06dd32ffed37",
+          "tokens": {
+            "cache_excluded_input_tokens": 1402,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 20608,
+            "input_tokens": 22010,
+            "output_tokens": 180,
+            "reasoning_output_tokens": 105,
+            "total_tokens": 22190
+          }
+        }
+      ],
+      "thread_id": "01a225c5-63b6-7b23-af8a-e32e930b3938",
+      "totals": {
+        "cache_excluded_input_tokens": 47699,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 112000,
+        "input_tokens": 159699,
+        "output_tokens": 1732,
+        "reasoning_output_tokens": 494,
+        "total_tokens": 161431
+      },
+      "turn_error": null,
+      "turn_id": "01a225c5-63da-7553-ae4f-5268e0d561dc",
+      "turn_status": "completed"
+    },
+    {
+      "acceptance_passed": true,
+      "acceptance_tests_passed": 7,
+      "agwf_manifest": "d2eed106e91524d418d03ccef8ed8b0ddc697943b93a102288a3d4a6cf181917",
+      "arm": "agwf-single",
+      "closure": {
+        "checkpoint": {
+          "id": "83ed255646ae48ea85fd47f2ecffdb23",
+          "manifest_hash": "0c031cb476e4bad6e481dbe678c1cc7685901a199f04608a0667393b2f0ba560",
+          "verified": true
+        },
+        "delivery": {
+          "basis": "main_only",
+          "evidence": "The external seven-test acceptance passed.",
+          "status": "accepted",
+          "tasks": {}
+        },
+        "files": 4,
+        "pruned_checkpoints": 0,
+        "restore_verified": true,
+        "status": "complete",
+        "tasks": 0,
+        "watcher": {
+          "action": "CONTINUE",
+          "check_interval_seconds": 120,
+          "diagnosticCode": null,
+          "errorType": null,
+          "exitReason": "explicit_stop",
+          "healthy": false,
+          "lease_expires_at": null,
+          "next_check_at": 1796159560.226,
+          "refresh_by": 1796159545.226,
+          "remaining": 27,
+          "sample_at": 1796159440.226
+        }
+      },
+      "delivery_error": null,
+      "elapsed_seconds": 35.734,
+      "goal_mode": "none",
+      "initial_sha256": {
+        "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+        "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+        "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31",
+        "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562"
+      },
+      "output_sha256": {
+        "pricing.py": "2e576396e702a198c28bd453cb043fbe7e662dc27badc78cb82b4d2007d14071",
+        "quote.py": "0a38f62bffa2c5d1628df4a482ed91c197de5a14aff9ea8cb363672368e5b94a",
+        "validation.py": "aefec27e17ad3027ab570ca5b5268599c552e1445e672ac159c9ec22778ad477"
+      },
+      "requested_effort": "medium",
+      "requested_model": "gpt-6.2-sol",
+      "response_count": 4,
+      "sources": [
+        {
+          "agent": "/root",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 40,
+            "scanned_prefix_bytes": 224901,
+            "sha256": "4c8e81139d9f4315b721737d1ece7980c6c107533680f9a0e985da5639d558c0",
+            "source_id": "/root"
+          },
+          "range": [
+            2,
+            40
+          ],
+          "response_count": 4,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a23372-1014-7353-8901-8e2ebe6c6b4a",
+          "tokens": {
+            "cache_excluded_input_tokens": 23667,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 68736,
+            "input_tokens": 92403,
+            "output_tokens": 1111,
+            "reasoning_output_tokens": 567,
+            "total_tokens": 93514
+          }
+        }
+      ],
+      "thread_id": "01a23372-1014-7353-8901-8e2ebe6c6b4a",
+      "totals": {
+        "cache_excluded_input_tokens": 23667,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 68736,
+        "input_tokens": 92403,
+        "output_tokens": 1111,
+        "reasoning_output_tokens": 567,
+        "total_tokens": 93514
+      },
+      "turn_id": "01a23372-1081-7e11-aa46-259fce8a5534",
+      "turn_status": "completed",
+      "workflow_steps": [
+        {
+          "code": null,
+          "command": "activate",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "active"
+        },
+        {
+          "code": null,
+          "command": "usage",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "plan",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "accept-local",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "accepted"
+        },
+        {
+          "code": null,
+          "command": "snapshot",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "complete",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "acceptance_passed": true,
+      "acceptance_tests_passed": 7,
+      "agwf_manifest": "d2eed106e91524d418d03ccef8ed8b0ddc697943b93a102288a3d4a6cf181917",
+      "arm": "agwf-team",
+      "child_timing": {
+        "gap_seconds": 4.665,
+        "intervals": [
+          {
+            "agent": "/root/validation",
+            "finished_at": "2026-12-01T21:22:50.958Z",
+            "started_at": "2026-12-01T21:22:24.416Z"
+          },
+          {
+            "agent": "/root/pricing",
+            "finished_at": "2026-12-01T21:23:10.527Z",
+            "started_at": "2026-12-01T21:22:55.623Z"
+          }
+        ],
+        "overlap_seconds": 0
+      },
+      "closure": {
+        "checkpoint": {
+          "id": "277f8b94e0444b848ffdd99e4834e10e",
+          "manifest_hash": "5bb259ffdb1ab64709597f8d3cb30485c62a3cdf89d091b01c46d994f01a5eef",
+          "verified": true
+        },
+        "delivery": {
+          "status": "accepted",
+          "tasks": {
+            "pricing": "accepted",
+            "validation": "accepted"
+          }
+        },
+        "files": 4,
+        "pruned_checkpoints": 0,
+        "restore_verified": true,
+        "status": "complete",
+        "tasks": 2,
+        "watcher": {
+          "action": "CHECKPOINT_SOON",
+          "check_interval_seconds": 60,
+          "diagnosticCode": null,
+          "errorType": null,
+          "exitReason": "explicit_stop",
+          "healthy": false,
+          "lease_expires_at": null,
+          "next_check_at": 1796160249.284,
+          "refresh_by": 1796160234.284,
+          "remaining": 24,
+          "sample_at": 1796160189.284
+        }
+      },
+      "delivery_error": null,
+      "dispatch_provenance": {
+        "pricing": {
+          "call": "call_9073ef2c128847cd9b9fa53ad1095e54",
+          "message": "main_agent_submitted_plaintext_native_log_opaque",
+          "message_sha256": "b9c2066e093ab4e59ec7239bf9e4b1ef660c17333e97b37170fd1a65abd6bf44"
+        },
+        "validation": {
+          "call": "call_ea9897ae7115491fab496d377048ed63",
+          "message": "main_agent_submitted_plaintext_native_log_opaque",
+          "message_sha256": "8555728e99d035914abe7fa9829ec3b8e67061ec9b5ca0057a50972192c35a3d"
+        }
+      },
+      "elapsed_seconds": 93.422,
+      "goal_mode": "none",
+      "initial_sha256": {
+        "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+        "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+        "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31",
+        "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562"
+      },
+      "output_sha256": {
+        "pricing.py": "1dcaf6c014d10df09de7ca756b96edbb91c7a75892126eca04cef97a233c521b",
+        "quote.py": "179252909db86a091b9c2d6c0ab09933c002b61f1bb619ef3427d3f2aa56fa1b",
+        "validation.py": "e786ab741bce67ed2accb5585f7c733676c5f01389a6ef03b2b9cee4a3002228"
+      },
+      "requested_effort": "medium",
+      "requested_model": "gpt-6.2-sol",
+      "response_count": 23,
+      "sources": [
+        {
+          "agent": "/root",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 118,
+            "scanned_prefix_bytes": 308291,
+            "sha256": "9623a866f2bd5ae76021b68736e3ce91c222fe412dd99b1b64cfc523e3e61ae7",
+            "source_id": "/root"
+          },
+          "range": [
+            2,
+            118
+          ],
+          "response_count": 19,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [
+            {
+              "fork_turns": "none",
+              "line": 34,
+              "task": "validation",
+              "timestamp": "2026-12-01T21:22:24.377Z"
+            },
+            {
+              "fork_turns": "none",
+              "line": 68,
+              "task": "pricing",
+              "timestamp": "2026-12-01T21:22:55.586Z"
+            }
+          ],
+          "state": "task_complete",
+          "thread_id": "01a2337c-3f1b-7dd3-a86e-4e484c50f605",
+          "tokens": {
+            "cache_excluded_input_tokens": 58648,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 434304,
+            "input_tokens": 492952,
+            "output_tokens": 2683,
+            "reasoning_output_tokens": 51,
+            "total_tokens": 495635
+          }
+        },
+        {
+          "agent": "/root/validation",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 29,
+            "scanned_prefix_bytes": 211433,
+            "sha256": "e95c7ec865c05ded291adfa4e9a6b928f228e56682194d733aef9f4766329dc8",
+            "source_id": "/root/validation"
+          },
+          "range": [
+            2,
+            29
+          ],
+          "response_count": 2,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a2337c-c408-77c1-8e7b-e334a63214e5",
+          "tokens": {
+            "cache_excluded_input_tokens": 23442,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 22656,
+            "input_tokens": 46098,
+            "output_tokens": 763,
+            "reasoning_output_tokens": 413,
+            "total_tokens": 46861
+          }
+        },
+        {
+          "agent": "/root/pricing",
+          "pin": {
+            "later_appends_excluded": true,
+            "records_scanned": 25,
+            "scanned_prefix_bytes": 198884,
+            "sha256": "76641e941872bebeab80f9982419999e7f5e9c0654063e668843c0102e61fffb",
+            "source_id": "/root/pricing"
+          },
+          "range": [
+            2,
+            25
+          ],
+          "response_count": 2,
+          "settings": [
+            [
+              "gpt-6.2-sol",
+              "medium"
+            ]
+          ],
+          "spawns": [],
+          "state": "task_complete",
+          "thread_id": "01a2337d-3def-79e3-971f-81ab32eed4b5",
+          "tokens": {
+            "cache_excluded_input_tokens": 2722,
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 43264,
+            "input_tokens": 45986,
+            "output_tokens": 295,
+            "reasoning_output_tokens": 169,
+            "total_tokens": 46281
+          }
+        }
+      ],
+      "thread_id": "01a2337c-3f1b-7dd3-a86e-4e484c50f605",
+      "totals": {
+        "cache_excluded_input_tokens": 84812,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 500224,
+        "input_tokens": 585036,
+        "output_tokens": 3741,
+        "reasoning_output_tokens": 633,
+        "total_tokens": 588777
+      },
+      "turn_id": "01a2337c-3f86-70c1-8ea6-ff5a6ff3f432",
+      "turn_status": "completed",
+      "workflow_steps": [
+        {
+          "code": null,
+          "command": "activate",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "active"
+        },
+        {
+          "code": null,
+          "command": "usage",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "plan",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "task",
+          "error": null,
+          "exit": 0,
+          "state": "ready",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "prepare",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "dispatch-start",
+          "error": null,
+          "exit": 0,
+          "state": "uncertain",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "reconcile",
+          "error": null,
+          "exit": 0,
+          "state": "running",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "task",
+          "error": null,
+          "exit": 0,
+          "state": "ready",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "prepare",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "dispatch-start",
+          "error": null,
+          "exit": 0,
+          "state": "uncertain",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "reconcile",
+          "error": null,
+          "exit": 0,
+          "state": "running",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "inventory",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "observe-effective",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "active"
+        },
+        {
+          "code": null,
+          "command": "observe-effective",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "active"
+        },
+        {
+          "code": null,
+          "command": "finish",
+          "error": null,
+          "exit": 0,
+          "state": "accepted",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "finish",
+          "error": null,
+          "exit": 0,
+          "state": "accepted",
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "snapshot",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": null
+        },
+        {
+          "code": null,
+          "command": "complete",
+          "error": null,
+          "exit": 0,
+          "state": null,
+          "status": "complete"
+        }
+      ]
+    }
+  ],
+  "agwf_source_head": "3dfd957aea4a799e97eeb38fdc9d8365aac4d860",
+  "benchmark": "J07",
+  "comparison": {
+    "agwf_single_vs_codex_single": 1522,
+    "agwf_team_vs_codex_team": 39122,
+    "agwf_team_vs_single": 63775,
+    "codex_team_vs_single": 26175,
+    "excluded_effective_tokens": 117854,
+    "team_difference_beyond_single_difference": 37600,
+    "team_difference_children": 3122,
+    "team_difference_parent": 36000
+  },
+  "excluded_agwf_team_runs": [
+    {
+      "child_sessions": 1,
+      "delivery_error": "AGWF native finish evidence is incomplete",
+      "post_test_halt": {
+        "recovery_verified": true,
+        "status": "halted",
+        "stop_report": {
+          "checkpoint": {
+            "error": null,
+            "id": "52f3fdf27b0b47578a78cb150be39941",
+            "next_action": "Preserve the rejected J07 instrumentation attempt.",
+            "status": "verified"
+          },
+          "diagnostic_code": "usage_receipt_expired",
+          "goal_status": null,
+          "next_check": {
+            "kind": "refresh_usage",
+            "not_before": null
+          },
+          "reason": "usage_receipt_expired",
+          "stopped_at": 1796159734.6367185,
+          "trigger": "usage_receipt_expired",
+          "watcher_exit_reason": "measurement_failure"
+        },
+        "watcher": {
+          "action": "SAVE_AND_STOP",
+          "check_interval_seconds": null,
+          "diagnosticCode": "usage_receipt_expired",
+          "errorType": "MonitorError",
+          "exitReason": "measurement_failure",
+          "healthy": false,
+          "lease_expires_at": null,
+          "next_check_at": null,
+          "refresh_by": null,
+          "remaining": null,
+          "sample_at": 1796159643.4178047
+        }
+      },
+      "reason": "message_evidence_opaque",
+      "thread_id": "01a23373-508d-7093-a1ed-02acf84ea3d8",
+      "totals": {
+        "cache_excluded_input_tokens": 52236,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 465792,
+        "input_tokens": 518028,
+        "output_tokens": 2672,
+        "reasoning_output_tokens": 530,
+        "total_tokens": 520700
+      },
+      "turn_id": "01a23373-50f3-7c82-9b24-1d40eb34abee"
+    },
+    {
+      "child_sessions": 2,
+      "delivery_error": "Main did not deliver the exact accepted child module: validation",
+      "post_test_halt": {
+        "recovery_verified": true,
+        "status": "halted",
+        "stop_report": {
+          "checkpoint": {
+            "error": null,
+            "id": "da105f8ad2994bb2931839487d6c063f",
+            "next_action": "Preserve the J07 attempt with an underspecified child interface.",
+            "status": "verified"
+          },
+          "diagnostic_code": "usage_receipt_expired",
+          "goal_status": null,
+          "next_check": {
+            "kind": "refresh_usage",
+            "not_before": null
+          },
+          "reason": "usage_receipt_expired",
+          "stopped_at": 1796160084.016585,
+          "trigger": "usage_receipt_expired",
+          "watcher_exit_reason": "measurement_failure"
+        },
+        "watcher": {
+          "action": "SAVE_AND_STOP",
+          "check_interval_seconds": null,
+          "diagnosticCode": "usage_receipt_expired",
+          "errorType": "MonitorError",
+          "exitReason": "measurement_failure",
+          "healthy": false,
+          "lease_expires_at": null,
+          "next_check_at": null,
+          "refresh_by": null,
+          "remaining": null,
+          "sample_at": 1796159957.4229174
+        }
+      },
+      "reason": "validation_module_export_mismatch",
+      "thread_id": "01a23376-cd33-7c70-b131-8adec54287cd",
+      "totals": {
+        "cache_excluded_input_tokens": 58314,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 556544,
+        "input_tokens": 614858,
+        "output_tokens": 4632,
+        "reasoning_output_tokens": 612,
+        "total_tokens": 619490
+      },
+      "turn_id": "01a23376-cda9-7a71-9b83-8cd98694d6bb"
+    }
+  ],
+  "metric": "cache_excluded_input_tokens + output_tokens",
+  "snapshot_date": "2026-12-02"
+}

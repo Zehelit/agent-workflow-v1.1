@@ -1,0 +1,10 @@
+{
+  "session": "hdr-detach-bc240f22",
+  "pid": 34748,
+  "alive_after_both_attaches": true,
+  "original_terminal_id": "term_661b0fd8530831",
+  "reattached_terminal_id": "term_661b0fd8530831",
+  "pane_id": "w1:p1",
+  "first_detach": "terminated-fixture-client",
+  "second_detach": "terminated-fixture-client"
+}

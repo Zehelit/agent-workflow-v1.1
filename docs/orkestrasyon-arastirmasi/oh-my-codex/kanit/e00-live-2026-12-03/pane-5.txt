@@ -1,0 +1,14 @@
+› dependent-fixtu-087eb3fe/workers/worker-1
+  └ ----                      ------------
+    ACK: worker-1 initialized
+
+    + 29 lines (ctrl+t to expand)
+
+◦ Working (33s • esc to interrupt)
+  └ Tip: Use /mcp to list configured MCP tools.
+
+
+› Ask Codex to do anything
+
+  GPT-6.2-Sol medium · ~\AppData\Local\Temp\e00…
+  ← for agents         ⚠ 1 warning · f2 to view

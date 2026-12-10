@@ -1,0 +1,183 @@
+[
+  {
+    "line": 1,
+    "timestamp": "2026-12-05T17:04:10.431Z",
+    "type": "session_meta",
+    "payload": {
+      "id": "01a24729-c78f-7b40-aa8d-12f22b8692a1",
+      "session_id": "01a24729-ad0e-7af2-b9fd-d0d106d7e02f",
+      "cli_version": "0.174.0",
+      "model_provider": "openai"
+    }
+  },
+  {
+    "line": 2,
+    "timestamp": "2026-12-05T17:04:10.431Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_started",
+      "turn_id": "01a24729-c843-73d0-98ee-8950deeec842",
+      "root_turn_id": "01a24729-addf-7c92-9916-d3bbecfc5ed4"
+    }
+  },
+  {
+    "line": 4,
+    "timestamp": "2026-12-05T17:04:11.626Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 5,
+    "timestamp": "2026-12-05T17:04:11.626Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 6,
+    "timestamp": "2026-12-05T17:04:11.626Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 7,
+    "timestamp": "2026-12-05T17:04:11.626Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 8,
+    "timestamp": "2026-12-05T17:04:11.626Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "user"
+    }
+  },
+  {
+    "line": 10,
+    "timestamp": "2026-12-05T17:04:11.632Z",
+    "type": "turn_context",
+    "payload": {
+      "turn_id": "01a24729-c843-73d0-98ee-8950deeec842",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    }
+  },
+  {
+    "line": 15,
+    "timestamp": "2026-12-05T17:04:14.389Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "assistant",
+      "phase": "commentary"
+    }
+  },
+  {
+    "line": 16,
+    "timestamp": "2026-12-05T17:04:14.953Z",
+    "type": "response_item",
+    "payload": {
+      "type": "custom_tool_call",
+      "name": "exec",
+      "call_id": "call_1075e2c2f74546c692c7298ff92dc1d6"
+    }
+  },
+  {
+    "line": 17,
+    "timestamp": "2026-12-05T17:04:15.042Z",
+    "type": "token_usage_record",
+    "payload": {
+      "response_id": "resp_0dc26c0b4aa8ebd5016b14440c8fb887d2883add7e64a74f32",
+      "thread_id": "01a24729-c78f-7b40-aa8d-12f22b8692a1",
+      "session_id": "01a24729-ad0e-7af2-b9fd-d0d106d7e02f",
+      "turn_id": "01a24729-c843-73d0-98ee-8950deeec842",
+      "root_turn_id": "01a24729-addf-7c92-9916-d3bbecfc5ed4",
+      "usage": {
+        "input_tokens": 21427,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21486
+      },
+      "thread_token_usage": {
+        "input_tokens": 21427,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21486
+      }
+    }
+  },
+  {
+    "line": 19,
+    "timestamp": "2026-12-05T17:04:18.742Z",
+    "type": "response_item",
+    "payload": {
+      "type": "custom_tool_call_output",
+      "call_id": "call_1075e2c2f74546c692c7298ff92dc1d6"
+    }
+  },
+  {
+    "line": 20,
+    "timestamp": "2026-12-05T17:04:18.745Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {
+        "total_token_usage": {
+          "input_tokens": 21427,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 59,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21486
+        },
+        "last_token_usage": {
+          "input_tokens": 21427,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 59,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21486
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 570000
+      }
+    }
+  },
+  {
+    "line": 21,
+    "timestamp": "2026-12-05T17:04:18.776Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 22,
+    "timestamp": "2026-12-05T17:04:18.779Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "turn_aborted",
+      "turn_id": "01a24729-c843-73d0-98ee-8950deeec842",
+      "root_turn_id": "01a24729-addf-7c92-9916-d3bbecfc5ed4",
+      "reason": "interrupted"
+    }
+  }
+]

@@ -1,0 +1,1934 @@
+[
+  {
+    "pid": 41620,
+    "parent_pid": 41860,
+    "image": "codex-plus-plus.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:28.281774+00:00"
+  },
+  {
+    "pid": 41840,
+    "parent_pid": 41620,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:28.830806+00:00"
+  },
+  {
+    "pid": 41876,
+    "parent_pid": 41840,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:28.830806+00:00"
+  },
+  {
+    "pid": 41932,
+    "parent_pid": 41840,
+    "image": "codex.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:29.655970+00:00"
+  },
+  {
+    "pid": 41944,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.208940+00:00"
+  },
+  {
+    "pid": 4960,
+    "parent_pid": 16028,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 13704,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 13712,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 16028,
+    "parent_pid": 41944,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 21020,
+    "parent_pid": 13704,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 21060,
+    "parent_pid": 4960,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 21796,
+    "parent_pid": 34336,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 26596,
+    "parent_pid": 41944,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 27392,
+    "parent_pid": 13712,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 31356,
+    "parent_pid": 13704,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 34336,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 38288,
+    "parent_pid": 13712,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.498174+00:00"
+  },
+  {
+    "pid": 41004,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 13704,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 13712,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 21020,
+    "parent_pid": 13704,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 21796,
+    "parent_pid": 34336,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 27392,
+    "parent_pid": 13712,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 31356,
+    "parent_pid": 13704,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 34336,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 38288,
+    "parent_pid": 13712,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:30.776270+00:00"
+  },
+  {
+    "pid": 2512,
+    "parent_pid": 8444,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 8444,
+    "parent_pid": 41932,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 14576,
+    "parent_pid": 41932,
+    "image": "uvx.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 16608,
+    "parent_pid": 19784,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 19568,
+    "parent_pid": 41932,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 19784,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 21116,
+    "parent_pid": 14576,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 25444,
+    "parent_pid": 38380,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 29100,
+    "parent_pid": 14576,
+    "image": "uv.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 32148,
+    "parent_pid": 8444,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 35920,
+    "parent_pid": 19568,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 38380,
+    "parent_pid": 41932,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 40412,
+    "parent_pid": 41004,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 4960,
+    "parent_pid": 16028,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 16028,
+    "parent_pid": 41944,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 21060,
+    "parent_pid": 4960,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 26596,
+    "parent_pid": 41944,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 41944,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.049063+00:00"
+  },
+  {
+    "pid": 29520,
+    "parent_pid": 39528,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 34788,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 36004,
+    "parent_pid": 41004,
+    "image": "Godot_v4.7.2-stable_win64_console.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 38920,
+    "parent_pid": 34788,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 39528,
+    "parent_pid": 34788,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 40424,
+    "parent_pid": 29520,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 16608,
+    "parent_pid": 19784,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 19784,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.335643+00:00"
+  },
+  {
+    "pid": 36004,
+    "parent_pid": 41004,
+    "image": "Godot_v4.7.2-stable_win64_console.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:31.614980+00:00"
+  },
+  {
+    "pid": 4476,
+    "parent_pid": 31604,
+    "image": "python.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 22336,
+    "parent_pid": 29100,
+    "image": "invisible-playwright-mcp.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 31604,
+    "parent_pid": 22336,
+    "image": "python.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 29520,
+    "parent_pid": 39528,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 34788,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 38920,
+    "parent_pid": 34788,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 39528,
+    "parent_pid": 34788,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 40424,
+    "parent_pid": 29520,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:32.200430+00:00"
+  },
+  {
+    "pid": 41024,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.488488+00:00"
+  },
+  {
+    "pid": 41080,
+    "parent_pid": 41024,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.488488+00:00"
+  },
+  {
+    "pid": 21620,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 39132,
+    "parent_pid": 21620,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 40064,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 40212,
+    "parent_pid": 40064,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 41076,
+    "parent_pid": 41024,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 41740,
+    "parent_pid": 41896,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 41896,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:32.774708+00:00"
+  },
+  {
+    "pid": 4504,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 10444,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 13704,
+    "parent_pid": 26824,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 26824,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 30220,
+    "parent_pid": 4504,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 32940,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 40408,
+    "parent_pid": 10444,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 40920,
+    "parent_pid": 41972,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 41972,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 40064,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 40212,
+    "parent_pid": 40064,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.076510+00:00"
+  },
+  {
+    "pid": 13664,
+    "parent_pid": 29084,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 16712,
+    "parent_pid": 40772,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 29084,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 39256,
+    "parent_pid": 40772,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 40772,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 4504,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 10444,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 13704,
+    "parent_pid": 26824,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 26824,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 30220,
+    "parent_pid": 4504,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 32940,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 40408,
+    "parent_pid": 10444,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 40920,
+    "parent_pid": 41972,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 41972,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.376325+00:00"
+  },
+  {
+    "pid": 29736,
+    "parent_pid": 41076,
+    "image": "sh.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 13664,
+    "parent_pid": 29084,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 16712,
+    "parent_pid": 40772,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 29084,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 39256,
+    "parent_pid": 40772,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 40772,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.660368+00:00"
+  },
+  {
+    "pid": 40088,
+    "parent_pid": 40916,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.944772+00:00"
+  },
+  {
+    "pid": 40916,
+    "parent_pid": 32148,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:33.944772+00:00"
+  },
+  {
+    "pid": 29736,
+    "parent_pid": 41076,
+    "image": "sh.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:33.944772+00:00"
+  },
+  {
+    "pid": 19596,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:35.064556+00:00"
+  },
+  {
+    "pid": 27604,
+    "parent_pid": 41932,
+    "image": "codex.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:37.316259+00:00"
+  },
+  {
+    "pid": 39032,
+    "parent_pid": 27604,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:37.316259+00:00"
+  },
+  {
+    "pid": 39156,
+    "parent_pid": 41932,
+    "image": "codex-computer-use.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:38.490754+00:00"
+  },
+  {
+    "pid": 21620,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.490754+00:00"
+  },
+  {
+    "pid": 27604,
+    "parent_pid": 41932,
+    "image": "codex.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.490754+00:00"
+  },
+  {
+    "pid": 39032,
+    "parent_pid": 27604,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.490754+00:00"
+  },
+  {
+    "pid": 39132,
+    "parent_pid": 21620,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.490754+00:00"
+  },
+  {
+    "pid": 2512,
+    "parent_pid": 8444,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 4476,
+    "parent_pid": 31604,
+    "image": "python.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 8444,
+    "parent_pid": 41932,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 14576,
+    "parent_pid": 41932,
+    "image": "uvx.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 19568,
+    "parent_pid": 41932,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 21116,
+    "parent_pid": 14576,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 22336,
+    "parent_pid": 29100,
+    "image": "invisible-playwright-mcp.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 25444,
+    "parent_pid": 38380,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 29100,
+    "parent_pid": 14576,
+    "image": "uv.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 31604,
+    "parent_pid": 22336,
+    "image": "python.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 32148,
+    "parent_pid": 8444,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 35920,
+    "parent_pid": 19568,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 38380,
+    "parent_pid": 41932,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 39156,
+    "parent_pid": 41932,
+    "image": "codex-computer-use.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 40088,
+    "parent_pid": 40916,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 40412,
+    "parent_pid": 41004,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 40916,
+    "parent_pid": 32148,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 41004,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 41740,
+    "parent_pid": 41896,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 41896,
+    "parent_pid": 41932,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:38.774325+00:00"
+  },
+  {
+    "pid": 41840,
+    "parent_pid": 41620,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:40.199720+00:00"
+  },
+  {
+    "pid": 41876,
+    "parent_pid": 41840,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:40.199720+00:00"
+  },
+  {
+    "pid": 41932,
+    "parent_pid": 41840,
+    "image": "codex.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:40.199720+00:00"
+  },
+  {
+    "pid": 16028,
+    "parent_pid": 39664,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:40.501110+00:00"
+  },
+  {
+    "pid": 16028,
+    "parent_pid": 39664,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:43.051130+00:00"
+  },
+  {
+    "pid": 2512,
+    "parent_pid": 32220,
+    "image": "agent-desktop-win32-x64.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:50.550233+00:00"
+  },
+  {
+    "pid": 34332,
+    "parent_pid": 2512,
+    "image": "WerFault.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:54.784024+00:00"
+  },
+  {
+    "pid": 2512,
+    "parent_pid": 32220,
+    "image": "agent-desktop-win32-x64.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:55.069773+00:00"
+  },
+  {
+    "pid": 34332,
+    "parent_pid": 2512,
+    "image": "WerFault.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:55.069773+00:00"
+  },
+  {
+    "pid": 19596,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:57.067615+00:00"
+  },
+  {
+    "pid": 4736,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:57.634028+00:00"
+  },
+  {
+    "pid": 4504,
+    "parent_pid": 25332,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:58.976577+00:00"
+  },
+  {
+    "pid": 14500,
+    "parent_pid": 4504,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:22:59.304004+00:00"
+  },
+  {
+    "pid": 4504,
+    "parent_pid": 25332,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:59.582835+00:00"
+  },
+  {
+    "pid": 14500,
+    "parent_pid": 4504,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:22:59.582835+00:00"
+  },
+  {
+    "pid": 2548,
+    "parent_pid": 41244,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:00.154477+00:00"
+  },
+  {
+    "pid": 41244,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:00.154477+00:00"
+  },
+  {
+    "pid": 4736,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:00.154477+00:00"
+  },
+  {
+    "pid": 8444,
+    "parent_pid": 41948,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:12.450148+00:00"
+  },
+  {
+    "pid": 8444,
+    "parent_pid": 41948,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:15.296920+00:00"
+  },
+  {
+    "pid": 29084,
+    "parent_pid": 3248,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:26.214811+00:00"
+  },
+  {
+    "pid": 36532,
+    "parent_pid": 29084,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:26.214811+00:00"
+  },
+  {
+    "pid": 29084,
+    "parent_pid": 3248,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:27.065131+00:00"
+  },
+  {
+    "pid": 36532,
+    "parent_pid": 29084,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:27.065131+00:00"
+  },
+  {
+    "pid": 2548,
+    "parent_pid": 41244,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:31.592965+00:00"
+  },
+  {
+    "pid": 41244,
+    "parent_pid": 41076,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:31.592965+00:00"
+  },
+  {
+    "pid": 14808,
+    "parent_pid": 20316,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:45.777799+00:00"
+  },
+  {
+    "pid": 20316,
+    "parent_pid": 41620,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:45.777799+00:00"
+  },
+  {
+    "pid": 41024,
+    "parent_pid": 41932,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:45.777799+00:00"
+  },
+  {
+    "pid": 41076,
+    "parent_pid": 41024,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:45.777799+00:00"
+  },
+  {
+    "pid": 41080,
+    "parent_pid": 41024,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:45.777799+00:00"
+  },
+  {
+    "pid": 8548,
+    "parent_pid": 20316,
+    "image": "codex.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:47.160448+00:00"
+  },
+  {
+    "pid": 28060,
+    "parent_pid": 34640,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:48.255298+00:00"
+  },
+  {
+    "pid": 34640,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:48.255298+00:00"
+  },
+  {
+    "pid": 36420,
+    "parent_pid": 34640,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:48.255298+00:00"
+  },
+  {
+    "pid": 28060,
+    "parent_pid": 34640,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:48.551653+00:00"
+  },
+  {
+    "pid": 34640,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:48.551653+00:00"
+  },
+  {
+    "pid": 36420,
+    "parent_pid": 34640,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:48.551653+00:00"
+  },
+  {
+    "pid": 2548,
+    "parent_pid": 27376,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 5868,
+    "parent_pid": 31740,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 21484,
+    "parent_pid": 8548,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 23448,
+    "parent_pid": 41148,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 27376,
+    "parent_pid": 8548,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 29448,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 31740,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 31860,
+    "parent_pid": 29448,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 35536,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 38424,
+    "parent_pid": 21484,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 41148,
+    "parent_pid": 8548,
+    "image": "uvx.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 41916,
+    "parent_pid": 8548,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.135866+00:00"
+  },
+  {
+    "pid": 904,
+    "parent_pid": 41916,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 9416,
+    "parent_pid": 22416,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 11832,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 12768,
+    "parent_pid": 41148,
+    "image": "uv.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 22416,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 27064,
+    "parent_pid": 35536,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 35712,
+    "parent_pid": 41916,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 29448,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 31860,
+    "parent_pid": 29448,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:49.457828+00:00"
+  },
+  {
+    "pid": 12784,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.772272+00:00"
+  },
+  {
+    "pid": 28636,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.772272+00:00"
+  },
+  {
+    "pid": 40324,
+    "parent_pid": 28636,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:49.772272+00:00"
+  },
+  {
+    "pid": 11832,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:49.772272+00:00"
+  },
+  {
+    "pid": 9416,
+    "parent_pid": 22416,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:50.100512+00:00"
+  },
+  {
+    "pid": 12784,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:50.100512+00:00"
+  },
+  {
+    "pid": 22416,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:50.100512+00:00"
+  },
+  {
+    "pid": 28636,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:50.100512+00:00"
+  },
+  {
+    "pid": 40324,
+    "parent_pid": 28636,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:50.100512+00:00"
+  },
+  {
+    "pid": 15676,
+    "parent_pid": 12768,
+    "image": "invisible-playwright-mcp.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:51.276789+00:00"
+  },
+  {
+    "pid": 26824,
+    "parent_pid": 15676,
+    "image": "python.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:51.566656+00:00"
+  },
+  {
+    "pid": 40032,
+    "parent_pid": 26824,
+    "image": "python.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:51.566656+00:00"
+  },
+  {
+    "pid": 30584,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:52.717264+00:00"
+  },
+  {
+    "pid": 35456,
+    "parent_pid": 30584,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:52.717264+00:00"
+  },
+  {
+    "pid": 27452,
+    "parent_pid": 34232,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.005620+00:00"
+  },
+  {
+    "pid": 34232,
+    "parent_pid": 30584,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.005620+00:00"
+  },
+  {
+    "pid": 36328,
+    "parent_pid": 27452,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.005620+00:00"
+  },
+  {
+    "pid": 27452,
+    "parent_pid": 34232,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:53.597354+00:00"
+  },
+  {
+    "pid": 30584,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:53.597354+00:00"
+  },
+  {
+    "pid": 34232,
+    "parent_pid": 30584,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:53.597354+00:00"
+  },
+  {
+    "pid": 35456,
+    "parent_pid": 30584,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:53.597354+00:00"
+  },
+  {
+    "pid": 36328,
+    "parent_pid": 27452,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:53.597354+00:00"
+  },
+  {
+    "pid": 3076,
+    "parent_pid": 8548,
+    "image": "codex.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 13816,
+    "parent_pid": 3076,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 21928,
+    "parent_pid": 27812,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 27812,
+    "parent_pid": 40524,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 38888,
+    "parent_pid": 41224,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 40524,
+    "parent_pid": 41224,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 41224,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:53.934576+00:00"
+  },
+  {
+    "pid": 22288,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 40204,
+    "parent_pid": 22288,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 904,
+    "parent_pid": 41916,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 2548,
+    "parent_pid": 27376,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 3076,
+    "parent_pid": 8548,
+    "image": "codex.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 5868,
+    "parent_pid": 31740,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 12768,
+    "parent_pid": 41148,
+    "image": "uv.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 13816,
+    "parent_pid": 3076,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 15676,
+    "parent_pid": 12768,
+    "image": "invisible-playwright-mcp.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 21484,
+    "parent_pid": 8548,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 21928,
+    "parent_pid": 27812,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 23448,
+    "parent_pid": 41148,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 26824,
+    "parent_pid": 15676,
+    "image": "python.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 27064,
+    "parent_pid": 35536,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 27376,
+    "parent_pid": 8548,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 27812,
+    "parent_pid": 40524,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 31740,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 35536,
+    "parent_pid": 8548,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 35712,
+    "parent_pid": 41916,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 38424,
+    "parent_pid": 21484,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 38888,
+    "parent_pid": 41224,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 40032,
+    "parent_pid": 26824,
+    "image": "python.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 40524,
+    "parent_pid": 41224,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 41148,
+    "parent_pid": 8548,
+    "image": "uvx.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 41224,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 41916,
+    "parent_pid": 8548,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:54.816973+00:00"
+  },
+  {
+    "pid": 15588,
+    "parent_pid": 26564,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:55.101267+00:00"
+  },
+  {
+    "pid": 26564,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:55.101267+00:00"
+  },
+  {
+    "pid": 40732,
+    "parent_pid": 26564,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:55.101267+00:00"
+  },
+  {
+    "pid": 22288,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:55.101267+00:00"
+  },
+  {
+    "pid": 40204,
+    "parent_pid": 22288,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:55.101267+00:00"
+  },
+  {
+    "pid": 38300,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:55.377049+00:00"
+  },
+  {
+    "pid": 40168,
+    "parent_pid": 38300,
+    "image": "git-remote-https.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:55.377049+00:00"
+  },
+  {
+    "pid": 8548,
+    "parent_pid": 20316,
+    "image": "codex.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:55.932874+00:00"
+  },
+  {
+    "pid": 14808,
+    "parent_pid": 20316,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:55.932874+00:00"
+  },
+  {
+    "pid": 20316,
+    "parent_pid": 41620,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:23:55.932874+00:00"
+  },
+  {
+    "pid": 40760,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:23:57.329552+00:00"
+  },
+  {
+    "pid": 38300,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:02.390457+00:00"
+  },
+  {
+    "pid": 40168,
+    "parent_pid": 38300,
+    "image": "git-remote-https.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:02.390457+00:00"
+  },
+  {
+    "pid": 26380,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:19.640286+00:00"
+  },
+  {
+    "pid": 40760,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:19.640286+00:00"
+  },
+  {
+    "pid": 3236,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:23.608373+00:00"
+  },
+  {
+    "pid": 40588,
+    "parent_pid": 3236,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:23.608373+00:00"
+  },
+  {
+    "pid": 26380,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:23.608373+00:00"
+  },
+  {
+    "pid": 4752,
+    "parent_pid": 21928,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:36.000782+00:00"
+  },
+  {
+    "pid": 21928,
+    "parent_pid": 3248,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:36.000782+00:00"
+  },
+  {
+    "pid": 41244,
+    "parent_pid": 10320,
+    "image": "agent-desktop-win32-x64.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:37.405699+00:00"
+  },
+  {
+    "pid": 41244,
+    "parent_pid": 10320,
+    "image": "agent-desktop-win32-x64.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:37.945476+00:00"
+  },
+  {
+    "pid": 4752,
+    "parent_pid": 21928,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:38.224759+00:00"
+  },
+  {
+    "pid": 21928,
+    "parent_pid": 3248,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:38.224759+00:00"
+  },
+  {
+    "pid": 40588,
+    "parent_pid": 3236,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:52.726738+00:00"
+  },
+  {
+    "pid": 3236,
+    "parent_pid": 15588,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:24:53.011446+00:00"
+  },
+  {
+    "pid": 41024,
+    "parent_pid": 41112,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T22:24:58.861003+00:00"
+  },
+  {
+    "pid": 15588,
+    "parent_pid": 26564,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:25:08.805590+00:00"
+  },
+  {
+    "pid": 26564,
+    "parent_pid": 8548,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:25:08.805590+00:00"
+  },
+  {
+    "pid": 40732,
+    "parent_pid": 26564,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T22:25:08.805590+00:00"
+  }
+]

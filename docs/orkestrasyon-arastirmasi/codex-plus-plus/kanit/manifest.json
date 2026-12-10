@@ -1,0 +1,52 @@
+{
+  "repository": "BigPizzaV3/CodexPlusPlus",
+  "plan_revision": "f14c28d8804b503c6fa07f7661c07f765a04e5d7",
+  "stable_release": "v2.9.3",
+  "source_and_release_revision": "4e3bbd207f9ab483e23d79f42876a99853daaac0",
+  "gateway_usage_source_diff": {
+    "insertions": 108,
+    "deletions": 25
+  },
+  "collaboration_source_changed": false,
+  "os": "Windows 10.0.26300.0 x64",
+  "codex_client": "0.163.0",
+  "portable_zip_sha256": "9a4e0c0c036061cb66a971cdf45b0d589336187ce6052c7c59a239ea00825d8b",
+  "rustc": "1.100.1",
+  "cargo": "1.100.1",
+  "compiler": "Microsoft Visual Studio 18 Build Tools via vcvars64.bat",
+  "fake_cli": "Microsoft C# compiler v4.0, purpose-built local test executable",
+  "commands": [
+    "csc /nologo /r:System.Web.Extensions.dll /target:exe /out:<isolated-path> synthetic-cli.cs",
+    "python -X utf8 -B fixture.py --executable <portable-exe> --fake-cli <synthetic-exe> --output <empty-evidence-dir>",
+    "cargo test --locked -p codex-plus-core --lib gateway::usage::tests",
+    "<compiled unit binary> --exact gateway::server::tests::native_observer_collects_usage_and_stop",
+    "<compiled unit binary> agent_collaboration:: --test-threads=2"
+  ],
+  "fixture_start_and_exit_failures": [
+    {
+      "observations": 2,
+      "reason": "Harness initially expected the task inside a wrapper; get_task returns the task object."
+    },
+    {
+      "observations": 9,
+      "reason": "Harness initially expected failed; the observed native timeout state was interrupted."
+    }
+  ],
+  "isolated_cli_real_model_requests": 0,
+  "safe_artifacts": [
+    "isolated-codex-registration.json",
+    "codex-app-server-discovery.json",
+    "fixture-events.jsonl",
+    "process-timeline.json",
+    "upstream-test-results.json"
+  ],
+  "sha256": {
+    "codex-app-server-discovery.json": "fafdd16124f6438746dd51ca9c8574fa353d04d101f73c241fb446b1e7af25e0",
+    "fixture-events.jsonl": "76e35fad88c2dce184ecbd5e4968ecccab4fcd2e9a37c41ad253add9b96573fc",
+    "fixture.py": "9efb5c1789f650f20806e3a6e216d7b5da3d133266ba96fc2a7fd4c3012c76cf",
+    "isolated-codex-registration.json": "7acac2069328b1eb0fa4cc671c964b5cd33bd2f760120dace369944e211baef7",
+    "process-timeline.json": "03b58e36adf72ea65b22de4d0142b100e71c1d7dbdcedb57330302d6424eb11d",
+    "synthetic-cli.cs": "b799f62328a83673ad7edbef7e3f047dbbe59c6582d9d5ca946db4f0f6b6f86c",
+    "upstream-test-results.json": "6f48ab35e5e1d93d458b2bf466e21a181454e9d8b513cdf55120671210e7c8a8"
+  }
+}

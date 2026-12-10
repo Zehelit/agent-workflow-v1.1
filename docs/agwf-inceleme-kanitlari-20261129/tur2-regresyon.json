@@ -1,0 +1,47 @@
+{
+  "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "test_source_sha256": {
+    "test_authorization": "30ef7b606f213b8784b30c9d3dbd027b106224ec65a674fc7040467101b52be2",
+    "test_coordination": "4e40d2d4c6d5990b376d3c5f4004b9bf159d455ddbde7c2436d66b8323106c61",
+    "test_coordination_journal": "3e352ce91a80429e3d2fda206e3a09bfed06fbaec260ed0972f5d3a52b1e9af9",
+    "test_context_acceptance": "2a9761f4ba81e53e772ad40a9ab4a96fa6d29263296b16a411a178a7a60a2475",
+    "test_core_atomic_write": "226be26b1fc1d557ffef61771328429bfc7efe0458d229a2ad1368b431291258",
+    "test_inputs": "0a68f6f0c8010fc66d1b73b671ed94ea37b611f4fac9e394afe0b00452012a22",
+    "test_lifecycle_cleanup": "5d2b9631a99d518c857fe1f219329a980162748101b13168d78d2f037c64dd36",
+    "test_monitor": "497d9289046571382f92033f07a0aa1df459f8e8093dbe64bdb4b7e4473528fc",
+    "test_policy": "93dddc6837399f17c762b137a8859e2423d45633a7cbdf29a2f55f42e369f323",
+    "test_role_documents": "a1f6dc5442fc98120a765ae1fea075e73d8b81bbf6a86afced8e7f5da7c869b1",
+    "test_workflow": "30c6a335e1ff503a6ae2efec27bc90fab87367349dd05efe83cab3df4fce5079",
+    "test_watcher_atomic_write": "fed7a7c2a6372aaa7a48b2e535fe493282d8fbe2ad4608631ca4382407403e93",
+    "test_extract_usage": "82e4518c63e5652108ef7cedcd0680ce55cfa484bc4bf9523ea10f6f90e506a8"
+  },
+  "results": [
+    {
+      "modules": [
+        "test_authorization",
+        "test_coordination",
+        "test_coordination_journal",
+        "test_context_acceptance",
+        "test_core_atomic_write",
+        "test_inputs",
+        "test_lifecycle_cleanup",
+        "test_monitor",
+        "test_policy",
+        "test_role_documents",
+        "test_workflow",
+        "test_watcher_atomic_write"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "======================================================================\nFAIL: test_snapshot_refuses_a_known_live_or_unverified_writer (test_coordination.CoordinationTests.test_snapshot_refuses_a_known_live_or_unverified_writer) (observation='running')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<temporary-root>\\skills\\agent-workflow-v1-1\\tests\\test_coordination.py\", line 71, in test_snapshot_refuses_a_known_live_or_unverified_writer\n    with self.assertRaisesRegex(m.Error, 'owned writers still running or unknown'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Error not raised\n\n======================================================================\nFAIL: test_snapshot_refuses_a_known_live_or_unverified_writer (test_coordination.CoordinationTests.test_snapshot_refuses_a_known_live_or_unverified_writer) (observation='missing')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<temporary-root>\\skills\\agent-workflow-v1-1\\tests\\test_coordination.py\", line 71, in test_snapshot_refuses_a_known_live_or_unverified_writer\n    with self.assertRaisesRegex(m.Error, 'owned writers still running or unknown'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Error not raised\n\n======================================================================\nFAIL: test_snapshot_refuses_a_known_live_or_unverified_writer (test_coordination.CoordinationTests.test_snapshot_refuses_a_known_live_or_unverified_writer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<temporary-root>\\skills\\agent-workflow-v1-1\\tests\\test_coordination.py\", line 80, in test_snapshot_refuses_a_known_live_or_unverified_writer\n    with self.assertRaisesRegex(m.Error, 'refresh inventory'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Error not raised\n\n----------------------------------------------------------------------\nRan 184 tests in 43.559s\n\nFAILED (failures=3)\n"
+    },
+    {
+      "modules": [
+        "test_extract_usage"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 61 tests in 1.153s\n\nOK\n"
+    }
+  ]
+}

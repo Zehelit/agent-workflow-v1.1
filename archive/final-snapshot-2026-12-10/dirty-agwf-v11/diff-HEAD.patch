@@ -1,0 +1,945 @@
+diff --git a/README.md b/README.md
+index 408a314..26abf63 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@
+ 
+ AGWF; ana ajanın görevleri bölmesine, gerektiğinde uzman alt ajanlar kullanmasına, dosya sahipliğini izlemesine, sonuçları bağımsız inceletmesine ve kullanım sınırına yaklaşırken doğrulanmış bir kurtarma kaydı hazırlamasına yardımcı olur. Kod geliştirme, araştırma, belge hazırlama ve analiz işlerinde kullanılabilir. Küçük işler ana ajanda kalabilir; her iş için bir takım kurulması gerekmez.
+ 
+-Paket sürümü **1.1**, görünen ad **agent-workflow-v1.1**, teknik skill kimliği ve kurulum klasörü **`agent-workflow-v1-1`**'dir. Skill'i **`$agent-workflow-v1-1`** ile çağırın. Yeni çalışma kayıtları **`.agent-workflow-v1-1/runs/<run-id>`** altında oluşur. Kaynak commit'i, manifest ve harici SHA-256 kaydı kullanılan paketi doğrular. [Sürüm değişiklikleri](CHANGELOG.md).
++Paket sürümü **1.1**, teknik paket kimliği **`agent-workflow-v1-1`**. Koşum bazında sürüm seçimi kuruluysa **`$agent-workflow-current`** ile çağırın. Yeni koşum güncel onaylı paketi seçer, kayıtlı koşum kendi paketini kullanır. Çalışma kayıtları **`.agent-workflow-v1-1/runs/<run-id>`** altında oluşur. Kaynak, manifest ve harici SHA-256 kaydı kullanılan paketi doğrular. [Sürüm değişiklikleri](CHANGELOG.md).
+ 
+ ## Ne sağlar?
+ 
+@@ -134,7 +134,7 @@ python -X utf8 -B $entry --manifest $manifest --manifest-sha256 $pin --version 1
+ if ($LASTEXITCODE -ne 0) { throw 'Kurulum doğrulanmadı' }
+ ```
+ 
+-`activated:false`, dosyaların kurulduğunu belirtir; goal veya worker başlamış olmaz. Kullanıcı klasörüne kurulum tek projeye bağlı değildir. Codex skill seçicisinde **agent-workflow-v1.1** görünen adı veya **`$agent-workflow-v1-1`** teknik adıyla seçin; mevcut sohbetin skill kataloğunun yenilenmesi gerekebilir. Kurulum istemciyi yeniden başlatmaz ve model ayarlarını değiştirmez.
++`activated:false`, dosyaların kurulduğunu belirtir; goal veya worker başlamış olmaz. Kullanıcı klasörüne kurulum tek projeye bağlı değildir. Sürüm seçici kuruluysa Codex’te **`$agent-workflow-current`**, yalnız doğrudan paket kurulumu yapıldıysa **`$agent-workflow-v1-1`** kullanılır. Mevcut sohbetin skill kataloğunun yenilenmesi gerekebilir. Kurulum istemciyi yeniden başlatmaz ve model ayarlarını değiştirmez.
+ 
+ Kurulan girişi ayrı bir kontrol projesinde doğrulayın:
+ 
+@@ -159,7 +159,7 @@ Bu pasif kontrol canlı goal, Remote veya alt ajan kabul testi değildir. Linux/
+ 1. Kullanıcı skill klasörü veya ayrı deneme klasörü olarak kapsamı belirle. Mevcut kurulum ve sahipli worker'ları envanterle; başka sohbetlerin işini kesme.
+ 2. Kaynak commit'ini ve Python sürümünü doğrula; aşağıdaki testleri çalıştır. Goal, model/effort ayarı veya ikinci Codex sunucusu oluşturma.
+ 3. Yeni dizine deterministik build üret. Receipt pin'ini paket dışında sakla; değişen manifest için yeni SHA hesaplamayı onay sayma.
+-4. Sabitlenmiş `candidate.py ... install` kullan. Güncellemede eski sahipli worker çıkışını önce doğrula; immutable eski run bağını yeniden yazma.
++4. Koşum bazında geçiş için açık `$agent-workflow-current` seçicisini kullan. Onaylı adayı `route.py publish` ile yeni bir paket dizinine kur. Mevcut koşumlar kayıtlı konum ve özetle çalışmayı sürdürür, yeni koşumlar güncel paketi seçer. Yerinde `candidate.py ... install --update` çağrısını ancak o konuma bağlı koşum kalmadığında kullan. [Sürüm yönlendirme ve yayımlama](skills/agent-workflow-current/references/releases.md)
+ 5. Kurulu manifest/payload hash'lerini build ile karşılaştır. Kurulu girişten ayrı pasif projede `workflow validate` çalıştır; normal kullanıcı erişimini denetle.
+ 6. Kurulum ve çalıştırmayı ayrı raporla. Kullanıcının açık çağrısında gerçek goal/kapsam ve taze usage receipt'iyle startup yap; sağlıklı worker ve gerekiyorsa aktif workflow ile doğrula. Goal oluşturma yasaksa manuel izleme yolunu kullan.
+ 
+diff --git a/skills/agent-workflow-v1-1/SKILL.md b/skills/agent-workflow-v1-1/SKILL.md
+index fad30ea..9223421 100644
+--- a/skills/agent-workflow-v1-1/SKILL.md
++++ b/skills/agent-workflow-v1-1/SKILL.md
+@@ -5,7 +5,7 @@ description: Coordinate substantial project work across coding, research, writin
+ 
+ # agent-workflow-v1.1
+ 
+-Use only when the user explicitly selects agent-workflow-v1.1 for this run; implicit invocation is disabled. A current explicit invocation instructs the main agent to start AGWF in the same turn for the user's authorized scope, including preparation and small tasks. It re-enables that scoped run after an earlier disablement; historical selection or another session does not. Discussion, quotation, inspection or maintenance of this skill is not a request to resume stopped project work. The main chat is the main coordinator: it owns delivery, state writes and all real agent dispatches. Its model and effort are selected by the user in the client; this skill assigns neither. Keep small tasks on the main agent after startup; a team is optional, startup and monitoring are not.
++Use only when the user explicitly selects this release or invokes `$agent-workflow-current` and its verified router selects this release for the requested run. The selector invocation is an explicit selection for that release and scope; do not request a second skill invocation. A current explicit invocation instructs the main agent to start AGWF in the same turn within the user's authorized scope, including preparation and small tasks. It re-enables that scoped run after an earlier disablement; historical selection or another session does not. Discussion, quotation, inspection or maintenance of this skill is not a request to resume stopped project work. The main chat is the main coordinator: it owns delivery, state writes and all real agent dispatches. Its model and effort are selected by the user in the client; this skill assigns neither. Keep small tasks on the main agent after startup; a team is optional, startup and monitoring are not.
+ 
+ ## Required startup on explicit invocation
+ 
+@@ -27,11 +27,13 @@ Role memory is persistent reference material, not permission or a replacement fo
+ 
+ ## Integrated limit watcher
+ 
++For native-bound goals, follow [the goal-card and quota-reset procedures](references/operations.md#continue-once-from-the-codex-goal-card). Accept a verified current host continuation event without asking the user to type it again. After a quota stop, preserve the existing goal authorization and use the guarded resource-wait procedure, including a same-thread wake check when supported and requested. A later user stop overrides that check.
++
+ An authorized `workflow activate` or `bind-active-goal` through the pinned candidate starts the integrated model-free watcher automatically. Before activation, obtain a real `mcp__codex_app__get_usage_limits` receipt from the existing Codex connection and supply it with `--usage-input`; follow the [native usage contract](references/native-usage.md). The watcher never starts a Codex app-server, chooses a CLI from PATH or connects to another transport. The candidate verifies a healthy, fresh sample before committing active workflow state; missing or expired receipts refuse activation. `resume` requires the same fresh receipt plus a new epoch. For a recorded `usage_receipt_expired` halt, use the telemetry recovery path below; other stops require direct user continuation or the accepted native-goal transition.
+ 
+ The main coordinator refreshes the native receipt by the adaptive 300/120/60/30-second deadline during authorized work. The background Python worker validates supplied readings and fails closed when fresh data is absent; it cannot call the host tool itself. Re-reading a file never refreshes its observation time. Active commands renew the 600-second lease; unhealthy monitoring blocks new work while recovery remains available. `complete` and `halt` stop the owned worker and verify exit. Heartbeats check run/epoch ownership without hashing the package; full dependency checks occur at command and measurement boundaries. Use `workflow status` at work boundaries; a quiet chat does not renew data or lease. Explicit selection requires the main agent to execute and verify startup; the client has no automatic process-launch hook. Manual `watcher start/ingest/status/renew/stop` follow the same receipt and authorization contract.
+ 
+-At 25% remaining, prepare a verified checkpoint of completed work; at 20% or an early recovery signal, stop new work, obtain short acknowledgements from active writers, verify required files and stop only owned workers. Missing usage is unknown: retry once, then save and stop. `SAVE_AND_STOP` requires immediate action by the main coordinator without waiting for an agent. A stale measurement is a technical interruption, not proof of exhausted quota or revoked user permission. After saving and halting, a recorded `usage_receipt_expired` may recover under the existing authorized, active native goal using `resume` with `usage_recovery: true`, a fresh actual usage receipt, fresh same-goal observation/inventory, unchanged verified checkpoint and stopped owned workers. The candidate records the actual watcher cause during `halt`; it refuses quota/early-reserve/other failures, explicit user stops and inactive goals on this path. Do this recovery when evidence is available; do not demand another typed continuation solely because telemetry expired or a paused state was not observed. Do not mark the native goal `blocked` solely for telemetry expiry; follow the native goal tool's blocked criteria. This restores monitoring and the helper, not the native goal's status, and creates no invented user quote or UI event. Other stops retain their continuation requirements; never redeem a reset or change native goal status automatically. A weekly-window exception requires the user's actual quote and bounded expiry; measurements still retain both windows. Only ambiguous recovery decisions may use the integrated `limit_watcher` role, exactly `gpt-6.1-terra`/`medium`; if unavailable, report the gap. See [operations](references/operations.md) and [watcher role](private/limit-watcher/limit_watcher.md).
++At 25% remaining, prepare a verified checkpoint. At 20% or an early reserve signal, stop new work immediately, verify the checkpoint and stop owned workers. For unknown usage, retry once, then save and stop. The candidate records the actual watcher cause at `halt`. Use `usage_recovery: true` for recorded expired telemetry and `resource_recovery: true` for a recorded quota wait after renewal. Both use a fresh matching active goal, current native usage and inventory, a verified checkpoint and confirmed worker exit. Scope, explicit user stops and current native goal state govern recovery. Restore only the helper and monitoring. Never redeem a reset or change the native goal stage as part of recovery. Weekly exceptions retain their exact quote and bounded expiry. Only ambiguous recovery decisions may use the integrated `limit_watcher` role, exactly `gpt-6.1-terra`/`medium`. See [operations](references/operations.md) and [watcher role](private/limit-watcher/limit_watcher.md).
+ 
+ Use the [selective context and acceptance contract](references/context.md) for bounded current-state handoffs. Keep original authority timestamps, pinned evidence references and reviewer counterevidence. Renderings never authorize dispatch or promise cache benefits. Native execution completion and independent artifact acceptance are distinct versioned observations; run the model-free producer gate before consequential independent review.
+ 
+diff --git a/skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py b/skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py
+index 61ee0fa..96060d5 100644
+--- a/skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py
++++ b/skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py
+@@ -336,8 +336,8 @@ def validate_usage_time(observed_at, now):
+             'native usage receipt is missing, future or stale', 'usage_receipt_expired')
+ 
+ 
+-def publish_usage(base, control, document, now=None):
+-    """Publish only approved fields from a coordinator-supplied native tool receipt."""
++def normalize_usage(control, document, now=None):
++    """Validate and normalize a coordinator-supplied native tool receipt."""
+     now = time.time() if now is None else now
+     validate_control(control)
+     require(type(document) is dict and set(document) == {'source', 'sourceId', 'observedAt', 'result'},
+@@ -368,9 +368,13 @@ def publish_usage(base, control, document, now=None):
+         require(type(duration) is int and duration not in windows, 'invalid usage duration', 'usage_receipt_invalid')
+         windows[duration] = window
+     windows = validate_windows(windows)
+-    value = {'schemaVersion': SCHEMA_VERSION, 'runId': control['runId'], 'epoch': control['epoch'],
++    return {'schemaVersion': SCHEMA_VERSION, 'runId': control['runId'], 'epoch': control['epoch'],
+              'source': USAGE_SOURCE, 'sourceId': source_id, 'observedAt': document['observedAt'],
+              'windows': {str(key): window for key, window in windows.items()}}
++
++
++def publish_usage(base, control, document, now=None):
++    value = normalize_usage(control, document, now)
+     path = base / 'usage-source.json'
+     if path.exists():
+         previous = read(path)
+@@ -379,7 +383,7 @@ def publish_usage(base, control, document, now=None):
+         if previous.get('runId') == control['runId']:
+             if previous == value:
+                 return value
+-            require(previous.get('sourceId') != source_id and number(previous.get('observedAt')) and
++            require(previous.get('sourceId') != value['sourceId'] and number(previous.get('observedAt')) and
+                     value['observedAt'] > previous['observedAt'],
+                     'native usage replay or rollback refused', 'usage_receipt_replay')
+     write(path, value)
+@@ -465,7 +469,8 @@ def validate_control(control):
+                 'invalid native transition record')
+     if 'usageRecovery' in control:
+         recovery = control['usageRecovery']
+-        require(type(recovery) is dict and set(recovery) == {'observedAt', 'sourceId'}
++        require(type(recovery) is dict and set(recovery) in ({'observedAt', 'sourceId'}, {'observedAt', 'sourceId', 'resource'})
++                and ('resource' not in recovery or recovery['resource'] is True)
+                 and number(recovery['observedAt']) and recovery['observedAt'] >= 0
+                 and type(recovery['sourceId']) is str and bool(recovery['sourceId'].strip()),
+                 'invalid telemetry recovery record')
+@@ -603,9 +608,33 @@ def expired_telemetry(result):
+             and result.get('diagnosticCode') == 'usage_receipt_expired')
+ 
+ 
++def resource_wait_windows(saved):
++    """Identify the enforced windows that actually triggered the persisted stop."""
++    if saved.get('action') != 'SAVE_AND_STOP' or saved.get('exitReason') not in {'early_reserve', 'usage_threshold'}:
++        return {}
++    chosen = saved.get('policy', {}).get('decisionWindows')
++    if chosen not in ([300], [300, 10080]):
++        return {}
++    blocked = {}
++    for duration in chosen:
++        key = str(duration)
++        window = saved.get('windows', {}).get(key, {})
++        used, reset = window.get('usedPercent'), window.get('resetsAt')
++        rate = saved.get('rates', {}).get(key, 0)
++        if not (number(used) and 0 <= used <= 100 and number(reset) and reset > saved['at']
++                and number(rate) and rate >= 0):
++            return {}
++        if used >= 80 or (rate > 0 and (80 - used) / rate <= 120):
++            blocked[key] = reset
++    return blocked
++
++
+ def recovery_time(control, saved):
+     if 'usageRecovery' in control:
+-        require(expired_telemetry(saved), 'telemetry recovery cannot clear a quota or other SAVE')
++        if control['usageRecovery'].get('resource'):
++            require(resource_wait_windows(saved), 'resource recovery requires an owned quota SAVE')
++        else:
++            require(expired_telemetry(saved), 'telemetry recovery cannot clear a quota or other SAVE')
+         return control['usageRecovery']['observedAt']
+     return (control.get('continuedAt') if control.get('continuationQuote') else
+             control.get('nativeTransition', {}).get('updatedAt'))
+@@ -865,6 +894,7 @@ def claim_start(base):
+ def configure(base, args, now):
+     existing = load_control(base) if (base / 'control.json').exists() else None
+     saved = latched_result(base, existing)
++    resource = getattr(args, 'resource_recovery', False)
+     if args.new_epoch:
+         native = args.native_transition_at is not None or args.native_receipt is not None
+         recovery_at = getattr(args, 'usage_recovery_at', None)
+@@ -876,8 +906,9 @@ def configure(base, args, now):
+             require(number(args.native_transition_at) and args.native_receipt and args.native_receipt.strip()
+                     and args.native_transition_at <= now, 'complete, past native transition required')
+         if telemetry:
+-            require(saved is not None and expired_telemetry(saved) and existing is not None
+-                    and args.run_id == existing['runId'], 'same-run expired telemetry required')
++            recoverable = saved is not None and (resource_wait_windows(saved) if resource else expired_telemetry(saved))
++            require(recoverable and existing is not None and args.run_id == existing['runId'],
++                    'same-run quota stop required' if resource else 'same-run expired telemetry required')
+             require(number(recovery_at) and recovery_at <= now and recovery_receipt
+                     and recovery_receipt.strip(), 'complete, past telemetry recovery observation required')
+         require(marker_state(base)['identityState'] not in ('matched', 'unknown'),
+@@ -889,6 +920,8 @@ def configure(base, args, now):
+             control['usageAfter'] = saved['at']
+         if telemetry:
+             control['usageRecovery'] = {'observedAt': recovery_at, 'sourceId': recovery_receipt}
++            if resource:
++                control['usageRecovery']['resource'] = True
+             # A technical refresh must not silently change an authorized window policy.
+             control['policyException'] = existing.get('policyException')
+         elif native:
+@@ -897,6 +930,7 @@ def configure(base, args, now):
+         else:
+             control.update({'continuationQuote': args.continuation_quote, 'continuedAt': now})
+     else:
++        require(not resource, 'resource recovery requires a new epoch')
+         require(not (args.continuation_quote or args.native_transition_at is not None or args.native_receipt
+                      or getattr(args, 'usage_recovery_at', None) is not None
+                      or getattr(args, 'usage_recovery_receipt', None)),
+@@ -919,11 +953,22 @@ def configure(base, args, now):
+         require(args.exception_expires_at is None, 'exception expiry requires user quote')
+     control['active'], control['expiresAt'] = True, now + LEASE_SECONDS
+     validate_control(control)
++    if resource:
++        require(telemetry and args.usage_input, 'resource recovery requires fresh native usage evidence')
++        path = Path(args.usage_input)
++        require(path.is_file() and path.stat().st_size <= 1024 * 1024, 'bounded native usage input required')
++        fresh = normalize_usage(control, read(path), now)
++        require(all(fresh['observedAt'] >= reset and fresh['windows'][key]['resetsAt'] > reset
++                    for key, reset in resource_wait_windows(saved).items()),
++                'blocking Codex usage window has not reset')
++        reading = UsageReading({int(key): window for key, window in fresh['windows'].items()}, fresh['observedAt'])
++        decision = sample(control=control, measurer=lambda: reading, now=now, schedule=workflow_schedule())
++        require(decision['action'] != 'SAVE_AND_STOP', 'reset observed but usage still requires SAVE_AND_STOP')
+     write(base / 'control.json', control)
+     return control, None
+ 
+ 
+-def main(argv=None, runtime=None):
++def main(argv=None, runtime=None, *, resource_recovery=False):
+     global _runtime
+     _runtime = runtime
+     if runtime is None and (Path(__file__).resolve().parents[3] / 'candidate-profile.json').exists():
+@@ -948,6 +993,7 @@ def main(argv=None, runtime=None):
+     parser.add_argument('--worker-epoch', help=argparse.SUPPRESS)
+     parser.add_argument('--worker-token', help=argparse.SUPPRESS)
+     args = parser.parse_args(argv)
++    args.resource_recovery = resource_recovery
+     if runtime is not None and args.command in ('start', 'renew', 'once', 'ingest'):
+         require(args.run_id is None, 'candidate owns run ID')
+         args.run_id = runtime.args.run_id
+diff --git a/skills/agent-workflow-v1-1/references/coexistence.md b/skills/agent-workflow-v1-1/references/coexistence.md
+index 4371916..2a2a1a6 100644
+--- a/skills/agent-workflow-v1-1/references/coexistence.md
++++ b/skills/agent-workflow-v1-1/references/coexistence.md
+@@ -2,6 +2,8 @@
+ 
+ Technical identity: `agent-workflow-v1-1`; visible name: `agent-workflow-v1.1`; implicit invocation: false. Only explicit selection adopts this candidate. Main-client model selection remains the user's; workflow roles permit only `gpt-6.1-sol`, `gpt-6-astra`, or `gpt-6.1-terra`, with reasoning at least `medium`. The private watcher is pinned to Terra/medium. No fallback is permitted.
+ 
++For parallel release lifetimes, use the separate `$agent-workflow-current` selector and its release store. It publishes approved packages into new manifest-addressed directories and changes only the pointer for future runs. Starting a run records the exact mapping as before. Continuing a run reads that mapping and uses the original package, with the original receipt. Keep every package used by a live or recoverable run. Use the in-place installer only where that path has no remaining run dependency.
++
+ Current explicit selection requires the main agent to start and verify the selected scoped run in the same turn. It is sufficient to re-enable that run after an earlier disablement; old selections and package maintenance are not. When full activation evidence is absent or native goal creation is forbidden, use the manual watcher startup described in [operations](operations.md). Do not proceed with substantive work before verified startup or silently replace it with unmonitored direct work. Later stop instructions still take precedence.
+ 
+ Build with Python 3.11+ and the standard library:
+diff --git a/skills/agent-workflow-v1-1/references/commands.md b/skills/agent-workflow-v1-1/references/commands.md
+index 159e481..b1dde6a 100644
+--- a/skills/agent-workflow-v1-1/references/commands.md
++++ b/skills/agent-workflow-v1-1/references/commands.md
+@@ -80,7 +80,7 @@ Required/optional lists are exhaustive. Where no optional field is listed, the p
+ | `snapshot` | `writers_quiescent`: bool; `next_action`: text | `files`: strings, []; requires true |
+ | `restore` | `destination`: text | Must be a new destination outside project |
+ | `halt` | `inventory`: inventory; `observed_at`: timestamp; `owned_processes_stopped`: bool; `stop_evidence`: text | `degraded`: bool, false; `reason`, `next_action`: text, both required when degraded is true; process flag requires true |
+-| `resume` | `authorization`: authorization; `interpretation`: string; `source_message`: source; `app_goal_observation`: app_goal | None; matching post-halt continuation, fresh usage/inventory and current verified checkpoint required |
++| `resume` | `app_goal_observation`: app_goal | Choose one: `authorization` + `interpretation` + `source_message`; `native_ui_resume: true` with a stored inactive observation or `native_resume_event`; `usage_recovery: true` for expired telemetry; `resource_recovery: true` for a native-bound quota wait. Fresh usage/inventory and current verified checkpoint required. |
+ | `compact` | None | None; accepted/rejected terminal tasks, no active children and current verified checkpoint required |
+ | `complete` | None | None; compact's guards plus active run required |
+ | `status` | None | None; existing activated state required |
+diff --git a/skills/agent-workflow-v1-1/references/operations.md b/skills/agent-workflow-v1-1/references/operations.md
+index 5fc6d4c..2001217 100644
+--- a/skills/agent-workflow-v1-1/references/operations.md
++++ b/skills/agent-workflow-v1-1/references/operations.md
+@@ -22,6 +22,8 @@ Limit-watcher uses exactly `gpt-6.1-terra`/`medium`. No role has a fallback mode
+ 
+ ## Recovery and stop
+ 
++Use `stop_report` from `workflow stop`, `halt` or `status` when explaining a stop to the user. In one short message state the `reason` (what currently holds the run), the `trigger` if different, `checkpoint.status` and the saved `checkpoint.next_action`. State the `next_check.kind` and render `next_check.not_before` in the user's timezone when provided. A time is the earliest useful check, so report a scheduled follow-up only if you have an actual scheduling receipt. For a checkpoint failure include the exact error and the repair step. A user stop has no automatic recheck. Watcher-only `status` and `stop` may return the same structure with `checkpoint.status: not_managed`. Never describe a package or quota hold as a user stop.
++
+ ### Initial activation retry (v1.1)
+ 
+ The candidate writes `activation-attempt.json` before initial activation and marks it committed only after healthy watcher startup and core commit. A failure response may include `startup_retry.attempt_sha256`; preserve this failure receipt outside the mutable run directory. Repeat the same `activate` or `bind-active-goal` with a fresh real usage input, fresh same-goal observation, original authority and `--startup-attempt-sha256 PRESERVED_FAILURE_PIN`. Do not recompute an edited journal's hash as approval.
+@@ -30,7 +32,8 @@ The candidate writes `activation-attempt.json` before initial activation and mar
+ |---|---|
+ | Recorded first-start expired telemetry, unchanged identity/state, verified absent worker | Same initial command with external failure pin and fresh post-failure observation/receipt |
+ | Existing halted workflow, recorded expired telemetry | Existing checked `resume` with `usage_recovery: true`; all post-halt checks apply |
+-| Quota, early reserve, explicit user stop, another failure, changed/unfinished journal, unknown worker | No technical bypass; preserve evidence and satisfy the applicable continuation/reconciliation rules |
++| Recorded quota or early reserve stop in a native-goal-bound workflow | Verified resource wait and same-goal `resume` with `resource_recovery: true` after a fresh quota reset |
++| Explicit user stop, another failure, changed/unfinished journal, unknown worker | Preserve evidence and satisfy the applicable continuation/reconciliation rules |
+ 
+ Lifecycle launch/commit/rollback and stop/authority transitions share an owned candidate lock. Do not delete an unexplained `lifecycle.lock`; inspect its actual owner and the incomplete operation. This is not an atomic transaction with native Codex tools. Coordination batches remain sequential, journaled and non-atomic.
+ 
+@@ -46,6 +49,18 @@ Supply `native_binding` with `binding_id`, goal/thread/run IDs, an objective sco
+ 
+ The distinct native record and replay history persist across subsequent human resume/activation. Every `app-goal` refresh while the current basis is native must include the original creation and exact objective as well as goal/thread identity. Fresh usage, inventory, capacity, uncertainty and assignment checks remain required. A helper stop/halt remains in effect even if the native goal is still active. Stop, snapshot, halt and verified recovery work normally; `resume` for non-telemetry stops requires either the existing post-halt direct `explicit_goal_continuation` or `native_ui_resume: true` after a post-halt `app-goal` observation of `paused`/`blocked`, followed by a fresh same-goal `active` `get_goal` receipt with Unix `updated_at` strictly later than stop and halt. Same-second ambiguity fails closed. Both paths require checkpoint, usage and inventory checks; native receipts have unknown actor provenance and are single-use.
+ 
++### Continue once from the Codex goal card
++
++When the current turn actually contains the host's user goal activation event, obtain fresh `get_goal` evidence and use `native_ui_resume: true` plus `native_resume_event`. The event projection contains `source_kind: user_goal`, `source_id` identifying the actual host event capture, `goal_id`, `thread_id`, `goal_created_at`, and `updated_at` from the matching goal activation. Use a distinct `get_goal` observation source ID. The host event and observation must refer to the same activation after halt; the capture is single-use. This path replaces the prior inactive read for this transition. Use the existing inactive-then-active path if only the two genuine status observations exist. An automatic goal turn, a later plain `active` status, quoted text, or a new time copied onto old evidence cannot stand in for a host user event. The helper checks the projection and chronology; the main agent checks live provenance. Never ask for a typed repeat when either verified UI path is available. Preserve the direct-message path for callers who choose it.
++
++### Resume a native-bound goal after a usage reset
++
++When the watcher latches `early_reserve` or `usage_threshold`, stop new work, verify the checkpoint, and use the existing direct `halt` path. A verified halted run with an active native goal and a matching owned watcher latch returns `resource_wait` from `halt` or `status`. It includes the goal/thread, stop epoch, blocking windows and the earliest useful `check_after` (all triggering windows must have renewed). Preserve this result. Keep the native goal active while it is waiting for resources. Do not turn a recorded, scheduled quota wait into a request for new authorization.
++
++On a host offering same-thread Codex Heartbeat, at the user's request to continue automatically, register one follow-up check for that native goal at or after `check_after`, using the supported automation tool. Bind the prompt to the goal identity, exact run, pinned manifest and stopped epoch. A recurring Heartbeat is only suitable if its first check can be scheduled at or after the estimate and the automation can be retired on resolution. Record the actual scheduling receipt. Reuse an existing check for the same stop. If the host cannot schedule or confirm the check, report that the next authorized turn can recover; make no claim about unattended wake-up. The watcher is stopped while waiting. Do not start a separate Codex server or continuously poll for a reset.
++
++The follow-up first rereads the actual goal and the pinned helper `status`. If the goal is paused, complete, cancelled, replaced, or scope/stop epoch has changed, retire the scheduled check and preserve the saved run. Otherwise obtain a fresh native usage reading and inventory. Record `workflow usage` from that exact same reading, and `inventory`, then run `workflow resume --input RECOVERY.json --usage-input USAGE.json` with `resource_recovery: true` and the fresh matching active `app_goal_observation`. Every blocking window needs a later reset according to the fresh reading, and the current policy must allow work. The candidate verifies the original usage latch, current checkpoint, remaining authorizations, worker exit and the healthy new epoch. On success, retire the scheduled check and continue the existing next action. If quota still blocks work, use the new observed window times to defer the check. Report integrity or ownership failures by their actual cause, without a blind retry. The existing manual watcher-only path continues to accept the verified native transition; unattended resource resume requires the native-bound workflow because a watcher-only run does not own the goal and checkpoint.
++
+ ### Expired telemetry recovery under existing authority
+ 
+ `usage_receipt_expired` means the main agent missed the adaptive receipt deadline. It does not establish exhausted quota. Stop substantive work, save, and halt; the pinned candidate captures the actual same-run/epoch watcher failure during `halt`. Do not supply `usage_failure` yourself to the candidate. Recovery-only coordination batches may stop/snapshot; lifecycle `halt` and `resume` remain direct candidate commands.
+@@ -103,7 +118,7 @@ Source kinds are `user_message` or `user_goal_continuation`. IDs and quote must
+ | `independent_report_request` | Only a separate scope with `kind: report` and its exact report objective | Reject resume and activation over existing halted run | Separate report run only; old work stays halted |
+ | `explicit_stop` | Reject | Record with `observe-authorization` for matching identity/scope | Freeze new task/prepare immediately |
+ 
+-`observe-authorization` records future intent, policy changes, separate report requests and scoped stop events without activating/resuming the objective. It does not modify the current authorization. A report for a halted objective runs in a separate helper project/state; it cannot overwrite the halted run to gain access to its tasks. `app-goal` records a fresh observation separately; paused/blocked/stopped/complete observations freeze an active helper. A later active observation alone does not prove a user resume; native UI resume needs a post-halt inactive observation first. For a recorded expired-telemetry halt, use `usage_recovery` under the existing authority instead. `status` returns helper `status` and `app_goal_observation` separately. Dispatch prompts carry authorized scope and goal/thread/run identity.
++`observe-authorization` records future intent, policy changes, separate report requests and scoped stop events without activating/resuming the objective. It does not modify the current authorization. A report for a halted objective runs in a separate helper project/state; it cannot overwrite the halted run to gain access to its tasks. `app-goal` records a fresh observation separately; paused/blocked/stopped/complete observations freeze an active helper. A later active observation alone does not prove a user resume; native UI resume accepts the current host event or the checked inactive-to-active pair above. `status` returns helper `status` and `app_goal_observation` separately. Dispatch prompts carry authorized scope and goal/thread/run identity.
+ 
+ For the direct user-message resume path, supply a new `explicit_goal_continuation` event observed strictly after stop and halt, matching all stored identities and the exact scope. First read actual usage and actual child inventory after halt. Usage must be fresh, above threshold and within its adaptive deadline; inventory must be fresh and contain no live/unknown owned children. Revalidate checkpoint restore and current-file hashes. Observe the matching app goal active after halt and no earlier than continuation. Degraded recovery requires checkpoint repair. Successful resume rejects old unfinished tasks and permits fresh assignment; it never implicitly restarts a child. Missing, stale, reused, malformed or noncontinuation authorization rejects the command without changing state bytes.
+ 
+diff --git a/skills/agent-workflow-v1-1/scripts/candidate.py b/skills/agent-workflow-v1-1/scripts/candidate.py
+index c90bcb3..ebee934 100644
+--- a/skills/agent-workflow-v1-1/scripts/candidate.py
++++ b/skills/agent-workflow-v1-1/scripts/candidate.py
+@@ -240,7 +240,7 @@ def stage_install(runtime, destination, update=False):
+     return dict(installed=str(dest), changed=True, activated=False)
+ 
+ 
+-def watcher_command(runtime, command, *options):
++def watcher_command(runtime, command, *options, resource_recovery=False):
+     """Call the pinned private sampler without mixing its JSON with workflow output."""
+     runtime.bind()
+     base = runtime.base / 'watcher'
+@@ -254,7 +254,8 @@ def watcher_command(runtime, command, *options):
+     monitor = load_module('candidate_monitor', runtime.paths['private/limit-watcher/scripts/monitor.py'])
+     output = io.StringIO()
+     with contextlib.redirect_stdout(output):
+-        code = monitor.main([command, *options, '--state-dir', str(base)], runtime=runtime)
++        code = monitor.main([command, *options, '--state-dir', str(base)], runtime=runtime,
++                            resource_recovery=resource_recovery)
+     result = json.loads(output.getvalue())
+     require(code == 0, 'integrated watcher ' + command + ' failed: ' +
+             str(result.get('reason') or result.get('errorType') or 'unknown'))
+@@ -264,8 +265,9 @@ def watcher_command(runtime, command, *options):
+ def watcher_ready(runtime, command, payload, usage_input=None, startup_options=()):
+     expected_at = runtime.core.read_json(Path(usage_input))['observedAt'] if usage_input else None
+     options = startup_options
++    resource = command == 'resume' and payload.get('resource_recovery') is True
+     if command == 'resume':
+-        if payload.get('usage_recovery') is True:
++        if payload.get('usage_recovery') is True or resource:
+             observation = payload['app_goal_observation']
+             options = ('--new-epoch', '--usage-recovery-at', str(observation['observed_at']),
+                        '--usage-recovery-receipt', observation['source_id'])
+@@ -277,7 +279,10 @@ def watcher_ready(runtime, command, payload, usage_input=None, startup_options=(
+             options = ('--new-epoch', '--continuation-quote', payload['authorization']['exact_quote'])
+     if usage_input:
+         options += ('--usage-input', str(usage_input))
+-    watcher_command(runtime, 'start', *options)
++    if resource:
++        watcher_command(runtime, 'start', *options, resource_recovery=True)
++    else:
++        watcher_command(runtime, 'start', *options)
+     deadline = time.monotonic() + 45
+     while True:
+         sample = watcher_command(runtime, 'status')
+@@ -383,6 +388,78 @@ def telemetry_failure(runtime):
+     return None
+ 
+ 
++def resource_wait(runtime, sample):
++    monitor = load_module('candidate_resource_wait', runtime.paths['private/limit-watcher/scripts/monitor.py'])
++    windows = monitor.resource_wait_windows(sample)
++    if not windows:
++        return None
++    control = read(runtime.base / 'watcher/control.json')
++    policy = sample['policy']
++    require(policy['epoch'] == control['epoch'] and policy['runId'] == runtime.args.run_id,
++            'resource stop ownership mismatch')
++    failure = dict(at=sample['at'], run_id=runtime.args.run_id, epoch=control['epoch'],
++                   diagnostic_code='rate_limit_wait', exit_reason=sample['exitReason'])
++    return dict(failure=failure, check_after=max(windows.values()), blocking_windows=windows)
++
++
++def stop_report(w, engine, state, sample, wait=None, *, verify_checkpoint=False):
++    failure = state.get('usage_failure', {})
++    goal_status = state.get('app_goal_observation', {}).get('status')
++    watcher = (sample or {}).get('health', {})
++    exit_reason = failure.get('exit_reason') or (sample or {}).get('exitReason') or watcher.get('exitReason')
++    diagnostic = failure.get('diagnostic_code') or (sample or {}).get('diagnosticCode')
++    if w.user_stop_pending(state):
++        trigger = 'user_stop'
++    elif goal_status in {'paused', 'stopped', 'complete'}:
++        trigger = 'goal_' + goal_status
++    elif exit_reason in {'early_reserve', 'usage_threshold'}:
++        trigger = 'quota_wait'
++    elif diagnostic == 'usage_receipt_expired':
++        trigger = 'usage_receipt_expired'
++    elif exit_reason in {'worker_error', 'measurement_failure', 'lease_expired'}:
++        trigger = exit_reason
++    elif goal_status == 'blocked':
++        trigger = 'goal_blocked'
++    else:
++        trigger = 'workflow_stop'
++
++    pointer = state.get('checkpoint') or {}
++    checkpoint = dict(id=pointer.get('id'), status='recorded' if pointer.get('verified') else 'missing',
++                      next_action=state.get('next_action'), error=state.get('recovery_error'))
++    if checkpoint['error']:
++        checkpoint['status'] = 'unverified'
++    elif verify_checkpoint:
++        try:
++            engine.verify_checkpoint(state, current=True)
++            checkpoint['status'] = 'verified'
++        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
++            checkpoint.update(status='unverified', error=str(error))
++
++    at = None
++    if checkpoint['status'] == 'unverified':
++        reason, next_check = 'checkpoint_unverified', 'repair_checkpoint'
++    elif watcher.get('identityState') in {'matched', 'unknown'}:
++        reason, next_check = 'worker_exit_unverified', 'verify_worker_exit'
++    elif state['status'] == 'stopping':
++        reason, next_check = trigger, 'finish_checkpoint_and_halt'
++    elif trigger == 'quota_wait':
++        reason = trigger
++        next_check = 'activate_goal_after_reset' if goal_status == 'blocked' else 'refresh_usage_after_reset'
++        at = (wait or {}).get('check_after')
++    elif trigger == 'usage_receipt_expired':
++        reason, next_check = trigger, 'refresh_usage'
++    elif trigger == 'goal_complete':
++        reason, next_check = trigger, 'none'
++    elif trigger == 'user_stop' or trigger in {'goal_paused', 'goal_blocked', 'goal_stopped'}:
++        reason, next_check = trigger, 'observe_goal_authorization'
++    else:
++        reason, next_check = trigger, 'inspect_stop_cause'
++    return dict(reason=reason, trigger=trigger, goal_status=goal_status, watcher_exit_reason=exit_reason,
++                diagnostic_code=diagnostic,
++                stopped_at=state.get('stopped_at'), checkpoint=checkpoint,
++                next_check=dict(kind=next_check, not_before=at))
++
++
+ def restore_failed_telemetry_start(runtime, engine, before):
+     # A malformed receipt/failed startup must not consume the recovery basis.
+     # A new SAVE (especially a real quota observation) always takes precedence.
+@@ -495,6 +572,9 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
+             require('usage_failure' not in payload, 'watcher stop cause is supplied by candidate only')
+             failure = telemetry_failure(runtime)
+             current = read(engine.path)
++            if failure is None and 'native_binding' in current:
++                wait = resource_wait(runtime, watcher_command(runtime, 'status'))
++                failure = wait['failure'] if wait else None
+             if failure is not None and failure['at'] <= current.get('stopped_at', -1):
+                 payload['usage_failure'] = failure
+         if command not in ACTIVATION_COMMANDS:
+@@ -502,11 +582,36 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
+             if usage_input:
+                 watcher_command(runtime, 'ingest', '--usage-input', usage_input)
+             sample = renew_for_work(runtime, command) if active_state(engine) else None
+-            result = engine.execute(command, payload)
+-            if command in TERMINAL_COMMANDS and result.get('status') in {'halted', 'complete'}:
+-                sample = watcher_stop_verified(runtime)
++            try:
++                result = engine.execute(command, payload)
++                if command in TERMINAL_COMMANDS and result.get('status') in {'halted', 'complete'}:
++                    sample = watcher_stop_verified(runtime)
++            except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
++                if command == 'halt' and engine.path.exists():
++                    current = w.read_json(engine.path)
++                    if current.get('status') in {'stopping', 'halted'}:
++                        if sample is None and (runtime.base / 'watcher/control.json').is_file():
++                            try:
++                                sample = watcher_command(runtime, 'status')
++                            except (OSError, ValueError, RuntimeError, KeyError, TypeError):
++                                sample = {'health': {'identityState': 'unknown'}}
++                        error.stop_report = stop_report(w, engine, current, sample, verify_checkpoint=True)
++                raise
+             if sample is not None and command in {'status', 'complete', 'halt'}:
+                 result['watcher'] = watcher_summary(sample)
++            if command in {'halt', 'status', 'stop'} and engine.path.exists():
++                current = w.read_json(engine.path)
++                if current['status'] in {'stopping', 'halted'}:
++                    if sample is None and (runtime.base / 'watcher/control.json').is_file():
++                        sample = watcher_command(runtime, 'status')
++                    wait = resource_wait(runtime, sample) if sample else None
++                    report = stop_report(w, engine, current, sample, wait,
++                                         verify_checkpoint=current['status'] == 'halted')
++                    result['stop_report'] = report
++                    if (report['reason'] == 'quota_wait' and wait and current.get('usage_failure') == wait['failure']
++                            and w.can_wait_for_resources(current)):
++                        result['resource_wait'] = {**wait, 'goal_id': current['goal_id'],
++                                                   'thread_id': current['thread_id']}
+             return result
+         preflight_activation(w, engine, command, payload)
+         initial = command in {'activate', 'bind-active-goal'}
+@@ -524,6 +629,11 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
+             current = read(engine.path)
+             require(current.get('usage_failure') is not None and current['usage_failure'] == telemetry_failure(runtime),
+                     'recorded and current expired telemetry must match')
++        if command == 'resume' and payload.get('resource_recovery') is True:
++            current = read(engine.path)
++            wait = resource_wait(runtime, watcher_command(runtime, 'status'))
++            require(usage_input and wait and current.get('usage_failure') == wait['failure'],
++                    'recorded and current resource stop must match with a fresh usage receipt')
+         try:
+             sample = watcher_ready(runtime, command, payload, usage_input, startup_options=options)
+             result = engine.execute(command, payload)
+@@ -542,7 +652,7 @@ def execute_workflow_command(runtime, w, engine, command, payload, usage_input=N
+                 record.update(phase='failed', failure=telemetry_failure(runtime), updated_at=time.time())
+                 pin = record_activation_attempt(runtime, record)
+                 error.startup_retry = dict(attempt_sha256=pin, command=command)
+-            elif payload.get('usage_recovery') is True:
++            elif payload.get('usage_recovery') is True or payload.get('resource_recovery') is True:
+                 restore_failed_telemetry_start(runtime, engine, before)
+             raise
+ 
+@@ -578,6 +688,16 @@ def main(argv=None):
+             mutation = args.watcher_args[0] in {'start', 'stop', 'renew', 'ingest', 'once'}
+             with lifecycle_lock(runtime) if mutation else contextlib.nullcontext():
+                 result = watcher_command(runtime, args.watcher_args[0], *args.watcher_args[1:])
++            watcher_action = args.watcher_args[0]
++            terminal = result.get('health', {}).get('exitReason')
++            if watcher_action in {'status', 'stop'} and not (runtime.base / 'state.json').exists() and (
++                    watcher_action == 'stop' or result.get('action') == 'SAVE_AND_STOP' or terminal):
++                sample = result if watcher_action == 'status' else {'health': {'identityState': result.get('worker')}}
++                wait = resource_wait(runtime, sample) if result.get('action') == 'SAVE_AND_STOP' else None
++                report = stop_report(runtime.core, None, {'status': 'watcher_only', 'stopped_at': result.get('at')},
++                                     sample, wait)
++                report['checkpoint']['status'] = 'not_managed'
++                result['stop_report'] = report
+         else:
+             w, engine = runtime.workflow()
+             if args.mode == 'coordination':
+@@ -611,7 +731,11 @@ def main(argv=None):
+         print(json.dumps(result, ensure_ascii=False))
+         return 0
+     except (CandidateError, OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+-        print(json.dumps(dict(error=str(exc), code=getattr(exc, 'code', 'CANDIDATE_REFUSED'), field=getattr(exc, 'field', '$'), **({'invalidation': exc.receipt} if hasattr(exc, 'receipt') else {}), **({'startup_retry': exc.startup_retry} if hasattr(exc, 'startup_retry') else {})), ensure_ascii=False), file=sys.stderr)
++        failure = dict(error=str(exc), code=getattr(exc, 'code', 'CANDIDATE_REFUSED'), field=getattr(exc, 'field', '$'))
++        for key, attr in (('invalidation', 'receipt'), ('startup_retry', 'startup_retry'), ('stop_report', 'stop_report')):
++            if hasattr(exc, attr):
++                failure[key] = getattr(exc, attr)
++        print(json.dumps(failure, ensure_ascii=False), file=sys.stderr)
+         return 2
+ 
+ if __name__ == '__main__':
+diff --git a/skills/agent-workflow-v1-1/scripts/workflow.py b/skills/agent-workflow-v1-1/scripts/workflow.py
+index 9a46900..5f05db6 100644
+--- a/skills/agent-workflow-v1-1/scripts/workflow.py
++++ b/skills/agent-workflow-v1-1/scripts/workflow.py
+@@ -187,9 +187,14 @@ def check_field(value, kind, path):
+     elif kind == 'usage_failure':
+         object_fields(value, dict(at='timestamp', run_id='text', epoch='text',
+                                   diagnostic_code='text', exit_reason='text'), {}, path)
+-        require(value['diagnostic_code'] == 'usage_receipt_expired'
+-                and value['exit_reason'] == 'measurement_failure',
+-                'only expired telemetry is recoverable without new continuation', path)
++        require((value['exit_reason'], value['diagnostic_code']) in {
++                    ('measurement_failure', 'usage_receipt_expired'),
++                    ('early_reserve', 'rate_limit_wait'), ('usage_threshold', 'rate_limit_wait')},
++                'unrecognized recoverable usage stop', path)
++    elif kind == 'native_resume_event':
++        object_fields(value, dict(source_kind='text', source_id='text', goal_id='text', thread_id='text',
++                                  goal_created_at='timestamp', updated_at='timestamp'), {}, path)
++        require(value['source_kind'] == 'user_goal', 'host user goal event required', path)
+     elif kind == 'decision_windows':
+         require(type(value) is list and value == [300], 'only a bounded weekly exception is supported', path)
+     elif kind == 'usage_policy':
+@@ -266,7 +271,8 @@ COMMAND_FIELDS = {
+     'snapshot': (dict(writers_quiescent='bool', next_action='text'), {'files': 'strings'}),
+     'restore': ({'destination': 'text'}, {}),
+     'halt': ({**INV_FIELDS, 'owned_processes_stopped': 'bool', 'stop_evidence': 'text'}, dict(degraded='bool', reason='text', next_action='text', usage_failure='usage_failure')),
+-    'resume': ({'app_goal_observation': 'app_goal'}, {**AUTH_FIELDS, 'native_ui_resume': 'bool', 'usage_recovery': 'bool'}),
++    'resume': ({'app_goal_observation': 'app_goal'}, {**AUTH_FIELDS, 'native_ui_resume': 'bool', 'usage_recovery': 'bool',
++               'resource_recovery': 'bool', 'native_resume_event': 'native_resume_event'}),
+     'compact': ({}, {}), 'complete': ({}, {}), 'status': ({}, {}),
+ }
+ 
+@@ -732,18 +738,27 @@ def validate_state(s):
+     require(type(native_resumes) is list and (not native_resumes or len(bindings) == 1),
+             'native resume requires original native binding history')
+     resume_sources = set()
++    host_event_ids = set()
+     previous_transition = -1
+     for index, entry in enumerate(native_resumes):
+-        object_fields(entry, dict(observation='app_goal', prior_observation='app_goal', halted_at='timestamp'), {}, f'$.native_resume_events[{index}]')
++        object_fields(entry, dict(observation='app_goal', halted_at='timestamp'),
++                      dict(prior_observation='app_goal', host_event='native_resume_event'), f'$.native_resume_events[{index}]')
+         observation = entry['observation']
+-        prior = entry['prior_observation']
+         validate_native_binding(bindings[0]['binding'], observation)
+-        validate_native_binding(bindings[0]['binding'], prior)
++        require(('prior_observation' in entry) != ('host_event' in entry), 'native resume evidence is ambiguous')
++        if 'host_event' in entry:
++            host_event = entry['host_event']
++            validate_host_resume(host_event, observation)
++            require(host_event['source_id'] not in host_event_ids, 'native user event replay')
++            host_event_ids.add(host_event['source_id'])
++        else:
++            prior = entry['prior_observation']
++            validate_native_binding(bindings[0]['binding'], prior)
++            require(prior['status'] in {'paused', 'blocked'} and prior['observed_at'] > entry['halted_at']
++                    and prior['observed_at'] < observation['observed_at']
++                    and prior['source_id'] != observation['source_id'], 'native resume prior observation invalid')
+         transition = observation.get('updated_at')
+-        require(prior['status'] in {'paused', 'blocked'} and prior['observed_at'] > entry['halted_at']
+-                and prior['observed_at'] < observation['observed_at']
+-                and prior['source_id'] != observation['source_id']
+-                and observation['status'] == 'active' and type(transition) in (int, float)
++        require(observation['status'] == 'active' and type(transition) in (int, float)
+                 and transition > entry['halted_at'] and transition <= observation['observed_at']
+                 and transition > previous_transition and observation['source_id'] not in resume_sources,
+                 'native resume transition or replay ledger invalid')
+@@ -832,6 +847,33 @@ def validate_state(s):
+             require(s['objective'] == basis['objective'], 'native binding helper objective mismatch')
+ 
+ 
++def validate_host_resume(event, observation):
++    require(event['source_id'] != observation['source_id']
++            and all(event[key] == observation.get(key) for key in
++                    ('goal_id', 'thread_id', 'goal_created_at', 'updated_at')),
++            'host continuation must match the current native goal observation')
++
++
++def user_stop_pending(state):
++    basis = state.get('authorization', state.get('native_binding'))
++    if not basis:
++        return False
++    resumes = state.get('native_resume_events', [])
++    authorized_at = basis.get('source_created_at', basis['observed_at'])
++    if 'native_binding' in state and resumes:
++        authorized_at = resumes[-1]['observation']['updated_at']
++    return any(event['kind'] == 'explicit_stop' and event['observed_at'] >= authorized_at
++               and all(event[key] == state[key] for key in ('goal_id', 'thread_id', 'run_id', 'scope'))
++               for event in (entry['event'] for entry in state['authorization_events']))
++
++
++def can_wait_for_resources(state):
++    """An automatic check inherits the existing native goal's authorization."""
++    return bool(state.get('native_binding') and state.get('app_goal_observation', {}).get('status') == 'active'
++                and not state.get('recovery_error') and state.get('checkpoint', {}).get('verified')
++                and not user_stop_pending(state))
++
++
+ def validate_native_binding(binding, observation):
+     """Stored native provenance remains checked even after a human replaces its basis."""
+     require(binding['scope']['kind'] == 'objective' and binding['scope']['objective'] == binding['objective'], 'native binding scope must be exactly its objective')
+@@ -1765,13 +1807,21 @@ class Workflow:
+             require(s['status'] == 'halted', 'halted run and new continuation required')
+             native = p.get('native_ui_resume') is True
+             telemetry = p.get('usage_recovery') is True
++            resource = p.get('resource_recovery') is True
++            host_event = p.get('native_resume_event')
+             direct = 'authorization' in p or 'interpretation' in p or 'source_message' in p
+-            require(sum((native, telemetry, direct)) == 1,
+-                    'choose exactly one telemetry recovery, native UI or direct user continuation basis')
+-            if telemetry:
+-                require('usage_failure' in s, 'recorded expired telemetry required for technical recovery')
++            require(sum((native, telemetry, resource, direct)) == 1,
++                    'choose exactly one usage recovery, native UI or direct user continuation basis')
++            require(host_event is None or native, 'host event requires native UI resume')
++            if telemetry or resource:
++                failure = s.get('usage_failure')
++                cause = 'rate_limit_wait' if resource else 'usage_receipt_expired'
++                require(failure and failure['diagnostic_code'] == cause, 'recorded matching usage stop required for recovery')
+                 basis = s.get('authorization', s.get('native_binding'))
+                 app = self.app_goal(p, basis, after=s['halted_at'])
++                if resource:
++                    require(can_wait_for_resources(s),
++                            'resource recovery requires continuously active goal authority')
+                 # This restores existing authority; it never invents a user/UI event.
+                 s['usage_recovery'] = dict(observation=app, failure=s['usage_failure'],
+                                            stopped_at=s['stopped_at'], halted_at=s['halted_at'])
+@@ -1780,11 +1830,16 @@ class Workflow:
+                 basis = s['native_binding']
+                 app = self.app_goal(p, basis, after=s['halted_at'])
+                 prior = s.get('app_goal_observation', {})
+-                require(prior.get('status') in {'paused', 'blocked'}
+-                        and prior.get('observed_at', 0) > s['halted_at']
+-                        and prior['observed_at'] < app['observed_at']
+-                        and prior.get('source_id') != app['source_id'],
+-                        'native resume requires an observed post-halt inactive goal before active')
++                if host_event is not None:
++                    validate_host_resume(host_event, app)
++                    require(all(entry.get('host_event', {}).get('source_id') != host_event['source_id']
++                                for entry in s.get('native_resume_events', [])), 'native user event replay')
++                else:
++                    require(prior.get('status') in {'paused', 'blocked'}
++                            and prior.get('observed_at', 0) > s['halted_at']
++                            and prior['observed_at'] < app['observed_at']
++                            and prior.get('source_id') != app['source_id'],
++                            'native resume requires an observed post-halt inactive goal before active')
+                 transition = app.get('updated_at')
+                 boundary = max(s['halted_at'], s.get('stopped_at', 0))
+                 require(type(transition) in (int, float) and transition > boundary
+@@ -1810,15 +1865,17 @@ class Workflow:
+             s.update(status='active', app_goal_observation=app)
+             if native:
+                 s.pop('usage_recovery', None)
+-                s.setdefault('native_resume_events', []).append(dict(observation=app, prior_observation=prior,
+-                                                                      halted_at=s['halted_at']))
+-            elif not telemetry:
++                evidence = {'host_event': host_event} if host_event is not None else {'prior_observation': prior}
++                s.setdefault('native_resume_events', []).append(dict(observation=app, halted_at=s['halted_at'], **evidence))
++            elif not (telemetry or resource):
+                 s.pop('usage_recovery', None)
+                 s['authorization'] = event
+                 s.pop('native_binding', None)
+                 self.remember_authorization(s, event, p['interpretation'], p['source_message'])
+             s.pop('recovery_error', None)
+-            return {'status': 'active', 'basis': 'usage_recovery' if telemetry else 'native_ui_transition' if native else 'user_message',
++            result_basis = ('resource_recovery' if resource else 'usage_recovery' if telemetry else
++                            'native_ui_transition' if native else 'user_message')
++            return {'status': 'active', 'basis': result_basis,
+                     'next_action': s.get('next_action')}
+         if command in {'compact', 'complete'}:
+             require(all(t['state'] in TERMINAL for t in s['tasks'].values()), 'unfinished tasks remain')
+diff --git a/skills/agent-workflow-v1-1/tests/test_candidate_coexistence.py b/skills/agent-workflow-v1-1/tests/test_candidate_coexistence.py
+index ce8b8c1..2d04f88 100644
+--- a/skills/agent-workflow-v1-1/tests/test_candidate_coexistence.py
++++ b/skills/agent-workflow-v1-1/tests/test_candidate_coexistence.py
+@@ -59,6 +59,65 @@ class CandidateCoexistenceTests(unittest.TestCase):
+     def assert_preserved(self):
+         self.assertEqual((hashes(self.old), hashes(self.home)), self.preserved)
+ 
++    def test_release_promotion_keeps_old_watcher_and_checkpoint_mapping(self):
++        router = ROOT / 'skills/agent-workflow-current/scripts/route.py'
++        store = self.base / 'release-store'
++
++        def route(*arguments, good=True):
++            cmd = [*PYTHON, str(router), '--store', str(store), *arguments]
++            result = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', timeout=20)
++            if not good:
++                self.assertNotEqual(result.returncode, 0, result.stdout)
++                return result.stderr
++            self.assertEqual(result.returncode, 0, result.stderr)
++            return json.loads(result.stdout)
++
++        def for_run(action, run, *arguments):
++            return route(action, '--project', str(self.project), '--run-id', run, *arguments)
++
++        route('register-existing', '--package', str(self.package), '--receipt', str(self.package.parent / 'build-receipt.json'))
++        self.activate('old-release')
++        old = for_run('resolve', 'old-release')
++        binding_path = self.state('old-release') / 'run-binding.json'
++        binding = binding_path.read_bytes()
++        watcher = for_run('run', 'old-release', 'watcher', 'status')
++        self.assertTrue(watcher['health']['healthy'])
++
++        source = self.base / 'second-source'
++        new_source = source / 'skills/agent-workflow-v1-1'
++        shutil.copytree(self.package, new_source)
++        with (new_source / 'SKILL.md').open('a', encoding='utf-8') as stream:
++            stream.write('\nUpdated release fixture.\n')
++        build = self.base / 'new-build'
++        result = subprocess.run([*PYTHON, str(ROOT / 'tooling/build-candidate.py'), '--source', str(source),
++                                 '--output', str(build)], capture_output=True, text=True, timeout=20)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        published = route('publish', '--package', str(build / 'agent-workflow-v1-1'),
++                          '--receipt', str(build / 'build-receipt.json'))
++        new = for_run('resolve', 'new-release')
++        self.assertEqual(new['manifest_sha256'], published['manifest_sha256'])
++        self.assertNotEqual(new['manifest_sha256'], old['manifest_sha256'])
++        self.assertEqual(new['selection'], 'current')
++        self.assertEqual(for_run('run', 'new-release', 'workflow', 'validate')['manifest_sha256'], new['manifest_sha256'])
++        self.assertEqual(for_run('resolve', 'new-release')['selection'], 'bound')
++        still_old = for_run('run', 'old-release', 'watcher', 'status')
++        self.assertEqual(still_old['health']['pid'], watcher['health']['pid'])
++        self.assertTrue(still_old['health']['healthy'])
++        saved = self.cli('workflow', 'snapshot', run='old-release', payload=dict(
++            files=[], writers_quiescent=True, next_action='old checkpoint')).stdout
++        self.assertEqual(for_run('run', 'old-release', 'workflow', 'status')['checkpoint'], json.loads(saved)['checkpoint'])
++        self.assertEqual(binding_path.read_bytes(), binding)
++
++        old_record = store / 'approved' / (old['release_id'] + '.json')
++        record = old_record.read_bytes()
++        old_record.unlink()
++        try:
++            refusal = route('resolve', '--project', str(self.project), '--run-id', 'old-release', good=False)
++            self.assertIn('run package is not registered', refusal)
++            self.assertEqual(binding_path.read_bytes(), binding)
++        finally:
++            old_record.write_bytes(record)
++
+     def test_packaged_read_only_tools_use_only_installed_dependencies(self):
+         files = json.loads(self.manifest.read_text(encoding='utf-8'))['files']
+         for name in ('render-active-run.py', 'extract-usage.py', 'telemetry.schema.json'):
+@@ -332,6 +391,104 @@ class CandidateCoexistenceTests(unittest.TestCase):
+         self.assertEqual(state['status'], 'halted')
+         self.assertNotIn('usage_failure', state)
+ 
++    def test_native_goal_recovers_after_reset_through_pinned_cli(self):
++        run = 'recover-quota'
++        start = time.time()
++        monitor = load('candidate_quota_monitor', self.package / 'private/limit-watcher/scripts/monitor.py')
++        base = self.state(run) / 'watcher'
++        goal = dict(goal_id='quota-goal', thread_id='quota-thread', objective='finish authorized work',
++                    goal_created_at=start-10)
++        reset = start + 8
++        weekly = start + 604800
++
++        def usage(name, used, five_hour_reset):
++            now = time.time()
++            rate = dict(primary=dict(usedPercent=used, windowDurationMins=300, resetsAt=five_hour_reset),
++                        secondary=dict(usedPercent=10, windowDurationMins=10080, resetsAt=weekly))
++            path = self.project / (name + '.json')
++            path.write_text(json.dumps(dict(source=monitor.USAGE_SOURCE, sourceId=name, observedAt=now,
++                                           result=dict(rateLimits=rate))), encoding='utf-8')
++            return path, now, rate
++
++        receipt, now, _ = usage('initial', 10, reset)
++        binding = dict(**goal, binding_id='quota-binding', run_id=run, observed_at=now,
++                       scope=dict(kind='objective', id='quota-scope', objective=goal['objective']))
++        self.cli('workflow', 'bind-active-goal', '--usage-input', str(receipt), run=run, payload=dict(
++            objective=goal['objective'], native_binding=binding, interpretation='test goal', procedural_check='isolated',
++            app_goal_observation=dict(**goal, status='active', source_kind='get_goal',
++                                      source_id='initial-goal', observed_at=now),
++            models={}, slot_limit=1, inventory=[], observed_at=now))
++        def stop_worker():
++            health = monitor.read_health(base)
++            self.cli('watcher', 'stop', run=run)
++            deadline = time.monotonic() + 6
++            worker = monitor.identity(health['pid'])
++            while worker['state'] != 'absent' and time.monotonic() < deadline:
++                time.sleep(.05)
++                worker = monitor.identity(health['pid'])
++            self.assertEqual(worker['state'], 'absent')
++        self.addCleanup(stop_worker)
++        receipt, _, _ = usage('limited', 80, reset)
++        self.cli('watcher', 'ingest', '--usage-input', str(receipt), run=run)
++        deadline = time.monotonic() + 6
++        while monitor.marker_state(base)['liveIdentity'] and time.monotonic() < deadline:
++            time.sleep(.05)
++        self.assertFalse(monitor.marker_state(base)['liveIdentity'])
++        self.cli('workflow', 'stop', run=run)
++        self.cli('workflow', 'snapshot', run=run, payload=dict(files=[], writers_quiescent=True, next_action='continue'))
++        halted = json.loads(self.cli('workflow', 'halt', run=run, payload=dict(inventory=[], observed_at=time.time(),
++            owned_processes_stopped=True, stop_evidence='disposable worker exited')).stdout)
++        self.assertEqual(halted['resource_wait']['check_after'], reset)
++        self.assertEqual(halted['resource_wait']['failure']['exit_reason'], 'usage_threshold')
++        self.assertEqual(halted['stop_report']['reason'], 'quota_wait')
++        self.assertEqual(halted['stop_report']['checkpoint']['next_action'], 'continue')
++        self.assertEqual(halted['stop_report']['checkpoint']['status'], 'verified')
++        self.assertEqual(halted['stop_report']['next_check'], dict(kind='refresh_usage_after_reset', not_before=reset))
++        save = (base / 'save-latch.json').read_bytes()
++        old_epoch = monitor.load_control(base)['epoch']
++        time.sleep(max(0, reset-time.time()) + .01)
++        for label, reset_at, allowed in (('old-window', reset, False), ('new-window', reset+18000, True)):
++            receipt, now, rate = usage(label, 10, reset_at)
++            self.cli('workflow', 'usage', run=run, payload=dict(observed_at=now, rateLimits=rate))
++            self.cli('workflow', 'inventory', run=run, payload=dict(observed_at=now, inventory=[]))
++            outcome = self.cli('workflow', 'resume', '--usage-input', str(receipt), run=run, good=allowed,
++                payload=dict(resource_recovery=True, app_goal_observation=dict(**goal, status='active',
++                    source_kind='get_goal', source_id=label+'-goal', observed_at=now)))
++            if not allowed:
++                self.assertIn('has not reset', outcome.stderr)
++                self.assertEqual(monitor.load_control(base)['epoch'], old_epoch)
++        resumed = json.loads(outcome.stdout)
++        self.assertEqual(resumed['basis'], 'resource_recovery')
++        self.assertTrue(resumed['watcher']['healthy'])
++        self.assertNotEqual(monitor.load_control(base)['epoch'], old_epoch)
++        self.assertEqual((base / 'save-latch.json').read_bytes(), save)
++
++    def test_stop_reports_checkpoint_failure_separately_from_explicit_stop(self):
++        self.activate()
++        artifact = self.project / 'important.txt'
++        artifact.write_text('saved content', encoding='utf-8')
++        now = time.time()
++        stop = dict(event_id='explicit-stop', exact_quote='Stop the current test.', kind='explicit_stop',
++                    source_kind='user_message', source_id='stop-human', goal_id='test-goal',
++                    thread_id='test-thread', run_id='candidate-run', scope=dict(kind='objective', id='test-scope', objective='test'),
++                    source_created_at=now, observed_at=now, original_turn_id='stop-turn', observed_turn_id='stop-turn')
++        self.cli('workflow', 'observe-authorization', payload=dict(authorization=stop, interpretation='explicit stop',
++            source_message={key: stop[key] for key in ('source_kind','source_id','exact_quote','source_created_at','original_turn_id')}))
++        self.cli('workflow', 'snapshot', payload=dict(files=[artifact.name], writers_quiescent=True, next_action='check saved evidence'))
++        outcome = json.loads(self.cli('workflow', 'halt', payload=dict(inventory=[], observed_at=time.time(),
++            owned_processes_stopped=True, stop_evidence='no owned test agents active')).stdout)
++        report = outcome['stop_report']
++        self.assertEqual(report['reason'], 'user_stop')
++        self.assertIsNone(report['next_check']['not_before'])
++        self.assertEqual(report['checkpoint']['status'], 'verified')
++        artifact.write_text('external edit', encoding='utf-8')
++        status = json.loads(self.cli('workflow', 'status').stdout)
++        report = status['stop_report']
++        self.assertEqual(report['trigger'], 'user_stop')
++        self.assertEqual(report['reason'], 'checkpoint_unverified')
++        self.assertIn(artifact.name, report['checkpoint']['error'])
++        self.assertEqual(report['next_check']['kind'], 'repair_checkpoint')
++
+     def test_missing_usage_refuses_activation_without_active_state(self):
+         run='missing-usage'
+         now=time.time()
+diff --git a/skills/agent-workflow-v1-1/tests/test_goal_binding.py b/skills/agent-workflow-v1-1/tests/test_goal_binding.py
+index eba0549..933c5e4 100644
+--- a/skills/agent-workflow-v1-1/tests/test_goal_binding.py
++++ b/skills/agent-workflow-v1-1/tests/test_goal_binding.py
+@@ -368,6 +368,27 @@ class GoalBindingTests(unittest.TestCase):
+         self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
+         self.call('resume', native_ui_resume=True, app_goal_observation=observation)
+ 
++    def test_host_continue_event_does_not_require_an_intermediate_inactive_read(self):
++        self.bind(); self.usage(); self.halt()
++        self.now += 2
++        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
++        observation = self.payload()['app_goal_observation']
++        observation.update(source_id='actual-active-observation', updated_at=self.now)
++        host = {key: observation[key] for key in ('goal_id', 'thread_id', 'goal_created_at', 'updated_at')}
++        host.update(source_id='native-user-turn-1', source_kind='user_goal')
++        payload = dict(native_ui_resume=True, app_goal_observation=observation, native_resume_event=host)
++        for key, value in (('source_kind', 'goal'), ('goal_id', 'another'),
++                           ('source_id', observation['source_id']), ('updated_at', self.now-2)):
++            self.reject('resume', {**payload, 'native_resume_event': {**host, key: value}})
++        self.assertEqual(self.call('resume', **payload)['basis'], 'native_ui_transition')
++        state = m.read_json(self.engine.path)
++        self.assertEqual(state['native_resume_events'][-1]['host_event'], host)
++        self.assertEqual(state['authorization_events'], [])
++        self.halt(); self.now += 2
++        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
++        self.reject('resume', {**payload, 'app_goal_observation': {**observation, 'observed_at': self.now,
++                    'updated_at': self.now}, 'native_resume_event': {**host, 'updated_at': self.now}})
++
+     def telemetry_halt(self, diagnostic='usage_receipt_expired'):
+         self.bind(); self.usage()
+         self.now += 1
+@@ -398,6 +419,19 @@ class GoalBindingTests(unittest.TestCase):
+         self.reject('resume', dict(usage_recovery=True,
+                                   app_goal_observation=self.payload()['app_goal_observation']))
+ 
++    def test_resource_wait_does_not_resume_an_explicitly_stopped_goal(self):
++        self.bind(); self.usage(); self.now += 1
++        stop = self.human('explicit_stop'); stop.pop('app_goal_observation')
++        self.call('observe-authorization', **stop)
++        self.call('snapshot', writers_quiescent=True, next_action='preserved work')
++        self.call('halt', inventory=[], observed_at=self.now, owned_processes_stopped=True,
++                  stop_evidence='test worker exited', usage_failure=dict(at=self.now, run_id='run-a',
++                      epoch='quota-epoch', diagnostic_code='rate_limit_wait', exit_reason='early_reserve'))
++        self.now += 2
++        self.usage(); self.call('inventory', inventory=[], observed_at=self.now)
++        self.reject('resume', dict(resource_recovery=True,
++                                  app_goal_observation=self.payload()['app_goal_observation']))
++
+     def test_expired_telemetry_recovery_still_requires_all_recovery_checks(self):
+         self.telemetry_halt()
+         self.now += 1
+diff --git a/skills/agent-workflow-v1-1/tests/test_watcher_engine.py b/skills/agent-workflow-v1-1/tests/test_watcher_engine.py
+index 5f851a4..0017dd5 100644
+--- a/skills/agent-workflow-v1-1/tests/test_watcher_engine.py
++++ b/skills/agent-workflow-v1-1/tests/test_watcher_engine.py
+@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
+ MONITOR_SOURCE = ROOT / 'skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py'
+ WORKFLOW_SOURCE = ROOT / 'skills/agent-workflow-v1-1/scripts/workflow.py'
+ # Current v1.1 core pin; fixtures supply their helper explicitly.
+-WORKFLOW_PIN = '8e4b24b10b5d9433d86f3e2644fc17ad16dfb1f9d75dd6cdfe8c271297ce0264'
++WORKFLOW_PIN = '2da0c7fa7366d0277ec049835d139a734d36b4317419612df66464609a3ca89f'
+ 
+ 
+ def load(path, name):
+@@ -320,6 +320,18 @@ class MonitorTests(unittest.TestCase):
+         self.assertNotIn('continuationQuote', new_control)
+         self.assertEqual(new_control['nativeTransition']['sourceId'], 'receipt-new')
+ 
++    def test_quota_wait_uses_triggering_windows_and_preserves_weekly_exception(self):
++        saved = self.sample(79, 81)
++        saved['rates']['300'] = .02
++        saved['windows']['300']['resetsAt'] = self.now + 90
++        saved['windows']['10080']['resetsAt'] = self.now + 600
++        self.assertEqual(self.m.resource_wait_windows(saved), {'300': self.now+90, '10080': self.now+600})
++        saved['policy']['decisionWindows'] = [300]
++        saved['exitReason'] = 'early_reserve'
++        self.assertEqual(self.m.resource_wait_windows(saved), {'300': self.now+90})
++        saved['exitReason'] = 'measurement_failure'
++        self.assertEqual(self.m.resource_wait_windows(saved), {})
++
+     def test_expired_receipt_has_technical_recovery_without_invented_continuation(self):
+         saved = dict(at=self.now-5, action='SAVE_AND_STOP', exitReason='measurement_failure',
+                      diagnosticCode='usage_receipt_expired', policy=self.m.policy_card(self.control, self.now-5))

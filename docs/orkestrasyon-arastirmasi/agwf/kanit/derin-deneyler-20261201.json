@@ -1,0 +1,131 @@
+{
+  "measurement": {
+    "missing_pair_passed": true,
+    "raw_tokens": 22,
+    "reported_agent_interval_seconds": 20.0,
+    "wall_seconds": 10.0
+  },
+  "method": "controlled local inputs, no native model calls",
+  "package": {
+    "activated": false,
+    "files": 44,
+    "identity": "agent-workflow-v1-1",
+    "manifest_sha256": "d2eed106e91524d418d03ccef8ed8b0ddc697943b93a102288a3d4a6cf181917",
+    "version": "1.1",
+    "zip_sha256": "d4864868045e94098031cc786d996f9491a9c324f88aee905becedc128dca86e"
+  },
+  "quota_without_snapshot_account": {
+    "accepted": true,
+    "snapshot_account_id": null
+  },
+  "workflow": {
+    "goal_less_expiry": {
+      "automatic": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "separate app goal observation required",
+        "state_unchanged": true
+      },
+      "direct": {
+        "basis": "user_message",
+        "next_action": "Inspect the fixture.",
+        "status": "active"
+      },
+      "preserved_task": "ready"
+    },
+    "journal_receipt_identity": {
+      "matched": {
+        "reconciled_session": "/root/worker",
+        "run_status": "active",
+        "state": "running"
+      },
+      "mismatched": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "actual receipt identity must match observed session",
+        "state_unchanged": true
+      }
+    },
+    "main_only_delivery": {
+      "delivery": {
+        "basis": "main_only",
+        "evidence": "Fixture checks passed.",
+        "status": "accepted",
+        "tasks": {}
+      },
+      "restored_sha256": "4d3ac42b53378ed2def23b3bf88787f9fffed17b22bd42ce971d7067dc591dab",
+      "workflow_status": "complete"
+    },
+    "mismatched_direct_record": {
+      "effective_verified": false,
+      "run_status": "active",
+      "state": "running"
+    },
+    "missing_plan_registration": {
+      "id": "first",
+      "state": "ready"
+    },
+    "missing_planned_delivery": {
+      "delivery": {
+        "status": "pending",
+        "tasks": {
+          "never_started": "not_created"
+        }
+      },
+      "workflow_status": "complete"
+    },
+    "prepared_role_payloads": {
+      "architect": {
+        "effort": "xhigh",
+        "fork_turns": "none",
+        "message_utf8_bytes": 2450,
+        "model": "gpt-6.2-sol"
+      },
+      "coordinator": {
+        "effort": "xhigh",
+        "fork_turns": "none",
+        "message_utf8_bytes": 2653,
+        "model": "gpt-6.2-sol"
+      },
+      "implementer": {
+        "effort": "medium",
+        "fork_turns": "none",
+        "message_utf8_bytes": 2721,
+        "model": "gpt-6.2-sol"
+      },
+      "researcher": {
+        "effort": "medium",
+        "fork_turns": "none",
+        "message_utf8_bytes": 2556,
+        "model": "gpt-6.2-sol"
+      },
+      "verifier": {
+        "effort": "xhigh",
+        "fork_turns": "none",
+        "message_utf8_bytes": 2532,
+        "model": "gpt-6.2-sol"
+      }
+    },
+    "readiness_omitted_owned_child": {
+      "prepare": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "capacity exhausted",
+        "state_unchanged": true
+      },
+      "readiness": {
+        "blockers": [],
+        "free_slots": 1,
+        "models": {
+          "gpt-6.2-sol": [
+            "medium",
+            "xhigh"
+          ]
+        },
+        "ready_tasks": [
+          "second"
+        ],
+        "tasks": {
+          "second": []
+        }
+      }
+    }
+  }
+}

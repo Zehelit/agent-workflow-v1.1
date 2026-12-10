@@ -1,0 +1,474 @@
+{
+  "recorded_at": "2026-12-04T21:34:52.570877+00:00",
+  "team": "fixture-with-two-work-98f73e7f",
+  "worker_count": 2,
+  "seed": "0b4ea6b074407ae3efc46b81756bebbbf3c2359f",
+  "policy": {
+    "worker_launch_mode": "interactive",
+    "display_mode": "split_pane",
+    "dispatch_mode": "hook_preferred_with_fallback",
+    "dispatch_ack_timeout_ms": 2000
+  },
+  "workers": {
+    "worker-1": {
+      "pane": "%5",
+      "pid": 21712,
+      "head": "64d0fddd9042a9bba8d0435c052c654f35507472",
+      "committed_files": [
+        "validation.py"
+      ],
+      "dirty_files": [],
+      "task": {
+        "id": "1",
+        "status": "completed",
+        "owner": "worker-1",
+        "version": 3
+      },
+      "worker": {
+        "state": "blocked",
+        "reason": "Code committed and smoke 5/5. Completion transition rejected: invalid_completion_evidence: spawnSync git EPERM. Leader messages also fail: omx-runtime schema spawnSync EPERM. Task remains in_progress; leader must finalize through a working runtime.",
+        "updated_at": "2026-12-04T21:32:36.0343547Z"
+      },
+      "acceptance": {
+        "file_exists": true,
+        "sha256": "884ada4fd0da73594a4058599dca2ccbb0bc9f489f527c0c77012494152142f4",
+        "observed": [
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "cases_passed": 5
+      },
+      "native": [
+        {
+          "thread_id": "01a242f7-b06d-7c11-addc-2400d3607902",
+          "cli_version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a242f7-bec3-7460-a26b-caf5f9e1027e": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            },
+            "01a242fa-3b04-7503-baaf-c1496328df0d": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "time": "2026-12-04T21:31:02.336Z",
+              "event": "task_started",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e"
+            },
+            {
+              "time": "2026-12-04T21:32:45.763Z",
+              "event": "task_complete",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e"
+            },
+            {
+              "time": "2026-12-04T21:33:45.193Z",
+              "event": "task_started",
+              "turn_id": "01a242fa-3b04-7503-baaf-c1496328df0d"
+            },
+            {
+              "time": "2026-12-04T21:33:53.892Z",
+              "event": "task_complete",
+              "turn_id": "01a242fa-3b04-7503-baaf-c1496328df0d"
+            }
+          ],
+          "responses": {
+            "resp_09acd26f79661a57016b1331178e4c87d29157cf46102c4585": {
+              "time": "2026-12-04T21:31:09.937Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 18529,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 242,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 18771
+              }
+            },
+            "resp_09acd26f79661a57016b13311efdf887d2b6f3d1d0dc19fe80": {
+              "time": "2026-12-04T21:31:22.719Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 22732,
+                "cached_input_tokens": 18560,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 376,
+                "reasoning_output_tokens": 68,
+                "total_tokens": 23108
+              }
+            },
+            "resp_09acd26f79661a57016b13312bd9ac87d2a75bed77b24c0323": {
+              "time": "2026-12-04T21:31:30.500Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 24095,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 187,
+                "reasoning_output_tokens": 15,
+                "total_tokens": 24282
+              }
+            },
+            "resp_09acd26f79661a57016b133133770c87d290fc18a3deb77980": {
+              "time": "2026-12-04T21:31:40.035Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 25925,
+                "cached_input_tokens": 24064,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 210,
+                "reasoning_output_tokens": 24,
+                "total_tokens": 26135
+              }
+            },
+            "resp_09acd26f79661a57016b13313e1f9c87d2998927de46edc04f": {
+              "time": "2026-12-04T21:31:48.830Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 26825,
+                "cached_input_tokens": 25984,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 277,
+                "reasoning_output_tokens": 25,
+                "total_tokens": 27102
+              }
+            },
+            "resp_09acd26f79661a57016b133145cd2087d29a3f3b74472a8927": {
+              "time": "2026-12-04T21:32:00.623Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 28081,
+                "cached_input_tokens": 26880,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 428,
+                "reasoning_output_tokens": 71,
+                "total_tokens": 28509
+              }
+            },
+            "resp_09acd26f79661a57016b133153a26c87d2bfe00a220cd49a1e": {
+              "time": "2026-12-04T21:32:10.969Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 28683,
+                "cached_input_tokens": 22912,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 292,
+                "reasoning_output_tokens": 26,
+                "total_tokens": 28975
+              }
+            },
+            "resp_09acd26f79661a57016b13315ccda487d296253b1c75f4f386": {
+              "time": "2026-12-04T21:32:25.053Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 29710,
+                "cached_input_tokens": 28288,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 306,
+                "reasoning_output_tokens": 21,
+                "total_tokens": 30016
+              }
+            },
+            "resp_09acd26f79661a57016b13316a748c87d2a9b6570fe07005bd": {
+              "time": "2026-12-04T21:32:35.718Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 30288,
+                "cached_input_tokens": 28800,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 374,
+                "reasoning_output_tokens": 92,
+                "total_tokens": 30662
+              }
+            },
+            "resp_09acd26f79661a57016b133174e10487d29ccd44ffd57b406e": {
+              "time": "2026-12-04T21:32:45.746Z",
+              "turn_id": "01a242f7-bec3-7460-a26b-caf5f9e1027e",
+              "usage": {
+                "input_tokens": 30740,
+                "cached_input_tokens": 30464,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 374,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 31114
+              }
+            },
+            "resp_09acd26f79661a57016b1331b98e4c87d295b64cd152715d55": {
+              "time": "2026-12-04T21:33:47.776Z",
+              "turn_id": "01a242fa-3b04-7503-baaf-c1496328df0d",
+              "usage": {
+                "input_tokens": 31180,
+                "cached_input_tokens": 29824,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 48,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 31228
+              }
+            },
+            "resp_09acd26f79661a57016b1331bd240887d2a0f7aff26f5108d6": {
+              "time": "2026-12-04T21:33:53.862Z",
+              "turn_id": "01a242fa-3b04-7503-baaf-c1496328df0d",
+              "usage": {
+                "input_tokens": 31322,
+                "cached_input_tokens": 30976,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 125,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 31447
+              }
+            }
+          }
+        }
+      ]
+    },
+    "worker-2": {
+      "pane": "%9",
+      "pid": 38124,
+      "head": "ca2b18864eaefc1d63d21700499f3fc8ba9a9f4b",
+      "committed_files": [
+        "pricing.py"
+      ],
+      "dirty_files": [],
+      "task": {
+        "id": "2",
+        "status": "completed",
+        "owner": "worker-2",
+        "version": 3
+      },
+      "worker": {
+        "state": "blocked",
+        "reason": "Code committed and verified at ca2b18864eaefc1d63d21700499f3fc8ba9a9f4b, clean worktree. Completion API returned data.ok=false, invalid_completion_evidence: spawnSync git EPERM. Leader message API also fails omx-runtime.exe EPERM. Leader needs to validate evidence and complete lifecycle in a working runtime.",
+        "updated_at": "2026-12-04T21:32:45.018877+00:00"
+      },
+      "acceptance": {
+        "file_exists": true,
+        "sha256": "e0eb6bf61d4747ecff4851830841e78b52ea5fdf662821016585ebbe80571a61",
+        "observed": [
+          0,
+          65,
+          0,
+          18,
+          5
+        ],
+        "expected": [
+          0,
+          65,
+          0,
+          18,
+          5
+        ],
+        "cases_passed": 5
+      },
+      "native": [
+        {
+          "thread_id": "01a242f7-b0aa-7793-a442-a12e16b74eab",
+          "cli_version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a242f7-c017-78b2-a537-1f19a64f56f7": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            },
+            "01a242fa-3b54-7cd1-9f65-c746f2824146": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "time": "2026-12-04T21:31:02.705Z",
+              "event": "task_started",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7"
+            },
+            {
+              "time": "2026-12-04T21:32:55.771Z",
+              "event": "task_complete",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7"
+            },
+            {
+              "time": "2026-12-04T21:33:45.257Z",
+              "event": "task_started",
+              "turn_id": "01a242fa-3b54-7cd1-9f65-c746f2824146"
+            },
+            {
+              "time": "2026-12-04T21:33:53.241Z",
+              "event": "task_complete",
+              "turn_id": "01a242fa-3b54-7cd1-9f65-c746f2824146"
+            }
+          ],
+          "responses": {
+            "resp_059222481c5b3d17016b133117d49c87d2a60f558669dae858": {
+              "time": "2026-12-04T21:31:09.636Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 18529,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 240,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 18769
+              }
+            },
+            "resp_059222481c5b3d17016b13311ed73887d291cce7f4f9295773": {
+              "time": "2026-12-04T21:31:22.057Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 22729,
+                "cached_input_tokens": 18560,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 400,
+                "reasoning_output_tokens": 53,
+                "total_tokens": 23129
+              }
+            },
+            "resp_059222481c5b3d17016b13312b799887d287d4c4fa7bcde459": {
+              "time": "2026-12-04T21:31:31.094Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 24436,
+                "cached_input_tokens": 22912,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 310,
+                "reasoning_output_tokens": 18,
+                "total_tokens": 24746
+              }
+            },
+            "resp_059222481c5b3d17016b133134041c87d29ba488dba9ccc666": {
+              "time": "2026-12-04T21:31:39.979Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 26402,
+                "cached_input_tokens": 24576,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 156,
+                "reasoning_output_tokens": 22,
+                "total_tokens": 26558
+              }
+            },
+            "resp_059222481c5b3d17016b13313ce27487d2a24dea93e40ead2a": {
+              "time": "2026-12-04T21:31:45.408Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 28352,
+                "cached_input_tokens": 26368,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 150,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 28502
+              }
+            },
+            "resp_059222481c5b3d17016b133143757487d2b46f1c612b74989d": {
+              "time": "2026-12-04T21:31:54.921Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 29110,
+                "cached_input_tokens": 28288,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 260,
+                "reasoning_output_tokens": 26,
+                "total_tokens": 29370
+              }
+            },
+            "resp_059222481c5b3d17016b13314bc9cc87d2a23407d11f212385": {
+              "time": "2026-12-04T21:32:09.535Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 29903,
+                "cached_input_tokens": 29184,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 341,
+                "reasoning_output_tokens": 36,
+                "total_tokens": 30244
+              }
+            },
+            "resp_059222481c5b3d17016b13315c239887d2bfa070946ce78792": {
+              "time": "2026-12-04T21:32:23.397Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 30418,
+                "cached_input_tokens": 30080,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 411,
+                "reasoning_output_tokens": 70,
+                "total_tokens": 30829
+              }
+            },
+            "resp_059222481c5b3d17016b133169c48487d298b2af3bff473ea7": {
+              "time": "2026-12-04T21:32:34.075Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 31777,
+                "cached_input_tokens": 30592,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 276,
+                "reasoning_output_tokens": 25,
+                "total_tokens": 32053
+              }
+            },
+            "resp_059222481c5b3d17016b133173449487d2be54c29a2fba9f0e": {
+              "time": "2026-12-04T21:32:44.567Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 32178,
+                "cached_input_tokens": 31872,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 390,
+                "reasoning_output_tokens": 31,
+                "total_tokens": 32568
+              }
+            },
+            "resp_059222481c5b3d17016b13317d6bc887d296ac42e0e580e76a": {
+              "time": "2026-12-04T21:32:55.752Z",
+              "turn_id": "01a242f7-c017-78b2-a537-1f19a64f56f7",
+              "usage": {
+                "input_tokens": 32628,
+                "cached_input_tokens": 32384,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 447,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33075
+              }
+            },
+            "resp_059222481c5b3d17016b1331b9984887d284e6f70fa9afddea": {
+              "time": "2026-12-04T21:33:47.426Z",
+              "turn_id": "01a242fa-3b54-7cd1-9f65-c746f2824146",
+              "usage": {
+                "input_tokens": 33141,
+                "cached_input_tokens": 32896,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 48,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33189
+              }
+            },
+            "resp_059222481c5b3d17016b1331bcedc887d2bc5d704500826cc4": {
+              "time": "2026-12-04T21:33:53.224Z",
+              "turn_id": "01a242fa-3b54-7cd1-9f65-c746f2824146",
+              "usage": {
+                "input_tokens": 33283,
+                "cached_input_tokens": 33024,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 152,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33435
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

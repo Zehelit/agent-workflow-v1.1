@@ -1,0 +1,22 @@
+{
+  "standalone": {
+    "version": "codex-cli 0.163.0",
+    "target": []
+  },
+  "desktop": {
+    "version": "codex-cli 0.173.0-alpha.4.1",
+    "target": [
+      {
+        "model": "gpt-6.2-sol",
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ]
+      }
+    ]
+  }
+}

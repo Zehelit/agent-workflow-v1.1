@@ -1,0 +1,130 @@
+{
+  "slots-1": {
+    "profile_slots": 1,
+    "wall_seconds": 160.875,
+    "jobs": {
+      "validation": {
+        "task_id": "acbde6c6-1a95-4ff9-af8a-fda153fcd96c",
+        "task_status": "completed",
+        "session_id": "01a24326-dd3a-7ab3-ba87-753b0d3662d2",
+        "answer": "2",
+        "error": "",
+        "expected": "2",
+        "created_at_ms": 1796422948615,
+        "last_product_update_ms": 1796423025600,
+        "accepted": true,
+        "native": {
+          "thread_id": "01a24326-dd3a-7ab3-ba87-753b0d3662d2",
+          "cli_version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24326-e4c0-7811-b7fc-0f8117e1099e": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "event": "task_started",
+              "clock": "2026-12-04T22:22:33.386Z",
+              "turn_id": "01a24326-e4c0-7811-b7fc-0f8117e1099e"
+            },
+            {
+              "event": "task_complete",
+              "clock": "2026-12-04T22:22:38.487Z",
+              "turn_id": "01a24326-e4c0-7811-b7fc-0f8117e1099e"
+            }
+          ],
+          "responses": {
+            "resp_037027b8027461a4016b133d2b5d7087d28195e360bc46b49e": {
+              "turn_id": "01a24326-e4c0-7811-b7fc-0f8117e1099e",
+              "usage": {
+                "input_tokens": 33095,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 5,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33100
+              }
+            }
+          }
+        }
+      },
+      "pricing": {
+        "task_id": "79f88a87-16a6-493c-ac42-34555103e6dd",
+        "task_status": "completed",
+        "session_id": "01a24328-0b58-70a1-bd7f-ed2f6bd85bec",
+        "answer": "65",
+        "error": "",
+        "expected": "65",
+        "created_at_ms": 1796422948768,
+        "last_product_update_ms": 1796423108662,
+        "accepted": true,
+        "native": {
+          "thread_id": "01a24328-0b58-70a1-bd7f-ed2f6bd85bec",
+          "cli_version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24328-11bd-7c12-95af-595a21d61a17": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "event": "task_started",
+              "clock": "2026-12-04T22:23:49.973Z",
+              "turn_id": "01a24328-11bd-7c12-95af-595a21d61a17"
+            },
+            {
+              "event": "task_complete",
+              "clock": "2026-12-04T22:23:54.666Z",
+              "turn_id": "01a24328-11bd-7c12-95af-595a21d61a17"
+            }
+          ],
+          "responses": {
+            "resp_0b83339fb78f3cd8016b133d77df5487d29de5e5e30044aa0e": {
+              "turn_id": "01a24328-11bd-7c12-95af-595a21d61a17",
+              "usage": {
+                "input_tokens": 33075,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 5,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33080
+              }
+            }
+          }
+        }
+      }
+    },
+    "milestones": [
+      {
+        "name": "validation",
+        "state": "running",
+        "seconds": 0.563
+      },
+      {
+        "name": "pricing",
+        "state": "queued",
+        "seconds": 0.563
+      },
+      {
+        "name": "validation",
+        "state": "completed",
+        "seconds": 77.484
+      },
+      {
+        "name": "pricing",
+        "state": "running",
+        "seconds": 77.484
+      },
+      {
+        "name": "pricing",
+        "state": "completed",
+        "seconds": 160.625
+      }
+    ],
+    "native_turn_overlap_seconds": 0
+  }
+}

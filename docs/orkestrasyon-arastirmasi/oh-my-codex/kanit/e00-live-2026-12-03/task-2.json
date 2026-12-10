@@ -1,0 +1,38 @@
+{
+  "subject": "Test: E00 independent fixture. Worker-1 implements validation.py: count strictly",
+  "description": "Write tests and verify: E00 independent fixture. Worker-1 implements validation.py: count strictly positive numbers from a provided sequence. Worker-2 implements pricing.py: sum squares of positive numbers in a provided sequence. Work only on your respective file in your assigned worktree, test it locally, and return the commit and completion evidence. Use only this temporary repo, no network, no further delegation.",
+  "status": "in_progress",
+  "owner": "worker-2",
+  "depends_on": [],
+  "role": "executor",
+  "delegation": {
+    "mode": "auto",
+    "max_parallel_subtasks": 3,
+    "required_parallel_probe": true,
+    "spawn_before_serial_search_threshold": 3,
+    "child_model_policy": "standard",
+    "child_model": "gpt-6.2-sol",
+    "subtask_candidates": [
+      "Test probe: identify existing coverage and missing regression checks."
+    ],
+    "child_report_format": "bullets",
+    "skip_allowed_reason_required": true
+  },
+  "requires_code_change": true,
+  "id": "2",
+  "created_at": "2026-12-03T07:54:52.620Z",
+  "version": 2,
+  "coordination": {
+    "mode": "lightweight",
+    "activation_reasons": [
+      "explicit_independent_fanout"
+    ],
+    "source": "synthesized"
+  },
+  "claim": {
+    "owner": "worker-2",
+    "token": "64697af8-e732-4144-b0a6-18b191d303f2",
+    "claimed_at": "2026-12-03T07:55:35.686Z",
+    "leased_until": "2026-12-03T08:10:35.686Z"
+  }
+}

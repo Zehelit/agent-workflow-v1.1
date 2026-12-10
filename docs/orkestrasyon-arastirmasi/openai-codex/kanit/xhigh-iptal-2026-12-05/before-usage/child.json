@@ -1,0 +1,43 @@
+[
+  {
+    "line": 1,
+    "timestamp": "2026-12-05T17:03:28.765Z",
+    "type": "session_meta",
+    "payload": {
+      "id": "01a24729-24db-7121-843b-bc0fbf002a81",
+      "session_id": "01a24729-0a41-7102-859a-643237c36d22",
+      "cli_version": "0.174.0",
+      "model_provider": "openai"
+    }
+  },
+  {
+    "line": 2,
+    "timestamp": "2026-12-05T17:03:28.765Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_started",
+      "turn_id": "01a24729-257a-7d91-ac89-fcec12808062",
+      "root_turn_id": "01a24729-0e73-7173-b079-13eb20d765f0"
+    }
+  },
+  {
+    "line": 3,
+    "timestamp": "2026-12-05T17:03:28.775Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 4,
+    "timestamp": "2026-12-05T17:03:28.779Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "turn_aborted",
+      "turn_id": "01a24729-257a-7d91-ac89-fcec12808062",
+      "root_turn_id": "01a24729-0e73-7173-b079-13eb20d765f0",
+      "reason": "interrupted"
+    }
+  }
+]

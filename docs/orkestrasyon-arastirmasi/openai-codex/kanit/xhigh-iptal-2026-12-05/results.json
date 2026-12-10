@@ -1,0 +1,51 @@
+[
+  {
+    "arm": "before-usage",
+    "parent": "01a24729-0a41-7102-859a-643237c36d22",
+    "parent_turn": "01a24729-0e73-7173-b079-13eb20d765f0",
+    "child": "01a24729-24db-7121-843b-bc0fbf002a81",
+    "child_turn": "01a24729-257a-7d91-ac89-fcec12808062",
+    "interrupt_requested_at": "2026-12-05T17:03:28.771143+00:00",
+    "interrupt_response": {},
+    "child_terminal": "interrupted",
+    "parent_terminal": "completed"
+  },
+  {
+    "arm": "after-usage",
+    "parent": "01a24729-ad0e-7af2-b9fd-d0d106d7e02f",
+    "parent_turn": "01a24729-addf-7c92-9916-d3bbecfc5ed4",
+    "child": "01a24729-c78f-7b40-aa8d-12f22b8692a1",
+    "child_turn": "01a24729-c843-73d0-98ee-8950deeec842",
+    "trigger": {
+      "method": "thread/tokenUsage/updated",
+      "at": "2026-12-05T17:04:18.746812+00:00",
+      "params": {
+        "threadId": "01a24729-c78f-7b40-aa8d-12f22b8692a1",
+        "turnId": "01a24729-c843-73d0-98ee-8950deeec842",
+        "tokenUsage": {
+          "total": {
+            "totalTokens": 21486,
+            "inputTokens": 21427,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "last": {
+            "totalTokens": 21486,
+            "inputTokens": 21427,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 59,
+            "reasoningOutputTokens": 0
+          },
+          "modelContextWindow": 570000
+        }
+      }
+    },
+    "interrupt_requested_at": "2026-12-05T17:04:18.746812+00:00",
+    "interrupt_response": {},
+    "child_terminal": "interrupted",
+    "parent_terminal": "completed"
+  }
+]

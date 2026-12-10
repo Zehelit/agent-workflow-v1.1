@@ -1,0 +1,39 @@
+{
+  "candidate": "Context Mode",
+  "local_date": "2026-12-03",
+  "source": "https://github.com/mksglu/context-mode",
+  "revision": "1b35f94992a8e3f1ccd770a9fdb822b72971c958",
+  "stable": "v2.2.4",
+  "stable_commit": "cd8c0d231998b7742e15c8dea9113b6f4471f90f",
+  "source_and_build_diff_files": 0,
+  "os": "Windows x64",
+  "node": "24.21.0",
+  "git_bash": "2.56.1.windows.2 portable",
+  "git_bash_archive_sha256": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+  "provider": null,
+  "model": null,
+  "evidence": {
+    "CM-01": "live",
+    "CM-02": "live",
+    "CM-03": "live",
+    "CM-04": "live and blocked",
+    "CM-05": "mock and blocked",
+    "CM-06": "live and mock",
+    "CM-07": "blocked",
+    "CM-08": "mock and live"
+  },
+  "reproduction": [
+    "npm install --ignore-scripts --no-package-lock",
+    "node build/build.mjs --out <bundle>",
+    "node build/build.mjs --generated-only",
+    "node probe.mjs <checkout> <bundle> <fixture-output>",
+    "node bench/run.mjs --bundle <bundle> --runs 3 c-batch d-externalize e-continuity"
+  ],
+  "sha256": {
+    "probe.mjs": "63f0a2642935390a8cefa26665bd665f87e398cc150db23a59b0c125bcb5aad9",
+    "probe-results.json": "e88513e34637fa0d53f6ec866caa4c19f2cf979263404ede7459cf56ebef7034",
+    "boundary-results.json": "c623f625fbacd1c1904f89c436a5bf39410f35cf3b4eb0906ec25d3686fdddcb",
+    "tokenizer-proof.json": "7d24d8759d467dc52990fd9aab30bcec3bfd6677bf8b925023e2978f97a45522",
+    "test-benchmark-summary.json": "a7d03e65dc6dc826b0886c6f4fc4c86e81547be09d7720e814df6b790ed2b25c"
+  }
+}

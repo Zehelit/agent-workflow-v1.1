@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-12-05T04:45:15.356393+00:00",
+  "team": "fixture-with-two-work-7626c396",
+  "worker_count": 2,
+  "seed": "dcc08be771a5deca5525632c694b2e9439dbdc49",
+  "policy": {
+    "worker_launch_mode": "interactive",
+    "display_mode": "split_pane",
+    "dispatch_mode": "hook_preferred_with_fallback",
+    "dispatch_ack_timeout_ms": 2000
+  },
+  "workers": {
+    "worker-1": {
+      "pane": "%5",
+      "pid": 41776,
+      "head": "dcc08be771a5deca5525632c694b2e9439dbdc49",
+      "committed_files": [],
+      "dirty_files": [],
+      "task": {
+        "id": "1",
+        "status": "pending",
+        "owner": "worker-1",
+        "version": 1
+      },
+      "worker": {
+        "state": "unknown",
+        "reason": "codex_startup_direct_no_evidence:ready_prompt",
+        "updated_at": "2026-12-05T04:44:06.026Z"
+      },
+      "acceptance": {
+        "cases_passed": 0,
+        "file_exists": false
+      },
+      "native": []
+    },
+    "worker-2": {
+      "pane": "%9",
+      "pid": 28256,
+      "head": "dcc08be771a5deca5525632c694b2e9439dbdc49",
+      "committed_files": [],
+      "dirty_files": [],
+      "task": {
+        "id": "2",
+        "status": "pending",
+        "owner": "worker-2",
+        "version": 1
+      },
+      "worker": {
+        "state": "unknown",
+        "reason": "codex_startup_direct_no_evidence:ready_prompt",
+        "updated_at": "2026-12-05T04:44:06.148Z"
+      },
+      "acceptance": {
+        "cases_passed": 0,
+        "file_exists": false
+      },
+      "native": []
+    }
+  }
+}

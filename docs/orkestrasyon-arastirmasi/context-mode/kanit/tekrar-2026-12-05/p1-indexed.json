@@ -1,0 +1,180 @@
+{
+  "arm": "p1-indexed",
+  "style": "indexed",
+  "seconds": 17.218,
+  "status": "completed",
+  "accepted": true,
+  "expected": {
+    "critical_id": "3893fe53b443",
+    "exit_code": 17
+  },
+  "answer": {
+    "critical_id": "3893fe53b443",
+    "exit_code": 17
+  },
+  "fixture_sha256": "b89e01850c3d5cb4acf050cea76d1313a8897a5f50af9aefadb23ae6136fa17f",
+  "fixture_bytes": 80287,
+  "activities": [],
+  "source": {
+    "agent_path": "/root",
+    "thread_id": "01a2430c-c7c3-7032-a50e-3ea5d00fef21",
+    "file": "rollout.json",
+    "turns": {
+      "01a2430c-d744-7e40-bf83-a44419a0cdef": {
+        "started_at": "2026-12-04T21:54:04.864Z",
+        "end": "2026-12-04T21:54:17.723Z",
+        "status": "task_complete",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "responses": 4,
+        "usage": {
+          "input_tokens": 93170,
+          "cached_input_tokens": 68224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 236,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 93406,
+          "uncached_input_tokens": 24946,
+          "uncached_input_plus_output": 25182
+        }
+      }
+    },
+    "tools": [
+      {
+        "name": "exec",
+        "line": 17,
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef"
+      },
+      {
+        "name": "exec",
+        "line": 21,
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef"
+      },
+      {
+        "name": "exec",
+        "line": 26,
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef"
+      }
+    ],
+    "response_count": 4,
+    "duplicates": 0,
+    "rollout_token_count_matched": true,
+    "usage": {
+      "input_tokens": 93170,
+      "cached_input_tokens": 68224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 236,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 93406,
+      "uncached_input_tokens": 24946,
+      "uncached_input_plus_output": 25182
+    },
+    "responses": [
+      {
+        "response_id": "resp_044c350a7c9921af016b13367deadc87d2a7408700be1456ce",
+        "thread_id": "01a2430c-c7c3-7032-a50e-3ea5d00fef21",
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "root_turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "timestamp": "2026-12-04T21:54:08.003Z",
+        "line": 18,
+        "phase": "other_tool",
+        "usage": {
+          "input_tokens": 21992,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 55,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22047
+        }
+      },
+      {
+        "response_id": "resp_044c350a7c9921af016b13368066d487d28f6dd8266481867b",
+        "thread_id": "01a2430c-c7c3-7032-a50e-3ea5d00fef21",
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "root_turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "timestamp": "2026-12-04T21:54:11.414Z",
+        "line": 22,
+        "phase": "other_tool",
+        "usage": {
+          "input_tokens": 22881,
+          "cached_input_tokens": 21888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 94,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22975
+        }
+      },
+      {
+        "response_id": "resp_044c350a7c9921af016b1336841e3087d2b8d6ccb364143b53",
+        "thread_id": "01a2430c-c7c3-7032-a50e-3ea5d00fef21",
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "root_turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "timestamp": "2026-12-04T21:54:15.789Z",
+        "line": 27,
+        "phase": "other_tool",
+        "usage": {
+          "input_tokens": 23828,
+          "cached_input_tokens": 22784,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 61,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 23889
+        }
+      },
+      {
+        "response_id": "resp_044c350a7c9921af016b133688202087d2a971285238374566",
+        "thread_id": "01a2430c-c7c3-7032-a50e-3ea5d00fef21",
+        "turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "root_turn_id": "01a2430c-d744-7e40-bf83-a44419a0cdef",
+        "timestamp": "2026-12-04T21:54:17.697Z",
+        "line": 33,
+        "phase": "answer",
+        "usage": {
+          "input_tokens": 24469,
+          "cached_input_tokens": 23552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 26,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24495
+        }
+      }
+    ]
+  },
+  "tool_output_records": [
+    {
+      "name": "exec",
+      "call_id": "call_74530717dd5c45bba7e88e2368b11066",
+      "context_mode_calls": [],
+      "rollout_output_bytes": 3607,
+      "marker_in_rollout_output": false,
+      "approval_refused": false,
+      "truncation_in_rollout_output": false
+    },
+    {
+      "name": "exec",
+      "call_id": "call_ad285b8db85c40109bda66cb952e8c9e",
+      "context_mode_calls": [
+        "ctx_execute"
+      ],
+      "rollout_output_bytes": 2889,
+      "marker_in_rollout_output": false,
+      "approval_refused": false,
+      "truncation_in_rollout_output": false
+    },
+    {
+      "name": "exec",
+      "call_id": "call_c6a303e365c443b2a8132ddbee730672",
+      "context_mode_calls": [
+        "ctx_search"
+      ],
+      "rollout_output_bytes": 1993,
+      "marker_in_rollout_output": true,
+      "approval_refused": false,
+      "truncation_in_rollout_output": false
+    }
+  ],
+  "mcp_tool_counts": {
+    "context_mode": 2,
+    "other_servers": 4
+  }
+}

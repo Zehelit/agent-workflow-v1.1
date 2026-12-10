@@ -1,0 +1,16 @@
+{
+  "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "selector_sha256": "ea6141042424e2aa2ca56ed73d909ee11c6908e92f504020a2aa8bc44edbe13e",
+  "verified_payload": 44,
+  "publish": "first publish, repeated publish, promotion, historical binding and rollback passed",
+  "incomplete_namespace": "{\"error\": \"missing or oversized release record\"}",
+  "publication_lock": "blocked publisher, retained lock, unaffected reads",
+  "republish_from_installed_path": "{\"error\": \"{\\\"error\\\": \\\"installation overlaps executing source\\\", \\\"code\\\": \\\"CANDIDATE_REFUSED\\\", \\\"field\\\": \\\"$\\\"}\"}",
+  "status_binds_new_run": {
+    "before": "current",
+    "status": "inactive",
+    "after": "bound"
+  },
+  "no_mapping": "{\"error\": \"run package is not registered; recover the original approved package and receipt\"}",
+  "broken_relative_file_links": []
+}

@@ -1,0 +1,30 @@
+{
+  "candidate": "Superpowers",
+  "local_date": "2026-12-03",
+  "source_revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "main": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "version": "v7.0.2",
+  "os": "Windows x64",
+  "node": "24.21.0",
+  "git_bash": "2.56.1.windows.2",
+  "host": "Codex App Server 0.173.0",
+  "provider": "scripted loopback, 11 input and 7 output per response",
+  "tools": [
+    "python -X utf8 -B workflow-probe.py <checkout> <fresh-root> <bash> <native_fixture.py> <codex-app-server.exe>",
+    "python -X utf8 -B codex-skill-probe.py <checkout> <codex-app-server.exe> <fresh-root>",
+    "bash scripts/package-codex-plugin.sh --format tar.gz --metadata-source <fixture-metadata> --output <archive>"
+  ],
+  "sha256": {
+    "accounting-and-acceptance-audit.json": "39c96321f834abde641c16df5d3cce6c9ea9b0abc52609d6a2212156f0bb706f",
+    "codex-skill-probe.py": "224c94f941da9c6889f39cf3ff1057bc08d95d14d53ba9cc08d4e1cb2aa4dc54",
+    "final-review.diff": "142cc1e759f43aa73a412877c8b5cf30e1e3fa7c5d9aa788dc5f4337d5f9d44f",
+    "first-review.diff": "0d73ee0a58aff99b623f7a6d3f041fee04a88c59b81fc8f32b65ffd138face56",
+    "followup-review.diff": "b77722597a2d76b288bae64d830b3b424c568dd1bc92806252a8db29d4d36b83",
+    "package-observations.json": "4177f840a93ffc24900de21fa046cfe7c5fb5e9870e010824c4c4dcd23b7c0ac",
+    "second-review.diff": "d612d6447fea120e8717c4f343cf43d616d09c96c930fe6ae12031aa8822a4fd",
+    "skills-observations.json": "962c2fee8dd486ae36970f7a0bb4558262e843cdc1a56c40aa166d3e33d7cb2d",
+    "targeted-tests.json": "f42773728d27dbd6c1473a8fdf4513dbc56b5b73329d98000da10407a2465b77",
+    "workflow-observations.json": "5f8d3b16bd1e6465c9748e4764154f016354e107b9793ed210579a7b6b30dc41",
+    "workflow-probe.py": "d013045ec3365ece6d1584cbfc00bf57d62f3515c7294c22d94bd30ec3df9736"
+  }
+}

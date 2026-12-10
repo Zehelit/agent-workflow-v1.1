@@ -1,0 +1,141 @@
+{
+  "manifest_sha256": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "verified_payload_files": 44,
+  "python": "3.12.14",
+  "verified_payload_unchanged_after_tests": true,
+  "checks": "Every listed observation is asserted before JSON emission.",
+  "inputs": "Synthetic local fixture observations; no live goal, native spawn, account, or watcher.",
+  "temporary_tree_removed": true,
+  "results": {
+    "normal": {
+      "evidence": "observed normal core lifecycle with synthetic external observations",
+      "uncertain_duplicate_refused": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "reconcile uncertain dispatch first"
+      },
+      "finish_during_execution_refused": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "writer still running or unknown"
+      },
+      "done_before_review": [
+        "done",
+        "pending",
+        "retained"
+      ],
+      "missing_review_refused": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "independent accepted review with distinct native identities required"
+      },
+      "distinct_session_review": {
+        "state": "accepted",
+        "independent": true,
+        "review_task": "reviewer",
+        "basis": "independent_review"
+      },
+      "restored_bytes_match": true,
+      "current_checkpoint_tasks": [
+        "author",
+        "reviewer"
+      ],
+      "closed": "complete"
+    },
+    "compact": {
+      "evidence": "observed old checkpoint accepted by compact",
+      "before_tasks": [
+        "late"
+      ],
+      "after_tasks": [],
+      "archive_tasks": [],
+      "archive_files": [],
+      "later_file_still_on_disk": true,
+      "status": "active",
+      "scope": "Core state and this checkpoint; other journals can retain evidence."
+    },
+    "complete": {
+      "evidence": "observed old checkpoint accepted by complete",
+      "before_tasks": [
+        "late"
+      ],
+      "after_tasks": [
+        "late"
+      ],
+      "archive_tasks": [],
+      "archive_files": [],
+      "later_file_still_on_disk": true,
+      "status": "complete",
+      "scope": "Core state and this checkpoint; other journals can retain evidence."
+    },
+    "restore": {
+      "evidence": "reproduced file-to-directory difference",
+      "regular_edit_restore": true,
+      "closure_refused_changed_file_already_in_checkpoint": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "project changed after checkpoint: saved.txt"
+      },
+      "directory_replacement_refusal": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "claim exact files, not directories"
+      },
+      "checkpoint_bytes_still_match": true,
+      "new_destination_created_on_refusal": false
+    },
+    "ordering": {
+      "evidence": "older observations within TTL replaced newer ones",
+      "usage_at_before_after": [
+        1800000020,
+        1800000010
+      ],
+      "horizon_seconds_before_after": [
+        680.0,
+        null
+      ],
+      "inventory_at_before_after": [
+        1800000020,
+        1800000010
+      ],
+      "status_before_after": [
+        "idle",
+        "running"
+      ],
+      "outside_inventory_ttl": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "fresh observed inventory required"
+      },
+      "scope": "Core observations; watcher was not started."
+    },
+    "context_and_status": {
+      "evidence": "observed installed renderer and pinned candidate subprocesses plus core option comparison",
+      "renderer_exit": 2,
+      "renderer_code": "CONTEXT_IO",
+      "attempted_state": ".agent-workflow-v1-1/state.json",
+      "existing_run_state": ".agent-workflow-v1-1/runs/context/state.json",
+      "flat_copy_control_exit": 1,
+      "flat_copy_control_rendered_context_version": 1,
+      "unrelated_task_blockers": [
+        {
+          "code": "DEPENDENCY_NOT_ACCEPTED",
+          "task_id": "later",
+          "detail": "first"
+        }
+      ],
+      "summary_prepare": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "current context has unresolved blockers"
+      },
+      "ordinary_prepare_task": "first",
+      "candidate_validate_exit": 0,
+      "state_present_before_status": false,
+      "candidate_status_exit": 0,
+      "state_after_status": {
+        "schema_version": 2,
+        "status": "inactive",
+        "tasks": {}
+      },
+      "retry_pin_before_after": [
+        null,
+        "865c87b458bd7ee0e2ed0d3de19a32ff5ab41dbba9b62f7da27a8235544ff701"
+      ],
+      "limit": "Observed status changes the missing-state fingerprint. No failed watcher startup or actual retry exercised here."
+    }
+  }
+}

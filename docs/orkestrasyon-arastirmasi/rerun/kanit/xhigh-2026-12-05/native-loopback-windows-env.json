@@ -1,0 +1,74 @@
+{
+  "fixture_directory": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\rerun-native-loopback-s8x1isa6",
+  "exit": 1,
+  "requests": [
+    {
+      "actor": "parent",
+      "effort": "xhigh",
+      "model": "gpt-6.2-sol",
+      "delegate_tool": [],
+      "received_worker_answers": false
+    }
+  ],
+  "output_tail": "Rerun native parent opened: c8f8yl67nrigjfjc38kre\n{\"level\":40,\"time\":1796494901928,\"pid\":28996,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\nAI SDK Warning System: To turn off warning logging, set the AI_SDK_LOG_WARNINGS global to false.\n{\"level\":30,\"time\":1796494902862,\"pid\":28996,\"hostname\":\"pc\",\"agent\":\"h773gt6lt6f3xfukerbec\",\"provider\":\"codex\",\"cachedInputTokens\":0,\"costMicros\":null,\"msg\":\"run usage\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n{\"level\":40,\"time\":1796494902901,\"pid\":28996,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\n{\"accepted\":false,\"status\":\"done\",\"childStates\":[],\"nativeRoles\":[\"parent\"]}\n",
+  "error_tail": "[WARN] Codex App Server Provider: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server: autoApprove overrides approvalPolicy for server-initiated approval requests.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"tools\" is not supported. Codex CLI does not support tools; it will be ignored.\nAI SDK Warning (codex-app-server / gpt-6.2-sol): The feature \"toolChoice\" is not supported. Codex CLI does not support toolChoice; it will be ignored.\n",
+  "product_and_native": {
+    "parentAnswer": "FIXTURE-DID-NOT-RECEIVE-ANSWERS",
+    "accepted": false,
+    "delegateFrames": [],
+    "native": [
+      {
+        "role": "parent",
+        "threadId": "01a24770-c42f-7882-acc4-bbe7c7de8817",
+        "contexts": [
+          {
+            "timestamp": "2026-12-05T18:21:42.536Z",
+            "turnId": "01a24770-c457-77e3-92b0-8f3f1523d4c3",
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "usage": [
+          {
+            "timestamp": "2026-12-05T18:21:42.736Z",
+            "responseId": "resp_e5d6e5879c1f4e88a3ef812b43b69550",
+            "threadId": "01a24770-c42f-7882-acc4-bbe7c7de8817",
+            "usage": {
+              "input_tokens": 19,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 24
+            }
+          }
+        ],
+        "terminal": [
+          {
+            "timestamp": "2026-12-05T18:21:42.386Z",
+            "type": "task_started",
+            "turnId": "01a24770-c457-77e3-92b0-8f3f1523d4c3"
+          },
+          {
+            "timestamp": "2026-12-05T18:21:42.810Z",
+            "type": "task_complete",
+            "turnId": "01a24770-c457-77e3-92b0-8f3f1523d4c3"
+          }
+        ]
+      }
+    ],
+    "runId": "c8f8yl67nrigjfjc38kre",
+    "effortOrigin": "isolated Codex connection config",
+    "parentRun": {
+      "status": "done",
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "inputTokens": 19,
+      "outputTokens": 5,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0,
+      "totalTokens": 24
+    },
+    "streamErrors": []
+  }
+}

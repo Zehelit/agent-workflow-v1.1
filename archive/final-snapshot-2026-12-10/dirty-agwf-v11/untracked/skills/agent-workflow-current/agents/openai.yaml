@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agent Workflow (current)"
+  short_description: "Use the approved AGWF release for each run"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,16 @@
+[
+  {
+    "event": "session_meta",
+    "provider": "fixture",
+    "session": "01a24763-e53c-7812-a986-5471e6ce9983"
+  },
+  {
+    "event": "task_started",
+    "turn": "01a24763-e563-7070-8123-acb626b1c2d2"
+  },
+  {
+    "event": "turn_context",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh"
+  }
+]

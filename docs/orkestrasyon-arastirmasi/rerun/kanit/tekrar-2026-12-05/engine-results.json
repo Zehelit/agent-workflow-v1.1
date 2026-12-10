@@ -1,0 +1,206 @@
+{
+  "results": {
+    "AB": {
+      "runId": "4r7mzcfjty6j5m51mrcam",
+      "run": {
+        "id": "4r7mzcfjty6j5m51mrcam",
+        "agentId": "q9kh3afpf99vhi7a5p0hv",
+        "sessionId": "d0swial437ziomo0n8m2e",
+        "status": "done",
+        "stepCount": 2,
+        "usageJson": "{\"inputTokens\":20,\"inputTokenDetails\":{\"noCacheTokens\":20,\"cacheReadTokens\":0},\"outputTokens\":10,\"outputTokenDetails\":{\"textTokens\":10,\"reasoningTokens\":0},\"totalTokens\":30,\"reasoningTokens\":0,\"cachedInputTokens\":0}",
+        "provider": "custom",
+        "model": "scripted",
+        "triggerSource": "chat",
+        "triggerSlug": null,
+        "checkinJson": null,
+        "costMicros": null,
+        "inputTokens": 20,
+        "outputTokens": 10,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 30,
+        "starterKind": "api",
+        "starterId": null,
+        "startedAt": "2026-12-04T21:57:41.070Z",
+        "finishedAt": "2026-12-04T21:57:41.490Z",
+        "error": null,
+        "exitCode": null,
+        "scriptOutput": null
+      },
+      "finalChildProgress": [
+        {
+          "title": "A",
+          "status": "done",
+          "failures": 0
+        },
+        {
+          "title": "B",
+          "status": "done",
+          "failures": 0
+        }
+      ],
+      "file": "B",
+      "finishedAnswer": true
+    },
+    "BA": {
+      "runId": "8dszh598i83i4ypp0yotu",
+      "run": {
+        "id": "8dszh598i83i4ypp0yotu",
+        "agentId": "q9kh3afpf99vhi7a5p0hv",
+        "sessionId": "3t3u4ld66t8cjtbsy4dne",
+        "status": "done",
+        "stepCount": 2,
+        "usageJson": "{\"inputTokens\":20,\"inputTokenDetails\":{\"noCacheTokens\":20,\"cacheReadTokens\":0},\"outputTokens\":10,\"outputTokenDetails\":{\"textTokens\":10,\"reasoningTokens\":0},\"totalTokens\":30,\"reasoningTokens\":0,\"cachedInputTokens\":0}",
+        "provider": "custom",
+        "model": "scripted",
+        "triggerSource": "chat",
+        "triggerSlug": null,
+        "checkinJson": null,
+        "costMicros": null,
+        "inputTokens": 20,
+        "outputTokens": 10,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 30,
+        "starterKind": "api",
+        "starterId": null,
+        "startedAt": "2026-12-04T21:57:41.812Z",
+        "finishedAt": "2026-12-04T21:57:42.084Z",
+        "error": null,
+        "exitCode": null,
+        "scriptOutput": null
+      },
+      "finalChildProgress": [
+        {
+          "title": "A",
+          "status": "done",
+          "failures": 0
+        },
+        {
+          "title": "B",
+          "status": "done",
+          "failures": 0
+        }
+      ],
+      "file": "A",
+      "finishedAnswer": true
+    },
+    "EMPTY": {
+      "runId": "pkohigq9kbjlo4eaka3nv",
+      "run": {
+        "id": "pkohigq9kbjlo4eaka3nv",
+        "agentId": "q9kh3afpf99vhi7a5p0hv",
+        "sessionId": "mc456nhfo4divm02ip6m4",
+        "status": "done",
+        "stepCount": 2,
+        "usageJson": "{\"inputTokens\":20,\"inputTokenDetails\":{\"noCacheTokens\":20,\"cacheReadTokens\":0},\"outputTokens\":10,\"outputTokenDetails\":{\"textTokens\":10,\"reasoningTokens\":0},\"totalTokens\":30,\"reasoningTokens\":0,\"cachedInputTokens\":0}",
+        "provider": "custom",
+        "model": "scripted",
+        "triggerSource": "chat",
+        "triggerSlug": null,
+        "checkinJson": null,
+        "costMicros": null,
+        "inputTokens": 20,
+        "outputTokens": 10,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 30,
+        "starterKind": "api",
+        "starterId": null,
+        "startedAt": "2026-12-04T21:57:42.097Z",
+        "finishedAt": "2026-12-04T21:57:52.328Z",
+        "error": null,
+        "exitCode": null,
+        "scriptOutput": null
+      },
+      "finalChildProgress": [
+        {
+          "title": "Empty",
+          "status": "error",
+          "failures": 0
+        }
+      ],
+      "finishedAnswer": true
+    },
+    "LATE": {
+      "runId": "ywl2b3zs81n7kua54649t",
+      "run": {
+        "id": "ywl2b3zs81n7kua54649t",
+        "agentId": "q9kh3afpf99vhi7a5p0hv",
+        "sessionId": "hp24kf889dmxd11teyfv6",
+        "status": "done",
+        "stepCount": 2,
+        "usageJson": "{\"inputTokens\":20,\"inputTokenDetails\":{\"noCacheTokens\":20,\"cacheReadTokens\":0},\"outputTokens\":10,\"outputTokenDetails\":{\"textTokens\":10,\"reasoningTokens\":0},\"totalTokens\":30,\"reasoningTokens\":0,\"cachedInputTokens\":0}",
+        "provider": "custom",
+        "model": "scripted",
+        "triggerSource": "chat",
+        "triggerSlug": null,
+        "checkinJson": null,
+        "costMicros": null,
+        "inputTokens": 20,
+        "outputTokens": 10,
+        "cachedInputTokens": 0,
+        "reasoningTokens": 0,
+        "totalTokens": 30,
+        "starterKind": "api",
+        "starterId": null,
+        "startedAt": "2026-12-04T21:57:52.337Z",
+        "finishedAt": "2026-12-04T21:57:52.572Z",
+        "error": null,
+        "exitCode": null,
+        "scriptOutput": null
+      },
+      "finalChildProgress": [
+        {
+          "title": "Late",
+          "status": "done",
+          "failures": 0
+        }
+      ],
+      "finishedAnswer": true
+    }
+  },
+  "trace": [
+    {
+      "kind": "parent_tool_result",
+      "label": "PARENT-AB<now>\n2026-12-04T21:57:41Z (Friday, 4 December 2026, 21:57 UTC)\n</now>",
+      "summary": "## Task 1 — A\nWROTE-AB-A\n\n## Task 2 — B\nWROTE-AB-B"
+    },
+    {
+      "kind": "parent_tool_result",
+      "label": "PARENT-BA<now>\n2026-12-04T21:57:41Z (Friday, 4 December 2026, 21:57 UTC)\n</now>",
+      "summary": "## Task 1 — A\nWROTE-BA-A\n\n## Task 2 — B\nWROTE-BA-B"
+    },
+    {
+      "kind": "provider_stream_error",
+      "id": 16,
+      "after_text": false
+    },
+    {
+      "kind": "provider_stream_error",
+      "id": 17,
+      "after_text": false
+    },
+    {
+      "kind": "provider_stream_error",
+      "id": 18,
+      "after_text": false
+    },
+    {
+      "kind": "parent_tool_result",
+      "label": "PARENT-EMPTY<now>\n2026-12-04T21:57:42Z (Friday, 4 December 2026, 21:57 UTC)\n</now>",
+      "summary": "## Task 1 — Empty\n(stopped: [object Object])"
+    },
+    {
+      "kind": "provider_stream_error",
+      "id": 22,
+      "after_text": true
+    },
+    {
+      "kind": "parent_tool_result",
+      "label": "PARENT-LATE<now>\n2026-12-04T21:57:52Z (Friday, 4 December 2026, 21:57 UTC)\n</now>",
+      "summary": "## Task 1 — Late\nPARTIAL-BEFORE-FAILURE"
+    }
+  ]
+}

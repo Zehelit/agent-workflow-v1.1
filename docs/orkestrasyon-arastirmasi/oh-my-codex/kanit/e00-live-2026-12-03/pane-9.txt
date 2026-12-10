@@ -1,0 +1,15 @@
+› dependent-fixtu-087eb3fe/workers/worker-2/Re…
+  └ Validation fixture.
+    Pricing fixture.
+
+    + 4 lines (ctrl+t to expand)
+
+◦ Switching scope (33s • esc to interrupt)
+  └ Tip: Press f3 to search this conversation.
+
+
+› Ask Codex to do anything
+
+  GPT-6.2-Sol medium · ~\AppData\Local\Temp\e00-
+  native-20261203-3657ec6f\cancel · Read inbox…
+  ← for agents         ⚠ 1 warning · f2 to view

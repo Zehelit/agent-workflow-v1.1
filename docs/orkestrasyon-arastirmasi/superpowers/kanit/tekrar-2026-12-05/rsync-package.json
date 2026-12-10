@@ -1,0 +1,5 @@
+{
+  "source": "https://repo.msys2.org/msys/x86_64/rsync-3.5.2-2-x86_64.pkg.tar.zst",
+  "licensePage": "https://packages.msys2.org/packages/rsync",
+  "sha256": "e27c183d8af0ed250dc7502ba3b4aebe5c32086c4252fe4f16a4cff328c8e803"
+}

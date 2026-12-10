@@ -1,0 +1,23 @@
+{
+  "mode": "source",
+  "activity": [
+    {
+      "attempts": [
+        {
+          "exit": 0,
+          "not_ready": false
+        }
+      ],
+      "submit_exit": 0
+    },
+    {
+      "attempts": [
+        {
+          "exit": 0,
+          "not_ready": false
+        }
+      ],
+      "submit_exit": 0
+    }
+  ]
+}

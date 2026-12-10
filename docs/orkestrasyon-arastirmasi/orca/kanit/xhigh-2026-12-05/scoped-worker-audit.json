@@ -1,0 +1,509 @@
+{
+  "orca-goal-direct": {
+    "acceptance": {
+      "validation": {
+        "worktree": "validation",
+        "passed": true,
+        "answer": "2"
+      },
+      "pricing": {
+        "worktree": "pricing",
+        "passed": true,
+        "answer": "65"
+      }
+    },
+    "native": {
+      "validation": [
+        {
+          "thread_id": "01a2448e-2e59-7562-9a02-82db80cb348a",
+          "version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a2448e-4f63-7ef0-b2e8-3269465613f2": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-05T04:55:07.381Z",
+              "type": "task_started",
+              "turn_id": "01a2448e-4f63-7ef0-b2e8-3269465613f2"
+            },
+            {
+              "utc": "2026-12-05T04:55:44.402Z",
+              "type": "task_complete",
+              "turn_id": "01a2448e-4f63-7ef0-b2e8-3269465613f2"
+            }
+          ],
+          "responses": {
+            "resp_0940b4c9daa45a6d016b13992fa9b887d281a8e6c59654246b": {
+              "utc": "2026-12-05T04:55:17.057Z",
+              "turn_id": "01a2448e-4f63-7ef0-b2e8-3269465613f2",
+              "usage": {
+                "input_tokens": 23249,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 227,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23476
+              }
+            },
+            "resp_0940b4c9daa45a6d016b13993a37d087d2b6eaddee43e66709": {
+              "utc": "2026-12-05T04:55:27.095Z",
+              "turn_id": "01a2448e-4f63-7ef0-b2e8-3269465613f2",
+              "usage": {
+                "input_tokens": 23536,
+                "cached_input_tokens": 13696,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 204,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23740
+              }
+            },
+            "resp_0940b4c9daa45a6d016b139943e15c87d293501c9b545a36bd": {
+              "utc": "2026-12-05T04:55:43.421Z",
+              "turn_id": "01a2448e-4f63-7ef0-b2e8-3269465613f2",
+              "usage": {
+                "input_tokens": 24123,
+                "cached_input_tokens": 23680,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 522,
+                "reasoning_output_tokens": 88,
+                "total_tokens": 24645
+              }
+            }
+          }
+        }
+      ],
+      "pricing": [
+        {
+          "thread_id": "01a2448e-2d13-7de0-9b4a-f5a44259c5c4",
+          "version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a2448e-4d95-71a2-be84-2e4eedf286e3": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-05T04:55:06.757Z",
+              "type": "task_started",
+              "turn_id": "01a2448e-4d95-71a2-be84-2e4eedf286e3"
+            },
+            {
+              "utc": "2026-12-05T04:55:42.377Z",
+              "type": "task_complete",
+              "turn_id": "01a2448e-4d95-71a2-be84-2e4eedf286e3"
+            }
+          ],
+          "responses": {
+            "resp_03b3071a876381b0016b13992fad2887d2bf1794245e96417f": {
+              "utc": "2026-12-05T04:55:16.466Z",
+              "turn_id": "01a2448e-4d95-71a2-be84-2e4eedf286e3",
+              "usage": {
+                "input_tokens": 23271,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 192,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23463
+              }
+            },
+            "resp_03b3071a876381b0016b13993a2f7887d2a1f11f64a6067320": {
+              "utc": "2026-12-05T04:55:26.802Z",
+              "turn_id": "01a2448e-4d95-71a2-be84-2e4eedf286e3",
+              "usage": {
+                "input_tokens": 23528,
+                "cached_input_tokens": 23424,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 189,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23717
+              }
+            },
+            "resp_03b3071a876381b0016b13994396b887d28e5ed9a787bf2f24": {
+              "utc": "2026-12-05T04:55:41.404Z",
+              "turn_id": "01a2448e-4d95-71a2-be84-2e4eedf286e3",
+              "usage": {
+                "input_tokens": 24109,
+                "cached_input_tokens": 13696,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 423,
+                "reasoning_output_tokens": 66,
+                "total_tokens": 24532
+              }
+            }
+          }
+        }
+      ]
+    },
+    "receipt_evidence": {
+      "settle-await--4": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.531,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-1": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.5,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-12": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.5,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-17": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.516,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-23": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.547,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-28": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.485,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-34": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.5,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-40": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.578,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-6": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.516,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "start-pricing": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 24.437,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_36a99b19d868",
+        "taskId": "task_50a5ebcc1703",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "start-validation": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 24.859,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_f950e9524c93",
+        "taskId": "task_a4d333a865a5",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "tasks-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.609,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "tasks-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.625,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a4d333a865a5",
+            "title": "validation",
+            "dispatchId": "ctx_f950e9524c93",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_50a5ebcc1703",
+            "title": "pricing",
+            "dispatchId": "ctx_36a99b19d868",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_03af0fc7901d",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "workers-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 1.469,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_50a5ebcc1703",
+            "dispatchId": "ctx_36a99b19d868",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_f2ac4d7c-85bf-4fae-8fbc-375136fd1650",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_a4d333a865a5",
+            "dispatchId": "ctx_f950e9524c93",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_b55be4fc-74fd-4663-966f-d35293c46bc2",
+            "terminalState": "retained"
+          }
+        ]
+      },
+      "workers-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.688,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_50a5ebcc1703",
+            "dispatchId": "ctx_36a99b19d868",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_f2ac4d7c-85bf-4fae-8fbc-375136fd1650",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_a4d333a865a5",
+            "dispatchId": "ctx_f950e9524c93",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_b55be4fc-74fd-4663-966f-d35293c46bc2",
+            "terminalState": "retained"
+          }
+        ]
+      }
+    },
+    "observed_overlap_seconds_lower_bound": 34.996,
+    "cleanup": {
+      "server_pid": 32760,
+      "server_exit": 1,
+      "finished_at": "2026-12-05T04:56:26.108908+00:00"
+    }
+  }
+}

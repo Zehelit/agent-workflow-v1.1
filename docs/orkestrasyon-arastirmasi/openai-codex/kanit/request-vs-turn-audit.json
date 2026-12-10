@@ -1,0 +1,917 @@
+{
+  "desktop-mail-wait": {
+    "parent": {
+      "tokens": [
+        {
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "response_id": "resp_cd4af6a905f74ec98b024e288d2a2074",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "response_id": "resp_0bebb862e2ac4f608d5a76d61c863ef2",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "response_id": "resp_9e51c9ee518844fda47c90bc3e05ebad",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "response_id": "resp_d15bc374da52419dbe77c49e86ec2fd8",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "task_started",
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "utc": "2026-12-02T23:24:32.508Z"
+        },
+        {
+          "event": "task_complete",
+          "turn_id": "01a23912-f13f-7533-b41e-914be34c06f4",
+          "utc": "2026-12-02T23:24:33.770Z"
+        }
+      ]
+    },
+    "children": {
+      "01a23912-f2e9-7be3-bea2-dd8e4edd3266": {
+        "role": "/root/validation",
+        "tokens": [
+          {
+            "turn_id": "01a23912-f2f1-7821-b691-22e9904f9beb",
+            "response_id": "resp_434282d08e1a4bec87968fb96837dd6d",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a23912-f2f1-7821-b691-22e9904f9beb",
+            "response_id": "resp_0694c13500ef4274b80070c3a2645e95",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-f2f1-7821-b691-22e9904f9beb",
+            "utc": "2026-12-02T23:24:32.885Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-f2f1-7821-b691-22e9904f9beb",
+            "utc": "2026-12-02T23:24:33.591Z"
+          }
+        ]
+      },
+      "01a23912-f310-7721-8e19-ddfa104d5aaf": {
+        "role": "/root/pricing",
+        "tokens": [
+          {
+            "turn_id": "01a23912-f31f-7930-8ecf-ec82b89e10be",
+            "response_id": "resp_562949b6f9594fb1b1889ba7fa4ed2c4",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-f31f-7930-8ecf-ec82b89e10be",
+            "utc": "2026-12-02T23:24:32.935Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-f31f-7930-8ecf-ec82b89e10be",
+            "utc": "2026-12-02T23:24:33.444Z"
+          }
+        ]
+      }
+    },
+    "requests": [
+      {
+        "request_id": "resp_cd4af6a905f74ec98b024e288d2a2074",
+        "session_id": "01a23912-f10b-79a2-b7f7-3396002d774f",
+        "response_tools": [
+          "spawn_agent",
+          "spawn_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_434282d08e1a4bec87968fb96837dd6d",
+        "session_id": "/root/validation",
+        "response_tools": [
+          "send_message"
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_0bebb862e2ac4f608d5a76d61c863ef2",
+        "session_id": "01a23912-f10b-79a2-b7f7-3396002d774f",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_9e51c9ee518844fda47c90bc3e05ebad",
+        "session_id": "01a23912-f10b-79a2-b7f7-3396002d774f",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_562949b6f9594fb1b1889ba7fa4ed2c4",
+        "session_id": "/root/pricing",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/pricing"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_0694c13500ef4274b80070c3a2645e95",
+        "session_id": "/root/validation",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_d15bc374da52419dbe77c49e86ec2fd8",
+        "session_id": "01a23912-f10b-79a2-b7f7-3396002d774f",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          }
+        ]
+      }
+    ]
+  },
+  "desktop-mail-active": {
+    "parent": {
+      "tokens": [
+        {
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "response_id": "resp_6986c2978f6148c7b56f386feabbfabe",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "response_id": "resp_cda78b988d8a42daa5c82658a34ade11",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "response_id": "resp_a0db1180204b4ba09ae5358bdf8b0ce9",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "response_id": "resp_2d089f49a92f46dba193a1eb6ba7b8da",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "task_started",
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "utc": "2026-12-02T23:24:34.852Z"
+        },
+        {
+          "event": "task_complete",
+          "turn_id": "01a23912-fa6f-7e50-a710-1d70e01ed699",
+          "utc": "2026-12-02T23:24:46.456Z"
+        }
+      ]
+    },
+    "children": {
+      "01a23912-fbcc-7080-ae7d-d77e1b735e29": {
+        "role": "/root/validation",
+        "tokens": [
+          {
+            "turn_id": "01a23912-fbe2-78c0-abd2-a4552502f8ff",
+            "response_id": "resp_621023728fa04b4baf34b1291cdd1fbd",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          },
+          {
+            "turn_id": "01a23912-fbe2-78c0-abd2-a4552502f8ff",
+            "response_id": "resp_f62504cda5394a5f8ba444d6482d7e46",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-fbe2-78c0-abd2-a4552502f8ff",
+            "utc": "2026-12-02T23:24:35.178Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-fbe2-78c0-abd2-a4552502f8ff",
+            "utc": "2026-12-02T23:24:35.898Z"
+          }
+        ]
+      },
+      "01a23912-fc0a-7830-9320-21a8663f44ea": {
+        "role": "/root/pricing",
+        "tokens": [
+          {
+            "turn_id": "01a23912-fc1b-72f3-8577-f53f2ed0fac7",
+            "response_id": "resp_5ef528c0a7bb4f0fbf65c93661e01a94",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-fc1b-72f3-8577-f53f2ed0fac7",
+            "utc": "2026-12-02T23:24:35.237Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-fc1b-72f3-8577-f53f2ed0fac7",
+            "utc": "2026-12-02T23:24:35.798Z"
+          }
+        ]
+      }
+    },
+    "requests": [
+      {
+        "request_id": "resp_6986c2978f6148c7b56f386feabbfabe",
+        "session_id": "01a23912-fa3a-7661-a0cb-0b669faf0d7b",
+        "response_tools": [
+          "spawn_agent",
+          "spawn_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_621023728fa04b4baf34b1291cdd1fbd",
+        "session_id": "/root/validation",
+        "response_tools": [
+          "send_message"
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_5ef528c0a7bb4f0fbf65c93661e01a94",
+        "session_id": "/root/pricing",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/pricing"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_f62504cda5394a5f8ba444d6482d7e46",
+        "session_id": "/root/validation",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_cda78b988d8a42daa5c82658a34ade11",
+        "session_id": "01a23912-fa3a-7661-a0cb-0b669faf0d7b",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_a0db1180204b4ba09ae5358bdf8b0ce9",
+        "session_id": "01a23912-fa3a-7661-a0cb-0b669faf0d7b",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_2d089f49a92f46dba193a1eb6ba7b8da",
+        "session_id": "01a23912-fa3a-7661-a0cb-0b669faf0d7b",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          }
+        ]
+      }
+    ]
+  },
+  "desktop-team": {
+    "parent": {
+      "tokens": [
+        {
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "response_id": "resp_454578dd93dc4290bc935fba61fc55d0",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "response_id": "resp_613e19775ba943c291f8d89c02386836",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "response_id": "resp_5cb62086df9c4cfca3182042d1f665d9",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "response_id": "resp_2ca0c3c22ef84668902c9f58a0caed74",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "task_started",
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "utc": "2026-12-02T23:23:53.569Z"
+        },
+        {
+          "event": "task_complete",
+          "turn_id": "01a23912-592e-7411-b831-a499020facc1",
+          "utc": "2026-12-02T23:24:04.830Z"
+        }
+      ]
+    },
+    "children": {
+      "01a23912-5a78-7970-90bd-a562565b8b45": {
+        "role": "/root/validation",
+        "tokens": [
+          {
+            "turn_id": "01a23912-5a80-7e61-9ab5-67ab186cbb02",
+            "response_id": "resp_1854851c1b684b7fb4e42cd616656fbc",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-5a80-7e61-9ab5-67ab186cbb02",
+            "utc": "2026-12-02T23:23:53.860Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-5a80-7e61-9ab5-67ab186cbb02",
+            "utc": "2026-12-02T23:23:54.326Z"
+          }
+        ]
+      },
+      "01a23912-5aac-7a43-8ec1-d9e10f291c55": {
+        "role": "/root/pricing",
+        "tokens": [
+          {
+            "turn_id": "01a23912-5ab3-7e73-bb0a-63d594a097c1",
+            "response_id": "resp_4fb808da65204c838c60f8b0a8ecfa9b",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23912-5ab3-7e73-bb0a-63d594a097c1",
+            "utc": "2026-12-02T23:23:53.911Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23912-5ab3-7e73-bb0a-63d594a097c1",
+            "utc": "2026-12-02T23:23:54.386Z"
+          }
+        ]
+      }
+    },
+    "requests": [
+      {
+        "request_id": "resp_454578dd93dc4290bc935fba61fc55d0",
+        "session_id": "01a23912-58ff-7223-89c9-99f0b17452b7",
+        "response_tools": [
+          "spawn_agent",
+          "spawn_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_613e19775ba943c291f8d89c02386836",
+        "session_id": "01a23912-58ff-7223-89c9-99f0b17452b7",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_1854851c1b684b7fb4e42cd616656fbc",
+        "session_id": "/root/validation",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_4fb808da65204c838c60f8b0a8ecfa9b",
+        "session_id": "/root/pricing",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/pricing"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_5cb62086df9c4cfca3182042d1f665d9",
+        "session_id": "01a23912-58ff-7223-89c9-99f0b17452b7",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_2ca0c3c22ef84668902c9f58a0caed74",
+        "session_id": "01a23912-58ff-7223-89c9-99f0b17452b7",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          }
+        ]
+      }
+    ]
+  },
+  "desktop-solo": {
+    "parent": {
+      "tokens": [
+        {
+          "turn_id": "01a23912-889b-7d21-9094-1b54a8bc692d",
+          "response_id": "resp_6673959cdfd94ebdab4400611110b6d2",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "task_started",
+          "turn_id": "01a23912-889b-7d21-9094-1b54a8bc692d",
+          "utc": "2026-12-02T23:24:05.708Z"
+        },
+        {
+          "event": "task_complete",
+          "turn_id": "01a23912-889b-7d21-9094-1b54a8bc692d",
+          "utc": "2026-12-02T23:24:06.016Z"
+        }
+      ]
+    },
+    "children": {},
+    "requests": [
+      {
+        "request_id": "resp_6673959cdfd94ebdab4400611110b6d2",
+        "session_id": "01a23912-886b-7611-83e6-1e5b89fe75d8",
+        "response_tools": [
+          null
+        ],
+        "mail": []
+      }
+    ]
+  },
+  "stable-team": {
+    "parent": {
+      "tokens": [
+        {
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "response_id": "resp_86201d75478045a3893b61fc5064789c",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "response_id": "resp_062259d9ff024bc3b9af37604e2e274d",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "response_id": "resp_1d8638eac6a44eb3a423e994344fd582",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        },
+        {
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "response_id": "resp_32de591774e0455fa3272aef42da2952",
+          "usage": {
+            "input_tokens": 11,
+            "cached_input_tokens": 3,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 2,
+            "total_tokens": 18
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "task_started",
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "utc": "2026-12-02T23:25:57.864Z"
+        },
+        {
+          "event": "task_complete",
+          "turn_id": "01a23914-3eb6-7a31-8c6a-73b09a27c102",
+          "utc": "2026-12-02T23:26:09.212Z"
+        }
+      ]
+    },
+    "children": {
+      "01a23914-4010-7380-9c02-79bab52cccec": {
+        "role": "/root/validation",
+        "tokens": [
+          {
+            "turn_id": "01a23914-4021-7f80-937a-5f01647c04b0",
+            "response_id": "resp_2fc61f5e18c34d7999990ad03cc20fcf",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23914-4021-7f80-937a-5f01647c04b0",
+            "utc": "2026-12-02T23:25:58.183Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23914-4021-7f80-937a-5f01647c04b0",
+            "utc": "2026-12-02T23:25:58.723Z"
+          }
+        ]
+      },
+      "01a23914-403f-7450-aea5-06be01df7df3": {
+        "role": "/root/pricing",
+        "tokens": [
+          {
+            "turn_id": "01a23914-4047-7171-aad1-c2d7c30d1064",
+            "response_id": "resp_70e7557717494053aa0da77facaa0f19",
+            "usage": {
+              "input_tokens": 11,
+              "cached_input_tokens": 3,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7,
+              "reasoning_output_tokens": 2,
+              "total_tokens": 18
+            }
+          }
+        ],
+        "events": [
+          {
+            "event": "task_started",
+            "turn_id": "01a23914-4047-7171-aad1-c2d7c30d1064",
+            "utc": "2026-12-02T23:25:58.218Z"
+          },
+          {
+            "event": "task_complete",
+            "turn_id": "01a23914-4047-7171-aad1-c2d7c30d1064",
+            "utc": "2026-12-02T23:25:58.751Z"
+          }
+        ]
+      }
+    },
+    "requests": [
+      {
+        "request_id": "resp_86201d75478045a3893b61fc5064789c",
+        "session_id": "01a23914-3e78-7c83-9226-c548e0fe6ccf",
+        "response_tools": [
+          "spawn_agent",
+          "spawn_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_062259d9ff024bc3b9af37604e2e274d",
+        "session_id": "01a23914-3e78-7c83-9226-c548e0fe6ccf",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": []
+      },
+      {
+        "request_id": "resp_2fc61f5e18c34d7999990ad03cc20fcf",
+        "session_id": "/root/validation",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/validation"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_70e7557717494053aa0da77facaa0f19",
+        "session_id": "/root/pricing",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root",
+            "recipient": "/root/pricing"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_1d8638eac6a44eb3a423e994344fd582",
+        "session_id": "01a23914-3e78-7c83-9226-c548e0fe6ccf",
+        "response_tools": [
+          "wait_agent"
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          }
+        ]
+      },
+      {
+        "request_id": "resp_32de591774e0455fa3272aef42da2952",
+        "session_id": "01a23914-3e78-7c83-9226-c548e0fe6ccf",
+        "response_tools": [
+          null
+        ],
+        "mail": [
+          {
+            "author": "/root/validation",
+            "recipient": "/root"
+          },
+          {
+            "author": "/root/pricing",
+            "recipient": "/root"
+          }
+        ]
+      }
+    ]
+  }
+}

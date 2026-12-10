@@ -1,0 +1,17 @@
+{
+  "direct": {
+    "exitCode": 0,
+    "stdout": "ac34a46008a2b1d6c8bdcc3b9070313c0446933f\n",
+    "stderr": ""
+  },
+  "node_bare": {
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "<ref *1> node:child_process:981\r\n    throw err;\r\n    ^\r\n\r\nError: spawnSync git EPERM\r\n    at Object.spawnSync (node:internal/child_process:1160:20)\r\n    at spawnSync (node:child_process:928:24)\r\n    at Object.execFileSync (node:child_process:971:15)\r\n    at [eval]:1:43\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3) {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'spawnSync git',\r\n  path: 'git',\r\n  spawnargs: [ 'rev-parse', 'HEAD' ],\r\n  error: [Circular *1],\r\n  status: null,\r\n  signal: null,\r\n  output: null,\r\n  pid: 0,\r\n  stdout: undefined,\r\n  stderr: undefined\r\n}\r\n\r\nNode.js v24.21.0\r\n"
+  },
+  "node_absolute": {
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "<ref *1> node:child_process:981\r\n    throw err;\r\n    ^\r\n\r\nError: spawnSync C:\\Program Files\\Git\\ucrt64\\bin\\git.exe EPERM\r\n    at Object.spawnSync (node:internal/child_process:1160:20)\r\n    at spawnSync (node:child_process:928:24)\r\n    at Object.execFileSync (node:child_process:971:15)\r\n    at [eval]:1:43\r\n    at runScriptInThisContext (node:internal/vm:219:10)\r\n    at node:internal/process/execution:451:12\r\n    at [eval]-wrapper:6:24\r\n    at runScriptInContext (node:internal/process/execution:449:60)\r\n    at evalFunction (node:internal/process/execution:283:30)\r\n    at evalTypeScript (node:internal/process/execution:295:3) {\r\n  errno: -4048,\r\n  code: 'EPERM',\r\n  syscall: 'spawnSync C:\\\\Program Files\\\\Git\\\\ucrt64\\\\bin\\\\git.exe',\r\n  path: 'C:\\\\Program Files\\\\Git\\\\ucrt64\\\\bin\\\\git.exe',\r\n  spawnargs: [ 'rev-parse', 'HEAD' ],\r\n  error: [Circular *1],\r\n  status: null,\r\n  signal: null,\r\n  output: null,\r\n  pid: 0,\r\n  stdout: undefined,\r\n  stderr: undefined\r\n}\r\n\r\nNode.js v24.21.0\r\n"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "arm": "plugins-disabled",
+    "started": "2026-12-05T18:27:46.391489+00:00",
+    "model_turns": 0,
+    "thread_start_at": "2026-12-05T18:27:46.658022+00:00",
+    "thread_opened": true,
+    "plugin_list_at": "2026-12-05T18:27:52.967530+00:00",
+    "marketplace_count": 0,
+    "exit": 0,
+    "git_events": [
+      {
+        "time": "2026-12-05T18:27:46.731969Z",
+        "sid": "20261205T182746.727905Z-H793d6d7c-P00000c14",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.758037Z",
+        "sid": "20261205T182746.727905Z-H793d6d7c-P00000c14",
+        "event": "exit",
+        "code": 0,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.819477Z",
+        "sid": "20261205T182746.814502Z-H793d6d7c-P00000af8",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.830902Z",
+        "sid": "20261205T182746.824399Z-H793d6d7c-P00002db8",
+        "event": "start",
+        "operation": "rev-parse",
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.842525Z",
+        "sid": "20261205T182746.835922Z-H793d6d7c-P00004f0c",
+        "event": "start",
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.852890Z",
+        "sid": "20261205T182746.814502Z-H793d6d7c-P00000af8",
+        "event": "exit",
+        "code": 128,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.858260Z",
+        "sid": "20261205T182746.824399Z-H793d6d7c-P00002db8",
+        "event": "exit",
+        "code": 128,
+        "operation": null,
+        "git_marketplaces": []
+      },
+      {
+        "time": "2026-12-05T18:27:46.867131Z",
+        "sid": "20261205T182746.835922Z-H793d6d7c-P00004f0c",
+        "event": "exit",
+        "code": 2,
+        "operation": null,
+        "git_marketplaces": []
+      }
+    ]
+  }
+]

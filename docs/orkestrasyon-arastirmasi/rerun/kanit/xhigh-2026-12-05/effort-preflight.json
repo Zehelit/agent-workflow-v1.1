@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-sol",
+  "effortOptions": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "connection": "unconnected test record",
+  "providerModelCalls": 0,
+  "rows": [
+    {
+      "effort": "xhigh",
+      "status": 400,
+      "error": "config.effort: Invalid option: expected one of \"low\"|\"medium\"|\"high\""
+    },
+    {
+      "effort": "high",
+      "status": 201,
+      "persisted": "high",
+      "mappedProviderOptions": {
+        "codex-app-server": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "effort": null,
+      "status": 201,
+      "persisted": null,
+      "mappedProviderOptions": null
+    }
+  ]
+}

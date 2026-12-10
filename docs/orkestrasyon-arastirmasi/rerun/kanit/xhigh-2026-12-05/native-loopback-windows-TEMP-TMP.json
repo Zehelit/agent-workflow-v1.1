@@ -1,0 +1,7 @@
+{
+  "fixture_directory": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\rerun-native-loopback-8e54v6vr",
+  "exit": 124,
+  "requests": [],
+  "output_tail": "Rerun native parent opened: fijhg0d9cqc7q2690e8fb\n{\"level\":40,\"time\":1796494957323,\"pid\":20540,\"hostname\":\"pc\",\"hubBaseUrl\":null,\"hasKey\":false,\"msg\":\"embedding skipped: hub base url or api key missing\"}\n",
+  "error_tail": "[WARN] Codex App Server Provider: autoApprove overrides approvalPolicy for server-initiated approval requests.\n[WARN] Codex App Server: autoApprove overrides approvalPolicy for server-initiated approval requests.\n"
+}

@@ -1,0 +1,105 @@
+{
+  "arm": "team-quiet",
+  "thread_id": "01a23c93-5f8f-7873-80c8-c05436010daa",
+  "turn_id": "01a23c93-5fa3-7e52-a09b-a6875d2d7381",
+  "seconds": 34.375,
+  "status": "completed",
+  "initial_sha256": {
+    "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+    "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562",
+    "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+    "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31"
+  },
+  "delivery": true,
+  "acceptance": {
+    "passed": true,
+    "exit_code": 0,
+    "test_output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n",
+    "output_sha256": {
+      "validation.py": "4e97be49b8ef06b5a61c3aed46b3091f4ab854345168fdc5d1b381d00ef89868",
+      "pricing.py": "4ebd3d68965c715b0886fbeb3eb040bf4a43a1124701f54e650f1a0efa8ea558",
+      "quote.py": "179252909db86a091b9c2d6c0ab09933c002b61f1bb619ef3427d3f2aa56fa1b"
+    }
+  },
+  "sources": [
+    {
+      "agent_path": "/root",
+      "thread_id": "01a23c93-5f8f-7873-80c8-c05436010daa",
+      "rollout": "rollout-0.json",
+      "root_turn_id": "01a23c93-5fa3-7e52-a09b-a6875d2d7381",
+      "calls": [
+        {
+          "line": 17,
+          "name": "spawn_agent",
+          "call_id": "call_59ba1cdd2c18476091f6c4d742338aee",
+          "arguments": {
+            "task_name": "validation",
+            "fork_turns": "none",
+            "model": "gpt-6.2-sol",
+            "reasoning_effort": "medium"
+          },
+          "has_milestone": false
+        },
+        {
+          "line": 24,
+          "name": "spawn_agent",
+          "call_id": "call_251cd72627804d148f25a6e06e9b89be",
+          "arguments": {
+            "task_name": "pricing",
+            "fork_turns": "none",
+            "model": "gpt-6.2-sol",
+            "reasoning_effort": "medium"
+          },
+          "has_milestone": false
+        },
+        {
+          "line": 34,
+          "name": "wait_agent",
+          "call_id": "call_6f4d6c16bc6749bc95e52de29c3cbe8c",
+          "arguments": {},
+          "has_milestone": false
+        }
+      ]
+    },
+    {
+      "agent_path": "/root/validation",
+      "thread_id": "01a23c93-7d02-7a52-905d-0fa6067902e5",
+      "rollout": "rollout-1.json",
+      "root_turn_id": "01a23c93-5fa3-7e52-a09b-a6875d2d7381",
+      "calls": []
+    },
+    {
+      "agent_path": "/root/pricing",
+      "thread_id": "01a23c93-9639-7821-b053-2802f3f2bc84",
+      "rollout": "rollout-2.json",
+      "root_turn_id": "01a23c93-5fa3-7e52-a09b-a6875d2d7381",
+      "calls": []
+    }
+  ],
+  "activities": [
+    {
+      "id": "call_59ba1cdd2c18476091f6c4d742338aee",
+      "kind": "started",
+      "agentThreadId": "01a23c93-7d02-7a52-905d-0fa6067902e5",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "call_251cd72627804d148f25a6e06e9b89be",
+      "kind": "started",
+      "agentThreadId": "01a23c93-9639-7821-b053-2802f3f2bc84",
+      "agentPath": "/root/pricing"
+    },
+    {
+      "id": "subagent-completed-01a23c93-7d0e-7b20-8ba1-c4a7021d6bc7",
+      "kind": "completed",
+      "agentThreadId": "01a23c93-7d02-7a52-905d-0fa6067902e5",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "subagent-completed-01a23c93-964a-7e10-933e-7582b330831b",
+      "kind": "completed",
+      "agentThreadId": "01a23c93-9639-7821-b053-2802f3f2bc84",
+      "agentPath": "/root/pricing"
+    }
+  ]
+}

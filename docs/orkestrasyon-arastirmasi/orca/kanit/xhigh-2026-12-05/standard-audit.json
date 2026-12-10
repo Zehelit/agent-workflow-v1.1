@@ -1,0 +1,349 @@
+{
+  "orca-xhigh-long": {
+    "acceptance": {},
+    "native": {},
+    "receipt_evidence": {
+      "settle-await--2": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.312,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-13": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.343,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-18": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.328,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-2": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.343,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-24": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.329,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-29": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.312,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-34": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.297,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-39": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.297,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "settle-await-8": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.329,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "start-pricing": {
+        "exit": 1,
+        "ok": true,
+        "seconds": 60.422,
+        "error": null,
+        "state": "outcome_unknown",
+        "stage": "turn_start_unobserved",
+        "dispatchId": "ctx_b8375da8e9bb",
+        "taskId": "task_99d0b10d23a9",
+        "turnStart": "unobserved",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "start-validation": {
+        "exit": 1,
+        "ok": true,
+        "seconds": 57.938,
+        "error": null,
+        "state": "outcome_unknown",
+        "stage": "turn_start_unobserved",
+        "dispatchId": "ctx_d15c41067364",
+        "taskId": "task_11cdda1398bc",
+        "turnStart": "unobserved",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "tasks-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.375,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "tasks-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.266,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_11cdda1398bc",
+            "title": "validation",
+            "status": "blocked"
+          },
+          {
+            "id": "task_99d0b10d23a9",
+            "title": "pricing",
+            "status": "blocked"
+          },
+          {
+            "id": "task_f2048a17b24a",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "workers-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.641,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_99d0b10d23a9",
+            "dispatchId": "ctx_b8375da8e9bb",
+            "workerState": "start_unknown",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_73a0de79-3dcd-4af7-88c2-fabf51056419",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_11cdda1398bc",
+            "dispatchId": "ctx_d15c41067364",
+            "workerState": "start_unknown",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+            "terminalState": "retained"
+          }
+        ]
+      },
+      "workers-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.531,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_99d0b10d23a9",
+            "dispatchId": "ctx_b8375da8e9bb",
+            "workerState": "start_unknown",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_73a0de79-3dcd-4af7-88c2-fabf51056419",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_11cdda1398bc",
+            "dispatchId": "ctx_d15c41067364",
+            "workerState": "start_unknown",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_4b178a7d-507c-479f-8822-93dca15a56c1",
+            "terminalState": "retained"
+          }
+        ]
+      }
+    },
+    "observed_overlap_seconds_lower_bound": null,
+    "cleanup": {
+      "server_pid": 33276,
+      "server_exit": 1,
+      "finished_at": "2026-12-04T22:31:37.304660+00:00"
+    }
+  }
+}

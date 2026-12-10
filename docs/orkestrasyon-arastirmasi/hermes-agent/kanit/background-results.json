@@ -1,0 +1,315 @@
+[
+  {
+    "mode": "all",
+    "status": "dispatched",
+    "delegation_id": "deleg_6eeaaa16",
+    "units": [],
+    "receipt_ms": 3586.402,
+    "releases_in_order": [
+      0,
+      2,
+      1
+    ],
+    "events": [
+      {
+        "at_ms": 3791.576,
+        "event": null
+      },
+      {
+        "at_ms": 3996.345,
+        "event": null
+      },
+      {
+        "at_ms": 4179.731,
+        "event": {
+          "id": "deleg_6eeaaa16",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": null,
+          "task_indexes": [
+            0,
+            1,
+            2
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 4383.465,
+        "event": null
+      }
+    ],
+    "model_requests": 0
+  },
+  {
+    "mode": "separate",
+    "status": "dispatched",
+    "delegation_id": "deleg_e92094ba",
+    "units": [
+      {
+        "delegation_id": "deleg_e92094ba-1",
+        "group": "A",
+        "task_indexes": [
+          0
+        ]
+      },
+      {
+        "delegation_id": "deleg_e92094ba-2",
+        "group": "B",
+        "task_indexes": [
+          1
+        ]
+      },
+      {
+        "delegation_id": "deleg_e92094ba-3",
+        "group": "C",
+        "task_indexes": [
+          2
+        ]
+      }
+    ],
+    "receipt_ms": 2934.158,
+    "releases_in_order": [
+      0,
+      2,
+      1
+    ],
+    "events": [
+      {
+        "at_ms": 3036.05,
+        "event": {
+          "id": "deleg_e92094ba-1",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "group",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": "A",
+          "task_indexes": [
+            0
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 3138.214,
+        "event": {
+          "id": "deleg_e92094ba-3",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "group",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": "C",
+          "task_indexes": [
+            2
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 3303.39,
+        "event": {
+          "id": "deleg_e92094ba-2",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "group",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": "B",
+          "task_indexes": [
+            1
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 3507.022,
+        "event": null
+      }
+    ],
+    "model_requests": 0
+  },
+  {
+    "mode": "paired",
+    "status": "dispatched",
+    "delegation_id": "deleg_134c5525",
+    "units": [
+      {
+        "delegation_id": "deleg_134c5525-1",
+        "group": "paired",
+        "task_indexes": [
+          0,
+          1
+        ]
+      },
+      {
+        "delegation_id": "deleg_134c5525-2",
+        "group": "solo",
+        "task_indexes": [
+          2
+        ]
+      }
+    ],
+    "receipt_ms": 3964.692,
+    "releases_in_order": [
+      0,
+      2,
+      1
+    ],
+    "events": [
+      {
+        "at_ms": 4168.755,
+        "event": null
+      },
+      {
+        "at_ms": 4365.136,
+        "event": {
+          "id": "deleg_134c5525-2",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "group",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": "solo",
+          "task_indexes": [
+            2
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 4596.429,
+        "event": {
+          "id": "deleg_134c5525-1",
+          "keys": [
+            "completed_at",
+            "context",
+            "delegation_id",
+            "dispatched_at",
+            "error",
+            "goal",
+            "goals",
+            "group",
+            "is_batch",
+            "live_transcripts",
+            "model",
+            "origin_session_id",
+            "origin_ui_session_id",
+            "parent_session_id",
+            "results",
+            "role",
+            "session_key",
+            "status",
+            "toolsets",
+            "total_duration_seconds",
+            "type"
+          ],
+          "group": "paired",
+          "task_indexes": [
+            0,
+            1
+          ],
+          "status": "completed"
+        }
+      },
+      {
+        "at_ms": 4801.825,
+        "event": null
+      }
+    ],
+    "model_requests": 0
+  }
+]

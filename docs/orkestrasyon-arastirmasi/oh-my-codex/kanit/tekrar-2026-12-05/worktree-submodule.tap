@@ -1,0 +1,41 @@
+TAP version 13
+# [team worktree] Submodule data retained at C:\\Users\\Doruk\\AppData\\Local\\Temp\\omx-worktree-test-7TY8xa\\.git\\omx-submodule-recovery\\worktree-pi2KQR
+# Subtest: shutdown removal versus authorized rollback
+    # Subtest: removes clean initialized submodules without force and keeps their Git objects
+    not ok 1 - removes clean initialized submodules without force and keeps their Git objects
+      ---
+      duration_ms: 9749.6984
+      type: 'test'
+      location: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\orchestrators-2026-12-02-src\\oh-my-codex\\dist\\team\\__tests__\\worktree.test.js:347:5'
+      failureType: 'testCodeFailure'
+      error: 'Missing expected rejection.'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      operator: 'rejects'
+      stack: |-
+        async TestContext.<anonymous> (file:///C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/oh-my-codex/dist/team/__tests__/worktree.test.js:385:17)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async Promise.all (index 2)
+        async Suite.run (node:internal/test_runner/test:1905:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..1
+not ok 1 - shutdown removal versus authorized rollback
+  ---
+  duration_ms: 9751.6859
+  type: 'suite'
+  location: 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\orchestrators-2026-12-02-src\\oh-my-codex\\dist\\team\\__tests__\\worktree.test.js:324:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9865.208

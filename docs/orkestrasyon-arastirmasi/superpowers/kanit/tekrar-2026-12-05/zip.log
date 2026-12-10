@@ -1,0 +1,4 @@
+Codex package archive tests
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/orchestrators-2026-12-02-src/superpowers/.codex-plugin/plugin.json'

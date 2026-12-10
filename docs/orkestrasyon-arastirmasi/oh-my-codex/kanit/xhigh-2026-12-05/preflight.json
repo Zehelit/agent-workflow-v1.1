@@ -1,0 +1,13 @@
+{
+  "workspace_write": {
+    "exitCode": 128,
+    "stdout": "",
+    "stderr": "error: insufficient permission for adding an object to repository database C:/Users/Doruk/AppData/Local/Temp/or-ret-9458cc/goal-omx/git-cli174/repo/.git/objects\nerror: validation.py: failed to insert into database\nerror: unable to index file 'validation.py'\nfatal: adding files failed\n"
+  },
+  "named": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "staged": "validation.py"
+}

@@ -1,0 +1,105 @@
+{
+  "repository": "Yeachan-Heo/oh-my-codex",
+  "planned_commit": "8fb138daeae8d3dc4d3314988eadd18cf3f8372b",
+  "executed_commit": "8fb138daeae8d3dc4d3314988eadd18cf3f8372b",
+  "main_observed": "8fb138daeae8d3dc4d3314988eadd18cf3f8372b",
+  "stable_release": "v0.22.35",
+  "stable_release_commit": "8fb138daeae8d3dc4d3314988eadd18cf3f8372b",
+  "os": "Windows NT 10.0.26300.0",
+  "node": "24.21.0",
+  "npm": "12.2.0",
+  "git": "2.56.0.windows.4",
+  "codex_cli": "0.163.0",
+  "provider_live": {
+    "status": "blocked",
+    "test_account": "no isolated account signed in",
+    "cli_result": "Not logged in",
+    "sessions_with_real_model": 0,
+    "reasoning_effort_observed": null
+  },
+  "isolated_portable_assets": {
+    "psmux": "v3.4.0",
+    "psmux_sha256": "a66b6be7c13c6fa0dc3660a267b9e34eaa91a4eb7f07fbd55a0468018bd0f721",
+    "omx_runtime_zip_sha256": "e280937491ebb3458147b615a42d731f0c39f802338172da751e8533ab4cb23a"
+  },
+  "checkouts_under_temporary_workspace": true,
+  "setup_commands": [
+    "npm ci --ignore-scripts",
+    "npm run build"
+  ],
+  "tests": {
+    "upstream.tap": {
+      "totals": {
+        "tests": 814,
+        "pass": 529,
+        "fail": 265,
+        "cancelled": 0,
+        "skipped": 20
+      },
+      "raw_log_sha256": "dbbcd813e74a66d01da876e52d43d0ea938d8a239d67cb0d9d4be168c78ff4da",
+      "scope": "selected tests, not full repository CI",
+      "command": "node --test --test-concurrency=3 <12 team and 3 CLI suites>"
+    },
+    "contracts-targeted.tap": {
+      "totals": {
+        "tests": 62,
+        "pass": 61,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "raw_log_sha256": "d51b6b145feffb10111aa396ee613e801f87d57113f33bebec2672760fd51b36",
+      "scope": "selected tests, not full repository CI",
+      "command": "OMX_RUNTIME_BRIDGE=0; node --test --test-reporter=tap --test-concurrency=3 <repo-aware-decomposition, approved-execution, worktree, session-usage>"
+    },
+    "runtime-targeted.tap": {
+      "totals": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "raw_log_sha256": "538db896eac8be84bf4e9126dde8278b3f36e4eb7671928112c215885af6589a",
+      "scope": "selected tests, not full repository CI",
+      "command": "OMX_RUNTIME_BRIDGE=0 with portable psmux; node --test --test-reporter=tap --test-name-pattern \"shutdownTeam (honors|requires|force=true|preserves generic prompt-worker state)|ready-prompt timeout|waitForWorkerStartupEvidence|worker.*status.*terminal\" dist/team/__tests__/runtime.test.js"
+    },
+    "recovery-targeted.tap": {
+      "totals": {
+        "tests": 12,
+        "pass": 7,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "raw_log_sha256": "126749d3eda56993bd509f2074f1448cad83a7b2422fe0493a147d55fa6f5874",
+      "scope": "selected tests, not full repository CI",
+      "command": "native recovery selection with portable psmux and Git for Windows sh, without Rust override"
+    },
+    "native-recovery-targeted.tap": {
+      "totals": {
+        "tests": 12,
+        "pass": 8,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "raw_log_sha256": "b7a03df41659440dd067036700219b73752045bc5302e8cc6991cc51e6914367",
+      "scope": "selected tests, not full repository CI",
+      "command": "OMX_RUNTIME_BINARY=verified v0.22.35 portable runtime; node --test --test-reporter=tap --test-concurrency=2 --test-name-pattern \"ready-prompt timeout|waitForWorkerStartupEvidence|rolls back claim|committed state cannot|fallback messages|finalization journal corruption|no-session/no-tmux\" <runtime, delivery-recovery, dispatch-finalization-journal>"
+    }
+  },
+  "scenario_files": [
+    "fixture-events.json",
+    "native-dispatch.json",
+    "psmux-observation.json"
+  ],
+  "sha256": {
+    "acceptance-audit.json": "85e4fbcb0c4abdca49ea6bd33071a46e16630effb008874161e5ca16eb08a139",
+    "acceptance-audit.mjs": "c9c3f0567a7ee6acb79934f044af8259202b52f2815b9522f7e9b33031d8eb56",
+    "fixture-events.json": "9ff6493f26f285081b1399cea81204077c81ea59bef07117548d6310806eba6c",
+    "fixture.mjs": "ee35f12413e7c7850e2c18cf27010c392a77171dd0b94f56c999ad0c0c57754a",
+    "native-dispatch.json": "159950f10ed0cb90cb2bbf0ce1eb4b2d8212b0e84fed3afb83f46f2902ea496a",
+    "psmux-observation.json": "92a12e7a60f6e4ecb560a6fe3d82dbc994c25fd3b3bb45ad55b7a4c50bb6c7d8"
+  }
+}

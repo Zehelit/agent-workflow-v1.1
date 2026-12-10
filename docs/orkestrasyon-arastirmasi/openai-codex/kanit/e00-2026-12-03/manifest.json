@@ -1,0 +1,10 @@
+{
+  "version": "codex-cli 0.173.0-alpha.4.1",
+  "arms": [
+    "solo",
+    "team",
+    "cancel"
+  ],
+  "model": "gpt-6.2-sol",
+  "effort": "medium"
+}

@@ -1,0 +1,29 @@
+{
+  "root": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-ln95fuh6",
+  "provider": "scripted loopback",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "hook": {
+    "key": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-ln95fuh6\\codex-home\\hooks.json:session_start:0:0",
+    "eventName": "sessionStart",
+    "currentHash": "sha256:dfb1ad20d7c21f6e5482736aad74074543b56c5a3ef4b27d3b48bb71421e081d",
+    "trustStatus": "untrusted"
+  },
+  "pane": "w1:p1",
+  "start_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a2474e-d462-78b2-92dd-2ff31ab6539f"
+  },
+  "restart_exit": 0,
+  "restored_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a2474e-d462-78b2-92dd-2ff31ab6539f"
+  },
+  "error": "Expected observation did not arrive",
+  "last_screen": "Microsoft Windows [Version 10.0.26300.10075]\n(c) Microsoft Corporation. Tüm hakları saklıdır.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-ln95fuh6\\work>codex resume 01a2474e-d462-78b2-92dd-2ff31ab6539f\nWARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary di\nr \"C:\\\\Users\\\\Doruk\\\\AppData\\\\Local\\\\Temp\\\\\" (codex_home: AbsolutePathBuf(\"C:\\\\Users\\\\Doruk\\\\AppData\\\\Local\\\\Temp\\\\herdr\n-hook-roundtrip-ln95fuh6\\\\codex-home\"))\nError: the CLI package does not match this platform or executable\nTo work without the background server, rerun the same command with --no-daemon (including resume or fork and its argumen\nts).\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-ln95fuh6\\work>HERDR-HOOK-AFTER. Return the fixture answer.\n'HERDR-HOOK-AFTER.' is not recognized as an internal or external command,\noperable program or batch file.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-ln95fuh6\\work>\n",
+  "last_server_exit": 0
+}

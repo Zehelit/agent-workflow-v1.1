@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1",
+    "owner": "worker-1",
+    "status": "completed",
+    "verified_head": "ac34a46008a2b1d6c8bdcc3b9070313c0446933f",
+    "completed_at": "2026-12-05T04:51:16.433Z"
+  },
+  {
+    "id": "2",
+    "owner": "worker-2",
+    "status": "completed",
+    "verified_head": "b5cb802b9454234142e55a6f62e3e6d9dc917bf8",
+    "completed_at": "2026-12-05T04:51:18.293Z"
+  }
+]

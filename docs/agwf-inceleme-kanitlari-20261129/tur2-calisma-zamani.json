@@ -1,0 +1,130 @@
+{
+  "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "source_files": 44,
+  "synthetic": true,
+  "network_or_model_calls": false,
+  "recorded_at": 1795910814.4085736,
+  "mocked": {
+    "rpc_error": -32602,
+    "dispatch_fields": [
+      "account",
+      "claim",
+      "claimed_at"
+    ],
+    "next_evaluation": "held_or_already_dispatched",
+    "listener_on_contention": "CandidateError",
+    "listener_error": "lifecycle operation already owned; inspect owner before recovery",
+    "renew_for_work_after_initial_continue": "SAVE_AND_STOP"
+  },
+  "workflow": {
+    "activate": "active",
+    "first_sample_matches": true,
+    "owned_worker_pid": 31072,
+    "refreshes": [
+      {
+        "previous_at": 1795910814.4126863,
+        "supplied_at": 1795910816.6564887,
+        "returned_at": 1795910816.6564887,
+        "returned_healthy": true,
+        "verified_current_at": 1795910816.6564887
+      },
+      {
+        "previous_at": 1795910816.6564887,
+        "supplied_at": 1795910817.929105,
+        "returned_at": 1795910817.929105,
+        "returned_healthy": true,
+        "verified_current_at": 1795910817.929105
+      },
+      {
+        "previous_at": 1795910817.929105,
+        "supplied_at": 1795910818.9277413,
+        "returned_at": 1795910817.929105,
+        "returned_healthy": true,
+        "verified_current_at": 1795910818.9277413
+      },
+      {
+        "previous_at": 1795910818.9277413,
+        "supplied_at": 1795910819.9263978,
+        "returned_at": 1795910819.9263978,
+        "returned_healthy": true,
+        "verified_current_at": 1795910819.9263978
+      }
+    ],
+    "threshold_action": "SAVE_AND_STOP",
+    "threshold_exit": "usage_threshold",
+    "work_refusal": "integrated watcher unhealthy; only recovery commands are allowed",
+    "stopping_report": {
+      "reason": "quota_wait",
+      "trigger": "quota_wait",
+      "goal_status": "active",
+      "watcher_exit_reason": "usage_threshold",
+      "diagnostic_code": null,
+      "stopped_at": 1795910822.7398584,
+      "checkpoint": {
+        "id": null,
+        "status": "missing",
+        "next_action": null,
+        "error": null
+      },
+      "next_check": {
+        "kind": "finish_checkpoint_and_halt",
+        "not_before": null
+      }
+    },
+    "snapshot_files": 1,
+    "checkpoint_match": true,
+    "halt": "halted",
+    "final_stop_report": {
+      "reason": "quota_wait",
+      "trigger": "quota_wait",
+      "goal_status": "active",
+      "watcher_exit_reason": "usage_threshold",
+      "diagnostic_code": null,
+      "stopped_at": 1795910822.7398584,
+      "checkpoint": {
+        "id": "0c93bafcde48471da4813da8f6ac5234",
+        "status": "verified",
+        "next_action": "End fixture.",
+        "error": null
+      },
+      "next_check": {
+        "kind": "refresh_usage_after_reset",
+        "not_before": 1795997214
+      }
+    }
+  },
+  "manual": {
+    "stopped_active": false,
+    "restarted_active": true,
+    "same_epoch": true,
+    "reused_receipt": true,
+    "distinct_worker_tokens": true,
+    "workflow_state_created": false
+  },
+  "os_exit_checks": {
+    "workflow": [
+      {
+        "pid": 31072,
+        "start_identity": "windows-filetime:134403844149624246",
+        "final": "absent"
+      }
+    ],
+    "manual": [
+      {
+        "pid": 7348,
+        "start_identity": "windows-filetime:134403844248953494",
+        "final": "absent"
+      },
+      {
+        "pid": 14844,
+        "start_identity": "windows-filetime:134403844270819516",
+        "final": "absent"
+      }
+    ]
+  },
+  "cli_invocations": {
+    "workflow": 19,
+    "manual": 8
+  },
+  "temporary_root_removed": true
+}

@@ -1,0 +1,21 @@
+# Review package: 077c7030c401ed4da118dd65b376740e50a38fad..2df070bff70bdd0853690a30050d667ad001e3ab
+
+## Commits
+2df070b Task one review corrections
+
+## Files changed
+ parser.py | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+## Diff
+diff --git a/parser.py b/parser.py
+index 2de3892..db65798 100644
+--- a/parser.py
++++ b/parser.py
+@@ -1,5 +1,2 @@
+ def normalize(value):
+-    return value + 1
+-
+-def public_debug():
+-    return 99
++    return value * 2

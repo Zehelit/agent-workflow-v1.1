@@ -1,0 +1,448 @@
+{
+  "targets": [
+    "hdr-fixture-5d6f185-a",
+    "hdr-fixture-5d6f185-b"
+  ],
+  "binary": "herdr.exe",
+  "identity": {
+    "a": [
+      "w1",
+      "w1:p1"
+    ],
+    "b": [
+      "w1",
+      "w1:p1"
+    ],
+    "c": [
+      "w2",
+      "w2:p1"
+    ],
+    "session_listing": {
+      "returncode": 0,
+      "body": {
+        "sessions": [
+          {
+            "default": true,
+            "name": "default",
+            "running": false,
+            "session_dir": "<fixture>\\config\\herdr-dev",
+            "socket_path": "<fixture>\\config\\herdr-dev\\herdr.sock"
+          },
+          {
+            "default": false,
+            "name": "hdr-fixture-5d6f185-a",
+            "running": true,
+            "session_dir": "<fixture>\\config\\herdr-dev\\sessions\\hdr-fixture-5d6f185-a",
+            "socket_path": "<fixture>\\config\\herdr-dev\\sessions\\hdr-fixture-5d6f185-a\\herdr.sock"
+          },
+          {
+            "default": false,
+            "name": "hdr-fixture-5d6f185-b",
+            "running": true,
+            "session_dir": "<fixture>\\config\\herdr-dev\\sessions\\hdr-fixture-5d6f185-b",
+            "socket_path": "<fixture>\\config\\herdr-dev\\sessions\\hdr-fixture-5d6f185-b\\herdr.sock"
+          }
+        ]
+      }
+    }
+  },
+  "submissions": [
+    {
+      "returncode": 0,
+      "body": ""
+    },
+    {
+      "returncode": 0,
+      "body": ""
+    }
+  ],
+  "work": [
+    {
+      "pid": 18208,
+      "cwd": "<fixture>\\fixture-a",
+      "label": "A",
+      "start_ns": 1796262708870019900,
+      "pane": "w1:p1",
+      "workspace": "w1",
+      "end_ns": 1796262711170495800
+    },
+    {
+      "pid": 33016,
+      "cwd": "<fixture>\\fixture-b",
+      "label": "B",
+      "start_ns": 1796262708885305800,
+      "pane": "w1:p1",
+      "workspace": "w1",
+      "end_ns": 1796262711186155100
+    }
+  ],
+  "worktree": {
+    "returncode": 0,
+    "body": {
+      "id": "cli:worktree:create",
+      "result": {
+        "root_pane": {
+          "agent_status": "unknown",
+          "cwd": "<fixture>\\worktree\\",
+          "focused": false,
+          "pane_id": "w3:p1",
+          "revision": 0,
+          "scroll": {
+            "max_offset_from_bottom": 0,
+            "offset_from_bottom": 0,
+            "viewport_rows": 40
+          },
+          "tab_id": "w3:t1",
+          "terminal_id": "term_661b100e161243",
+          "workspace_id": "w3"
+        },
+        "tab": {
+          "agent_status": "unknown",
+          "focused": false,
+          "label": "1",
+          "number": 1,
+          "pane_count": 1,
+          "tab_id": "w3:t1",
+          "workspace_id": "w3"
+        },
+        "type": "worktree_created",
+        "workspace": {
+          "active_tab_id": "w3:t1",
+          "agent_status": "unknown",
+          "focused": false,
+          "label": "worktree",
+          "number": 3,
+          "pane_count": 1,
+          "tab_count": 1,
+          "workspace_id": "w3",
+          "worktree": {
+            "checkout_path": "<fixture>\\worktree",
+            "is_linked_worktree": true,
+            "repo_key": "\\\\?\\<fixture>\\fixture-a\\.git",
+            "repo_name": "fixture-a",
+            "repo_root": "<fixture>\\fixture-a\\"
+          }
+        },
+        "worktree": {
+          "branch": "hdr-fixture-branch",
+          "is_bare": false,
+          "is_detached": false,
+          "is_linked_worktree": true,
+          "is_prunable": false,
+          "label": "fixture-a",
+          "open_workspace_id": "w3",
+          "path": "<fixture>\\worktree"
+        }
+      }
+    }
+  },
+  "worktree_process": {
+    "pid": 33056,
+    "cwd": "<fixture>\\worktree",
+    "label": "WORKTREE",
+    "start_ns": 1796262712324737400,
+    "pane": "w3:p1",
+    "workspace": "w3",
+    "end_ns": 1796262714625700500
+  },
+  "worktree_branch": "hdr-fixture-branch",
+  "reporter_state": {
+    "returncode": 0,
+    "body": {
+      "id": "cli:agent:get",
+      "result": {
+        "agent": {
+          "agent": "codex",
+          "agent_status": "idle",
+          "cwd": "<fixture>\\fixture-b\\",
+          "focused": false,
+          "pane_id": "w2:p1",
+          "revision": 2,
+          "state_change_seq": 1,
+          "tab_id": "w2:t1",
+          "terminal_id": "term_661b100abe7912",
+          "workspace_id": "w2"
+        },
+        "type": "agent_info"
+      }
+    }
+  },
+  "normal": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "agent_not_ready",
+        "message": "agent w2:p1 is no longer the pane foreground process"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "stalled": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "agent_not_ready",
+        "message": "agent w2:p1 is no longer the pane foreground process"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "timeout": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "timeout",
+        "message": "timed out waiting for agent status"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "background": {
+    "returncode": 0,
+    "body": {
+      "id": "cli:agent:prompt",
+      "result": {
+        "agent": {
+          "agent": "codex",
+          "agent_status": "done",
+          "completion_seq": 3,
+          "cwd": "<fixture>\\fixture-b\\",
+          "focused": false,
+          "pane_id": "w2:p1",
+          "revision": 2,
+          "state_change_seq": 3,
+          "tab_id": "w2:t1",
+          "terminal_id": "term_661b100abe7912",
+          "workspace_id": "w2"
+        },
+        "type": "agent_prompted"
+      }
+    }
+  },
+  "background_liveness": {
+    "pid": 25720,
+    "alive_after_wait": true
+  },
+  "blocked": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "agent_prompt_stalled",
+        "message": "agent prompt produced no observed working or blocked state within 5000 ms; current status is done"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "blocked_refusal": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "timeout",
+        "message": "timed out waiting for agent status"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "injected_block": {
+    "returncode": 0,
+    "body": ""
+  },
+  "blocked_state": {
+    "returncode": 0,
+    "body": {
+      "id": "cli:agent:get",
+      "result": {
+        "agent": {
+          "agent": "codex",
+          "agent_status": "blocked",
+          "cwd": "<fixture>\\fixture-b\\",
+          "focused": false,
+          "pane_id": "w2:p1",
+          "revision": 2,
+          "state_change_seq": 4,
+          "tab_id": "w2:t1",
+          "terminal_id": "term_661b100abe7912",
+          "workspace_id": "w2"
+        },
+        "type": "agent_info"
+      }
+    }
+  },
+  "blocked_entry_check": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "agent_blocked",
+        "message": "agent w2:p1 is blocked and requires interactive input"
+      },
+      "id": "cli:agent:prompt"
+    }
+  },
+  "unknown_pane": {
+    "returncode": 1,
+    "body": {
+      "error": {
+        "code": "agent_not_found",
+        "message": "agent target w1:p1 not found"
+      },
+      "id": "cli:agent:get"
+    }
+  },
+  "server_restart": {
+    "before": {
+      "returncode": 0,
+      "body": {
+        "id": "cli:pane:list",
+        "result": {
+          "panes": [
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\fixture-a\\",
+              "focused": true,
+              "pane_id": "w1:p1",
+              "revision": 3,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 40
+              },
+              "tab_id": "w1:t1",
+              "terminal_id": "term_661b100a8e1091",
+              "workspace_id": "w1"
+            },
+            {
+              "agent": "codex",
+              "agent_status": "blocked",
+              "cwd": "<fixture>\\fixture-b\\",
+              "focused": false,
+              "pane_id": "w2:p1",
+              "revision": 2,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 40
+              },
+              "tab_id": "w2:t1",
+              "terminal_id": "term_661b100abe7912",
+              "workspace_id": "w2"
+            },
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\worktree\\",
+              "focused": false,
+              "pane_id": "w3:p1",
+              "revision": 3,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 40
+              },
+              "tab_id": "w3:t1",
+              "terminal_id": "term_661b100e161243",
+              "workspace_id": "w3"
+            }
+          ],
+          "type": "pane_list"
+        }
+      }
+    },
+    "reporter_pid": 19976,
+    "stopped": {
+      "returncode": 0,
+      "body": ""
+    },
+    "original_reporter_alive": false,
+    "after": {
+      "returncode": 0,
+      "body": {
+        "id": "cli:pane:list",
+        "result": {
+          "panes": [
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\fixture-a\\",
+              "focused": true,
+              "pane_id": "w1:p1",
+              "revision": 1,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 24
+              },
+              "tab_id": "w1:t1",
+              "terminal_id": "term_661b101c220a81",
+              "workspace_id": "w1"
+            },
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\fixture-b\\",
+              "focused": false,
+              "pane_id": "w2:p1",
+              "revision": 1,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 24
+              },
+              "tab_id": "w2:t1",
+              "terminal_id": "term_661b101c2781d2",
+              "workspace_id": "w2"
+            },
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\worktree\\",
+              "focused": false,
+              "pane_id": "w3:p1",
+              "revision": 1,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 24
+              },
+              "tab_id": "w3:t1",
+              "terminal_id": "term_661b101c2b35e3",
+              "workspace_id": "w3"
+            }
+          ],
+          "type": "pane_list"
+        }
+      }
+    },
+    "independent_session": {
+      "returncode": 0,
+      "body": {
+        "id": "cli:pane:list",
+        "result": {
+          "panes": [
+            {
+              "agent_status": "unknown",
+              "cwd": "<fixture>\\fixture-b\\",
+              "focused": true,
+              "pane_id": "w1:p1",
+              "revision": 3,
+              "scroll": {
+                "max_offset_from_bottom": 0,
+                "offset_from_bottom": 0,
+                "viewport_rows": 40
+              },
+              "tab_id": "w1:t1",
+              "terminal_id": "term_661b100aa586a1",
+              "workspace_id": "w1"
+            }
+          ],
+          "type": "pane_list"
+        }
+      }
+    }
+  },
+  "cleanup": [
+    {
+      "returncode": 0,
+      "body": ""
+    },
+    {
+      "returncode": 0,
+      "body": ""
+    }
+  ]
+}

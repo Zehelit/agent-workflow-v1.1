@@ -1,0 +1,97 @@
+{
+  "layer": "source with deterministic fixture; no real provider",
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation completes an exact-authority worker_done after an uncertain worker start",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation fails both the dispatch and task from an authenticated failed worker report",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation keeps worker report settlement nested in its caller transaction",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation replays an identical terminal outcome without mutating settled state",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation completes worker_done from the same leaf after a pane break-out changed the tab half",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation rejects mismatched opaque pane keys instead of treating them as legacy",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation rejects worker_done from a foreign pane that claims the assignee handle",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation uses exact handle equality only for a legacy dispatch without a pane key",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation does not release a dependent when a foreign completion wins the arrival race",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation does not let a foreign replay overwrite an authorized completion",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation keeps a federated worker report the relay import settled when mail delivery rereads it",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.test.ts",
+      "name": "lifecycle reconciliation surfaces foreign-pane heartbeats without recording liveness, even with the assignee handle",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/terminal-authority/release/worker-dispatch-repair-safety.test.ts",
+      "name": "historical worker repair safety repairs only settled assignments across all 45 state combinations and is idempotent",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/terminal-authority/release/worker-dispatch-repair-safety.test.ts",
+      "name": "historical worker repair safety rolls back earlier repairs when a later historical worker cannot be settled",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/terminal-authority/release/worker-dispatch-repair-safety.test.ts",
+      "name": "historical worker repair safety does not take a writer lock for a healthy database while another writer is active",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/terminal-authority/release/worker-dispatch-repair-safety.test.ts",
+      "name": "historical worker repair safety repairs stale bookkeeping reintroduced by an older writer after an earlier repair",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/turn-stops/worker-model-wait-report.test.ts",
+      "name": "the model-wait notice never copies a capability or credential from the worker screen into coordinator mail",
+      "status": "passed"
+    },
+    {
+      "file": "src/main/runtime/orchestration/workers/turn-stops/worker-model-wait-report.test.ts",
+      "name": "the model-wait notice keeps a chat worker’s retry words, redacted, folded and then capped, in both notices",
+      "status": "passed"
+    }
+  ]
+}

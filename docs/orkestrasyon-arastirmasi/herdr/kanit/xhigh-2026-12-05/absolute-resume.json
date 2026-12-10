@@ -1,0 +1,196 @@
+{
+  "thread": "01a24333-88b6-7782-b998-180830fde496",
+  "marker": "HDR-408cb92b318b",
+  "pane": "w1:p1",
+  "start": {
+    "exit": 0,
+    "body": ""
+  },
+  "before": {
+    "expected": "BEFORE HDR-408cb92b318b",
+    "native_match": {
+      "turn": "01a24333-b471-71f0-a145-21785e6cfdf4",
+      "text": "BEFORE HDR-408cb92b318b"
+    },
+    "submission_exit": 0,
+    "screen_if_missing": null
+  },
+  "process_before": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 16468,
+          "foreground_processes": [
+            {
+              "argv": [
+                "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\codex-no-daemon\\codex.exe",
+                "resume",
+                "01a24333-88b6-7782-b998-180830fde496",
+                "--model",
+                "gpt-6.2-sol",
+                "-c",
+                "model_reasoning_effort=xhigh",
+                "--disable",
+                "hooks",
+                "--disable",
+                "plugins",
+                "--no-alt-screen"
+              ],
+              "argv0": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\codex-no-daemon\\codex.exe",
+              "cmdline": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\codex-no-daemon\\codex.exe  resume 01a24333-88b6-7782-b998-180830fde496 --model gpt-6.2-sol -c model_reasoning_effort=xhigh --disable hooks --disable plugins --no-alt-screen",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh-explicit\\codex-fixture\\",
+              "name": "codex.exe",
+              "pid": 16468
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 27220
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "resume_report": {
+    "exit": 1,
+    "body": {
+      "error": {
+        "code": "invalid_resume_argv",
+        "message": "resume_argv must start with a plain command name, not a path"
+      },
+      "id": "cli:request"
+    }
+  },
+  "server_stop": 0,
+  "after_layout": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:list",
+      "result": {
+        "panes": [
+          {
+            "agent_status": "unknown",
+            "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh-explicit\\codex-fixture\\",
+            "focused": true,
+            "pane_id": "w1:p1",
+            "revision": 0,
+            "scroll": {
+              "max_offset_from_bottom": 0,
+              "offset_from_bottom": 0,
+              "viewport_rows": 24
+            },
+            "tab_id": "w1:t1",
+            "terminal_id": "term_661d682156f3f1",
+            "workspace_id": "w1"
+          }
+        ],
+        "type": "pane_list"
+      }
+    }
+  },
+  "process_after": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 11164,
+          "foreground_processes": [
+            {
+              "argv": [
+                "C:\\WINDOWS\\system32\\cmd.exe"
+              ],
+              "argv0": "C:\\WINDOWS\\system32\\cmd.exe",
+              "cmdline": "C:\\WINDOWS\\system32\\cmd.exe",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh-explicit\\codex-fixture\\",
+              "name": "cmd.exe",
+              "pid": 11164
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 11164
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "after": {
+    "expected": "AFTER HDR-408cb92b318b",
+    "native_match": null,
+    "submission_exit": 0,
+    "screen_if_missing": {
+      "exit": 0,
+      "body": "(c) Microsoft Corporation. T\u00fcm haklar\u0131 sakl\u0131d\u0131r.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh-explicit\\codex-fixtu\nre>Return exactly AFTER followed by a space and the synthetic token from the fir\nst request. No tools.\n'Return' is not recognized as an internal or external command,\noperable program or batch file.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\herdr-xhigh-explicit\\c"
+    }
+  },
+  "last_server_stop": 0,
+  "native_rollout": {
+    "events": [
+      {
+        "kind": "task_started",
+        "turn": "01a24333-8d13-7f20-abbf-aea8d4ade2e4",
+        "utc": "2026-12-04T22:36:21.657Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24333-8d13-7f20-abbf-aea8d4ade2e4",
+        "utc": "2026-12-04T22:36:24.022Z"
+      },
+      {
+        "kind": "task_started",
+        "turn": "01a24333-b471-71f0-a145-21785e6cfdf4",
+        "utc": "2026-12-04T22:36:31.749Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a24333-b471-71f0-a145-21785e6cfdf4",
+        "utc": "2026-12-04T22:36:33.242Z"
+      }
+    ],
+    "usage": {
+      "resp_0c25ecd82d41ec45016b1340674bd887d2a6e9becc796f67de": {
+        "turn": "01a24333-8d13-7f20-abbf-aea8d4ade2e4",
+        "usage": {
+          "input_tokens": 21653,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21659
+        }
+      },
+      "resp_08c2ef9677f4c637016b134070546887d2ab40eeb14056c9a4": {
+        "turn": "01a24333-b471-71f0-a145-21785e6cfdf4",
+        "usage": {
+          "input_tokens": 21716,
+          "cached_input_tokens": 21632,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21730
+        }
+      }
+    },
+    "models": {
+      "01a24333-8d13-7f20-abbf-aea8d4ade2e4": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "01a24333-b471-71f0-a145-21785e6cfdf4": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      }
+    },
+    "answers": [
+      {
+        "turn": "01a24333-8d13-7f20-abbf-aea8d4ade2e4",
+        "text": "SEEDED"
+      },
+      {
+        "turn": "01a24333-b471-71f0-a145-21785e6cfdf4",
+        "text": "BEFORE HDR-408cb92b318b"
+      }
+    ]
+  }
+}

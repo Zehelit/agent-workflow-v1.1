@@ -1,0 +1,567 @@
+{
+  "manifest_sha256": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "verified_manifest_files": 44,
+  "fixture_deleted": true,
+  "source": "installed release and synthetic fixtures only",
+  "meaning_of_matched": "Test expectation matches observed behavior, including documented defects.",
+  "cases": [
+    {
+      "case": "ordinary CLI publication",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        0,
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        0,
+        true,
+        true,
+        true
+      ],
+      "matched": true,
+      "source": "extract-usage.py:157-171,575-643"
+    },
+    {
+      "case": "dedup and non-additive subsets",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        1,
+        11,
+        6,
+        2,
+        "r1",
+        14.0,
+        14.0
+      ],
+      "actual": [
+        1,
+        11,
+        6,
+        2,
+        "r1",
+        14.0,
+        14.0
+      ],
+      "matched": true,
+      "source": "extract-usage.py:93-111,178-183,244-278,309-324,361-402"
+    },
+    {
+      "case": "observed settings and economic limits",
+      "classification": "explicit_limit",
+      "expected_observed_behavior": [
+        "observed",
+        null,
+        null,
+        null,
+        null,
+        false
+      ],
+      "actual": [
+        "observed",
+        null,
+        null,
+        null,
+        null,
+        false
+      ],
+      "matched": true,
+      "source": "measurement.md:40-80"
+    },
+    {
+      "case": "fresh output required",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        2,
+        true
+      ],
+      "actual": [
+        2,
+        true
+      ],
+      "matched": true,
+      "source": "extract-usage.py:619-642"
+    },
+    {
+      "case": "duplicate advances chronology watermark",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        null,
+        [
+          "response_chronology_nonmonotonic"
+        ]
+      ],
+      "actual": [
+        null,
+        [
+          "response_chronology_nonmonotonic"
+        ]
+      ],
+      "matched": true,
+      "source": "extract-usage.py:247-268"
+    },
+    {
+      "case": "discontinuous scope",
+      "classification": "explicit_limit",
+      "expected_observed_behavior": [
+        null,
+        true,
+        null
+      ],
+      "actual": [
+        null,
+        true,
+        null
+      ],
+      "matched": true,
+      "source": "extract-usage.py:210-214,432-440"
+    },
+    {
+      "case": "incomplete lifecycle keeps bounded tokens",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        11,
+        2,
+        false,
+        null,
+        null
+      ],
+      "actual": [
+        11,
+        2,
+        false,
+        null,
+        null
+      ],
+      "matched": true,
+      "source": "measurement.md:66-80"
+    },
+    {
+      "case": "text-only response has unknown tool coverage",
+      "classification": "explicit_limit",
+      "expected_observed_behavior": [
+        11,
+        null,
+        false,
+        [
+          "tool_outputs_missing"
+        ]
+      ],
+      "actual": [
+        11,
+        null,
+        false,
+        [
+          "tool_outputs_missing"
+        ]
+      ],
+      "matched": true,
+      "source": "extract-usage.py:355-357,426-435"
+    },
+    {
+      "case": "incorrect response total",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        null,
+        true
+      ],
+      "actual": [
+        null,
+        true
+      ],
+      "matched": true,
+      "source": "extract-usage.py:93-101"
+    },
+    {
+      "case": "cumulative reset isolated from per-response accounting",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        22,
+        true,
+        null
+      ],
+      "actual": [
+        22,
+        true,
+        null
+      ],
+      "matched": true,
+      "source": "extract-usage.py:328-348"
+    },
+    {
+      "case": "unselected conflict nulls independent selected count",
+      "classification": "scope_contract_ambiguity",
+      "expected_observed_behavior": [
+        [
+          "selected"
+        ],
+        null,
+        [
+          "duplicate_response_scope_or_usage_conflict"
+        ]
+      ],
+      "actual": [
+        [
+          "selected"
+        ],
+        null,
+        [
+          "duplicate_response_scope_or_usage_conflict"
+        ]
+      ],
+      "matched": true,
+      "source": "extract-usage.py:255-269,349-355; measurement.md:26-33"
+    },
+    {
+      "case": "one native agent represented by two sources",
+      "classification": "calculation_defect",
+      "expected_observed_behavior": [
+        22,
+        10,
+        20
+      ],
+      "actual": [
+        22,
+        10.0,
+        20.0
+      ],
+      "matched": true,
+      "source": "extract-usage.py:391-401,405-431; measurement.md:66-77"
+    },
+    {
+      "case": "unassigned main settings can be populated",
+      "classification": "contract_defect",
+      "expected_observed_behavior": [
+        "manifest-model",
+        "medium",
+        true
+      ],
+      "actual": [
+        "manifest-model",
+        "medium",
+        true
+      ],
+      "matched": true,
+      "source": "extract-usage.py:195-199,349-354,503-505; measurement.md:56-60"
+    },
+    {
+      "case": "both missing observations compare equal",
+      "classification": "contract_defect",
+      "expected_observed_behavior": [
+        true,
+        1
+      ],
+      "actual": [
+        true,
+        1
+      ],
+      "matched": true,
+      "source": "extract-usage.py:571-572,587-589"
+    },
+    {
+      "case": "top-level evidence pin has independent origin",
+      "classification": "unverified_metadata",
+      "expected_observed_behavior": [
+        "external",
+        "src"
+      ],
+      "actual": [
+        "external",
+        "src"
+      ],
+      "matched": true,
+      "source": "extract-usage.py:587-595"
+    },
+    {
+      "case": "malformed comparison CLI error format",
+      "classification": "contract_defect",
+      "expected_observed_behavior": [
+        1,
+        true,
+        false
+      ],
+      "actual": [
+        1,
+        true,
+        false
+      ],
+      "matched": true,
+      "source": "extract-usage.py:583-586,640-643"
+    },
+    {
+      "case": "bounded speed and token changes without economic acceptance",
+      "classification": "explicit_limit",
+      "expected_observed_behavior": [
+        -13,
+        11,
+        true,
+        null,
+        false
+      ],
+      "actual": [
+        -13.0,
+        11,
+        true,
+        null,
+        false
+      ],
+      "matched": true,
+      "source": "extract-usage.py:445-455"
+    },
+    {
+      "case": "pinned candidate created disposable namespace",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        0,
+        true,
+        "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25"
+      ],
+      "actual": [
+        0,
+        true,
+        "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25"
+      ],
+      "matched": true,
+      "source": "candidate.py:90-99,151-158,739-743"
+    },
+    {
+      "case": "candidate default model and effort matrix",
+      "classification": "positive_control",
+      "expected_observed_behavior": {
+        "architect": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "coordinator": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "verifier": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "researcher": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "medium"
+        },
+        "implementer": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "medium"
+        },
+        "limit_watcher": {
+          "model": "gpt-6.1-terra",
+          "reasoning_effort": "medium"
+        }
+      },
+      "actual": {
+        "architect": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "coordinator": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "implementer": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "medium"
+        },
+        "researcher": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "medium"
+        },
+        "verifier": {
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "xhigh"
+        },
+        "limit_watcher": {
+          "model": "gpt-6.1-terra",
+          "reasoning_effort": "medium"
+        }
+      },
+      "matched": true,
+      "source": "roles/*.toml:3-9; SKILL.md:59-61"
+    },
+    {
+      "case": "explicit effort matrix for six roles (48 combinations)",
+      "classification": "configured_policy",
+      "expected_observed_behavior": {
+        "architect": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "coordinator": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "verifier": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "researcher": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "implementer": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "limit_watcher": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "refused",
+          "xhigh": "refused",
+          "max": "refused",
+          "ultra": "refused"
+        }
+      },
+      "actual": {
+        "architect": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "coordinator": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "verifier": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "researcher": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "implementer": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max",
+          "ultra": "ultra"
+        },
+        "limit_watcher": {
+          "none": "refused",
+          "minimal": "refused",
+          "low": "refused",
+          "medium": "medium",
+          "high": "refused",
+          "xhigh": "refused",
+          "max": "refused",
+          "ultra": "refused"
+        }
+      },
+      "matched": true,
+      "source": "workflow.py:1906-1920; private/limit-watcher/role.json:4-13"
+    },
+    {
+      "case": "standalone renderer with candidate layout only",
+      "classification": "integration_defect",
+      "expected_observed_behavior": [
+        2,
+        "CONTEXT_IO",
+        true,
+        false
+      ],
+      "actual": [
+        2,
+        "CONTEXT_IO",
+        true,
+        false
+      ],
+      "matched": true,
+      "source": "render-active-run.py:16-33; workflow.py:887-899; candidate.py:96"
+    },
+    {
+      "case": "renderer with both namespaces present",
+      "classification": "integration_defect",
+      "expected_observed_behavior": [
+        1,
+        "legacy-root-state",
+        false
+      ],
+      "actual": [
+        1,
+        "legacy-root-state",
+        false
+      ],
+      "matched": true,
+      "source": "render-active-run.py:16-35"
+    },
+    {
+      "case": "direct renderer with correct state binding",
+      "classification": "positive_control",
+      "expected_observed_behavior": [
+        null,
+        false,
+        true
+      ],
+      "actual": [
+        null,
+        false,
+        true
+      ],
+      "matched": true,
+      "source": "workflow.py:1010-1048,1095-1103"
+    }
+  ]
+}

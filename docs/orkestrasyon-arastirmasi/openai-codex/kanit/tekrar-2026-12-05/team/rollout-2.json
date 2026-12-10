@@ -1,0 +1,154 @@
+[
+  {
+    "line": 1,
+    "timestamp": "2026-12-04T21:42:09.611Z",
+    "type": "session_meta",
+    "payload": {
+      "id": "01a24301-edb8-7080-9ed5-29bbd7166a3a",
+      "session_id": "01a24301-cd3a-7c63-8196-509f54372b12",
+      "cli_version": "0.173.0-alpha.4.1",
+      "model_provider": "openai"
+    }
+  },
+  {
+    "line": 2,
+    "timestamp": "2026-12-04T21:42:09.611Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_started",
+      "turn_id": "01a24301-edc3-73d0-b836-5be2093cfc1c",
+      "root_turn_id": "01a24301-cd4c-7f40-8dc4-626b3f093b30"
+    }
+  },
+  {
+    "line": 4,
+    "timestamp": "2026-12-04T21:42:10.902Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 5,
+    "timestamp": "2026-12-04T21:42:10.902Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 6,
+    "timestamp": "2026-12-04T21:42:10.903Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 7,
+    "timestamp": "2026-12-04T21:42:10.903Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "developer"
+    }
+  },
+  {
+    "line": 8,
+    "timestamp": "2026-12-04T21:42:10.903Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "user"
+    }
+  },
+  {
+    "line": 10,
+    "timestamp": "2026-12-04T21:42:10.910Z",
+    "type": "turn_context",
+    "payload": {
+      "turn_id": "01a24301-edc3-73d0-b836-5be2093cfc1c",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  },
+  {
+    "line": 15,
+    "timestamp": "2026-12-04T21:42:12.052Z",
+    "type": "response_item",
+    "payload": {
+      "type": "message",
+      "role": "assistant",
+      "phase": "final_answer"
+    }
+  },
+  {
+    "line": 16,
+    "timestamp": "2026-12-04T21:42:12.063Z",
+    "type": "token_usage_record",
+    "payload": {
+      "response_id": "resp_0a24feaaf60881be016b1333b3300487d2bd4b8d1d1cc7ca88",
+      "thread_id": "01a24301-edb8-7080-9ed5-29bbd7166a3a",
+      "session_id": "01a24301-cd3a-7c63-8196-509f54372b12",
+      "turn_id": "01a24301-edc3-73d0-b836-5be2093cfc1c",
+      "root_turn_id": "01a24301-cd4c-7f40-8dc4-626b3f093b30",
+      "usage": {
+        "input_tokens": 21488,
+        "cached_input_tokens": 21376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21493
+      },
+      "thread_token_usage": {
+        "input_tokens": 21488,
+        "cached_input_tokens": 21376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 21493
+      }
+    }
+  },
+  {
+    "line": 17,
+    "timestamp": "2026-12-04T21:42:12.066Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {
+        "total_token_usage": {
+          "input_tokens": 21488,
+          "cached_input_tokens": 21376,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21493
+        },
+        "last_token_usage": {
+          "input_tokens": 21488,
+          "cached_input_tokens": 21376,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21493
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 570000
+      }
+    }
+  },
+  {
+    "line": 18,
+    "timestamp": "2026-12-04T21:42:12.088Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "task_complete",
+      "turn_id": "01a24301-edc3-73d0-b836-5be2093cfc1c",
+      "root_turn_id": "01a24301-cd4c-7f40-8dc4-626b3f093b30"
+    }
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "matrix": [
+    {
+      "label": "origin",
+      "scope": "session",
+      "found": true
+    },
+    {
+      "label": "origin",
+      "scope": "worktree",
+      "found": true
+    },
+    {
+      "label": "origin",
+      "scope": "project",
+      "found": true
+    },
+    {
+      "label": "another-session-same-worktree",
+      "scope": "session",
+      "found": false
+    },
+    {
+      "label": "another-session-same-worktree",
+      "scope": "worktree",
+      "found": true
+    },
+    {
+      "label": "another-session-same-worktree",
+      "scope": "project",
+      "found": true
+    },
+    {
+      "label": "another-session-another-worktree",
+      "scope": "session",
+      "found": false
+    },
+    {
+      "label": "another-session-another-worktree",
+      "scope": "worktree",
+      "found": false
+    },
+    {
+      "label": "another-session-another-worktree",
+      "scope": "project",
+      "found": true
+    }
+  ],
+  "hooks": [
+    {
+      "tool_name": "Bash",
+      "hook_event_name": "PreToolUse",
+      "fault": "",
+      "status": 0,
+      "decision": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "context-mode: 185998-byte file, over the one-read limit. Run mcp__context_mode__ctx_execute(language, code, file=\"<fixture>\\repo\\fixture.log\") and print only the answer."
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "tool_name": "apply_patch",
+      "hook_event_name": "PreToolUse",
+      "fault": "policy",
+      "status": 0,
+      "decision": {},
+      "stderr": "hooks: store failed: injected fault at policy\nhooks: store failed: injected fault at policy\n"
+    },
+    {
+      "tool_name": "Bash",
+      "hook_event_name": "PreToolUse",
+      "fault": "policy",
+      "status": 0,
+      "decision": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "Run the command with mcp__context_mode__ctx_execute(language, code) or mcp__context_mode__ctx_batch instead; only the part that matches your intent comes back.\ncontext-mode: the hook failed (Error). Fix: run mcp__context_mode__ctx_doctor."
+        }
+      },
+      "stderr": "hooks: store failed: injected fault at policy\nhooks: store failed: injected fault at policy\n"
+    },
+    {
+      "tool_name": "mcp__context_mode__ctx_search",
+      "hook_event_name": "PreToolUse",
+      "fault": "policy",
+      "status": 0,
+      "decision": {},
+      "stderr": "hooks: store failed: injected fault at policy\nhooks: store failed: injected fault at policy\n"
+    },
+    {
+      "tool_name": "Bash",
+      "hook_event_name": "PostToolUse",
+      "fault": "policy",
+      "status": 0,
+      "decision": {},
+      "stderr": "hooks: store failed: injected fault at policy\nhooks: store failed: injected fault at policy\n"
+    }
+  ],
+  "unavailable_index": "EEXIST: file already exists, mkdir '<fixture>\\blocked-data-root'",
+  "fixture_control": "fixture-ok"
+}

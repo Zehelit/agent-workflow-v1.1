@@ -1,0 +1,73 @@
+[
+  {
+    "received_at": "2026-12-03T07:47:25.887795+00:00",
+    "method": "turn/started",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "status": "inProgress"
+  },
+  {
+    "received_at": "2026-12-03T07:47:28.597778+00:00",
+    "method": "item/started",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "id": "01a23adf-64d4-7e73-8992-e6c299882d94",
+    "type": "userMessage"
+  },
+  {
+    "received_at": "2026-12-03T07:47:28.602604+00:00",
+    "method": "item/completed",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "id": "01a23adf-64d4-7e73-8992-e6c299882d94",
+    "type": "userMessage"
+  },
+  {
+    "received_at": "2026-12-03T07:47:29.787594+00:00",
+    "method": "item/started",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "id": "msg_0281fff20fccf61b016b111e917b2487d2a62a5462899d1449",
+    "type": "agentMessage"
+  },
+  {
+    "received_at": "2026-12-03T07:47:30.100503+00:00",
+    "method": "item/completed",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "id": "msg_0281fff20fccf61b016b111e917b2487d2a62a5462899d1449",
+    "type": "agentMessage"
+  },
+  {
+    "received_at": "2026-12-03T07:47:30.118906+00:00",
+    "method": "thread/tokenUsage/updated",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "usage": {
+      "total": {
+        "totalTokens": 21533,
+        "inputTokens": 21516,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 17,
+        "reasoningOutputTokens": 0
+      },
+      "last": {
+        "totalTokens": 21533,
+        "inputTokens": 21516,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 17,
+        "reasoningOutputTokens": 0
+      },
+      "modelContextWindow": 570000
+    }
+  },
+  {
+    "received_at": "2026-12-03T07:47:30.148924+00:00",
+    "method": "turn/completed",
+    "thread_id": "01a23adf-5917-7682-826a-90b329db3b2c",
+    "turn_id": "01a23adf-5977-76d0-b566-f6339bce16a8",
+    "status": "completed"
+  }
+]

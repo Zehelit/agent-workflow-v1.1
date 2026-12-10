@@ -1,0 +1,298 @@
+[
+  {
+    "case": "one",
+    "exit": 0,
+    "trace": [
+      {
+        "actor": "parent-dispatch",
+        "start_s": 51.850399,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 51.85044
+      },
+      {
+        "actor": "A",
+        "start_s": 52.350186,
+        "model": "fixture-parent",
+        "delegate_tool": false,
+        "parent_canary_visible": false,
+        "end_s": 52.850748
+      },
+      {
+        "actor": "parent-result",
+        "start_s": 53.045907,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 53.045931
+      }
+    ],
+    "tool_results": [
+      "{\"results\": [{\"task_index\": 0, \"status\": \"completed\", \"summary\": \"PASS-MARKER-A\", \"api_calls\": 1, \"duration_seconds\": 0.72, \"model\": \"fixture-parent\", \"exit_reason\": \"completed\", \"truncated\": false, \"tokens\": {\"input\": 103, \"output\": 7}, \"tool_trace\": [], \"cost_usd\": 0.0, \"cost_status\": \"unknown\", \"subagent_id\": \"sa-0-cea8245b\", \"live_transcript\": \"<fixture>\\\\one\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_98b2facf\\\\task-0.log\"}], \"total_duration_seconds\": 0.78, \"delegation_id\": \"deleg_98b2facf\", \"live_transcripts\": [\"<fixture>\\\\one\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_98b2facf\\\\task-0.log\"], \"note\": \"Background delegation is not available in this session — it cannot receive a detached subagent result after the turn ends (a finite chat using -Q, --oneshot, or non-TTY stdio, `hermes -z`, a /bg background task, a cron job, a Kanban worker, or a stateless HTTP endpoint). The subagent(s) ran SYNCHRONOUSLY and the result is included above.\"}"
+    ],
+    "parent_answer": "FIXTURE-PARENT-ACCEPTED",
+    "usage_file": {
+      "estimated_cost_usd": 0.0,
+      "cost_status": "unknown",
+      "cost_source": "none",
+      "input_tokens": 227,
+      "output_tokens": 19,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 246,
+      "api_calls": 2,
+      "model": "fixture-parent",
+      "provider": "custom",
+      "session_id": "local-0c26f12ffb850684b2ad3e93d69b01c87270794725006ef7ea5104ae54bb6dd8",
+      "completed": true,
+      "partial": false,
+      "interrupted": false,
+      "turn_exit_reason": "text_response(finish_reason=stop)",
+      "failed": false,
+      "service_tier": null,
+      "auxiliary": {
+        "api_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "estimated_cost_usd": 0,
+        "total_tokens": 0,
+        "by_task": {}
+      },
+      "total_including_auxiliary": {
+        "estimated_cost_usd": 0.0,
+        "total_tokens": 246,
+        "api_calls": 2
+      }
+    },
+    "peak_child_requests": 1
+  },
+  {
+    "case": "parallel",
+    "exit": 0,
+    "trace": [
+      {
+        "actor": "parent-dispatch",
+        "start_s": 20.610157,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 20.610203
+      },
+      {
+        "actor": "B",
+        "start_s": 21.00821,
+        "model": "fixture-parent",
+        "delegate_tool": false,
+        "parent_canary_visible": false,
+        "end_s": 21.858317
+      },
+      {
+        "actor": "A",
+        "start_s": 21.052975,
+        "model": "fixture-parent",
+        "delegate_tool": false,
+        "parent_canary_visible": false,
+        "end_s": 21.553297
+      },
+      {
+        "actor": "C",
+        "start_s": 21.062391,
+        "model": "fixture-parent",
+        "delegate_tool": false,
+        "parent_canary_visible": false,
+        "end_s": 21.712927
+      },
+      {
+        "actor": "parent-result",
+        "start_s": 21.983843,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 21.983878
+      }
+    ],
+    "tool_results": [
+      "{\"results\": [{\"task_index\": 0, \"status\": \"completed\", \"summary\": \"PASS-MARKER-A\", \"api_calls\": 1, \"duration_seconds\": 0.77, \"model\": \"fixture-parent\", \"exit_reason\": \"completed\", \"truncated\": false, \"tokens\": {\"input\": 103, \"output\": 7}, \"tool_trace\": [], \"cost_usd\": 0.0, \"cost_status\": \"unknown\", \"subagent_id\": \"sa-0-598a28f0\", \"live_transcript\": \"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-0.log\"}, {\"task_index\": 1, \"status\": \"completed\", \"summary\": \"PASS-MARKER-B\", \"api_calls\": 1, \"duration_seconds\": 1.09, \"model\": \"fixture-parent\", \"exit_reason\": \"completed\", \"truncated\": false, \"tokens\": {\"input\": 103, \"output\": 7}, \"tool_trace\": [], \"cost_usd\": 0.0, \"cost_status\": \"unknown\", \"subagent_id\": \"sa-1-ab1cc538\", \"live_transcript\": \"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-1.log\"}, {\"task_index\": 2, \"status\": \"completed\", \"summary\": \"PASS-MARKER-C\", \"api_calls\": 1, \"duration_seconds\": 0.94, \"model\": \"fixture-parent\", \"exit_reason\": \"completed\", \"truncated\": false, \"tokens\": {\"input\": 103, \"output\": 7}, \"tool_trace\": [], \"cost_usd\": 0.0, \"cost_status\": \"unknown\", \"subagent_id\": \"sa-2-255bcf37\", \"live_transcript\": \"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-2.log\"}], \"total_duration_seconds\": 1.23, \"delegation_id\": \"deleg_12fb8ae0\", \"live_transcripts\": [\"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-0.log\", \"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-1.log\", \"<fixture>\\\\parallel\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_12fb8ae0\\\\task-2.log\"], \"note\": \"Background delegation is not available in this session — it cannot receive a detached subagent result after the turn ends (a finite chat using -Q, --oneshot, or non-TTY stdio, `hermes -z`, a /bg background task, a cron job, a Kanban worker, or a stateless HTTP endpoint). The subagent(s) ran SYNCHRONOUSLY and the result is included above.\"}"
+    ],
+    "parent_answer": "FIXTURE-PARENT-ACCEPTED",
+    "usage_file": {
+      "estimated_cost_usd": 0.0,
+      "cost_status": "unknown",
+      "cost_source": "none",
+      "input_tokens": 227,
+      "output_tokens": 19,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 246,
+      "api_calls": 2,
+      "model": "fixture-parent",
+      "provider": "custom",
+      "session_id": "local-ea16636402e4376bd16325215522aec393140b538ce50db46ba832bf3450b252",
+      "completed": true,
+      "partial": false,
+      "interrupted": false,
+      "turn_exit_reason": "text_response(finish_reason=stop)",
+      "failed": false,
+      "service_tier": null,
+      "auxiliary": {
+        "api_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "estimated_cost_usd": 0,
+        "total_tokens": 0,
+        "by_task": {}
+      },
+      "total_including_auxiliary": {
+        "estimated_cost_usd": 0.0,
+        "total_tokens": 246,
+        "api_calls": 2
+      }
+    },
+    "peak_child_requests": 3
+  },
+  {
+    "case": "over-capacity",
+    "exit": 0,
+    "trace": [
+      {
+        "actor": "parent-dispatch",
+        "start_s": 20.519644,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 20.519677
+      },
+      {
+        "actor": "parent-result",
+        "start_s": 20.647595,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 20.647618
+      }
+    ],
+    "tool_results": [
+      "{\"error\": \"Too many tasks: 3 provided, but max_concurrent_children is 2. Either reduce the task count, split into multiple delegate_task calls, or increase delegation.max_concurrent_children in config.yaml.\"}"
+    ],
+    "parent_answer": "FIXTURE-PARENT-ACCEPTED",
+    "usage_file": {
+      "estimated_cost_usd": 0.0,
+      "cost_status": "unknown",
+      "cost_source": "none",
+      "input_tokens": 227,
+      "output_tokens": 19,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 246,
+      "api_calls": 2,
+      "model": "fixture-parent",
+      "provider": "custom",
+      "session_id": "local-c154e100fa8058b8462ca9f60d574c824baf2b72ac345708f60c88546195461f",
+      "completed": true,
+      "partial": false,
+      "interrupted": false,
+      "turn_exit_reason": "text_response(finish_reason=stop)",
+      "failed": false,
+      "service_tier": null,
+      "auxiliary": {
+        "api_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "estimated_cost_usd": 0,
+        "total_tokens": 0,
+        "by_task": {}
+      },
+      "total_including_auxiliary": {
+        "estimated_cost_usd": 0.0,
+        "total_tokens": 246,
+        "api_calls": 2
+      }
+    },
+    "peak_child_requests": 0
+  },
+  {
+    "case": "explicit-route",
+    "exit": 0,
+    "trace": [
+      {
+        "actor": "parent-dispatch",
+        "start_s": 24.551506,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 24.551531
+      },
+      {
+        "actor": "A",
+        "start_s": 24.889732,
+        "model": "fixture-routed-child",
+        "delegate_tool": false,
+        "parent_canary_visible": false,
+        "end_s": 25.389811
+      },
+      {
+        "actor": "parent-result",
+        "start_s": 25.503742,
+        "model": "fixture-parent",
+        "delegate_tool": true,
+        "parent_canary_visible": true,
+        "end_s": 25.503769
+      }
+    ],
+    "tool_results": [
+      "{\"results\": [{\"task_index\": 0, \"status\": \"completed\", \"summary\": \"PASS-MARKER-A\", \"api_calls\": 1, \"duration_seconds\": 0.66, \"model\": \"fixture-routed-child\", \"exit_reason\": \"completed\", \"truncated\": false, \"tokens\": {\"input\": 103, \"output\": 7}, \"tool_trace\": [], \"cost_usd\": 0.0, \"cost_status\": \"unknown\", \"subagent_id\": \"sa-0-190bea7f\", \"live_transcript\": \"<fixture>\\\\explicit-route\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_eda32930\\\\task-0.log\"}], \"total_duration_seconds\": 0.8, \"delegation_id\": \"deleg_eda32930\", \"live_transcripts\": [\"<fixture>\\\\explicit-route\\\\home\\\\.hermes\\\\cache\\\\delegation\\\\live\\\\deleg_eda32930\\\\task-0.log\"], \"note\": \"Background delegation is not available in this session — it cannot receive a detached subagent result after the turn ends (a finite chat using -Q, --oneshot, or non-TTY stdio, `hermes -z`, a /bg background task, a cron job, a Kanban worker, or a stateless HTTP endpoint). The subagent(s) ran SYNCHRONOUSLY and the result is included above.\"}"
+    ],
+    "parent_answer": "FIXTURE-PARENT-ACCEPTED",
+    "usage_file": {
+      "estimated_cost_usd": 0.0,
+      "cost_status": "unknown",
+      "cost_source": "none",
+      "input_tokens": 227,
+      "output_tokens": 19,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 246,
+      "api_calls": 2,
+      "model": "fixture-parent",
+      "provider": "custom",
+      "session_id": "local-bf103dd60ac56275fed50a56dbf4d7df4a6bb714aaca2a404cf9b7de43c9bc14",
+      "completed": true,
+      "partial": false,
+      "interrupted": false,
+      "turn_exit_reason": "text_response(finish_reason=stop)",
+      "failed": false,
+      "service_tier": null,
+      "auxiliary": {
+        "api_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "estimated_cost_usd": 0,
+        "total_tokens": 0,
+        "by_task": {}
+      },
+      "total_including_auxiliary": {
+        "estimated_cost_usd": 0.0,
+        "total_tokens": 246,
+        "api_calls": 2
+      }
+    },
+    "peak_child_requests": 1
+  }
+]

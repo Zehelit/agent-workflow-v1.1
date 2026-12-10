@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "no-test-auth",
+    "requested_effort": "xhigh",
+    "exit": 0,
+    "stdout": "{\"text\":\"fixture answer\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n",
+    "stderr": "",
+    "provider_requests": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "xhigh",
+          "context": "all_turns"
+        }
+      }
+    ]
+  },
+  {
+    "arm": "with-test-auth",
+    "requested_effort": "xhigh",
+    "exit": 0,
+    "stdout": "{\"text\":\"fixture answer\"}\n[INFO] [codex-app-server] codex app-server exited (code=null, signal=SIGTERM)\n",
+    "stderr": "",
+    "provider_requests": [
+      {
+        "model": "gpt-6.2-sol",
+        "reasoning": {
+          "effort": "xhigh",
+          "context": "all_turns"
+        }
+      }
+    ]
+  }
+]

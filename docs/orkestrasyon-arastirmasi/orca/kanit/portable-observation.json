@@ -1,0 +1,230 @@
+{
+  "package": "v1.4.287",
+  "release_sha": "2b532cbb78828706c43415fb5052adddca152c19",
+  "plan_sha": "1e933fbcf0168e02081b9d15167e82e07c3858b4",
+  "main_fetched": "726735619db0a27c3a68d48351157ad7673feecf",
+  "asset_sha256": "b9935a0f646a3e9ca6ccaaaa9b5f4d4aeb17f1d0ba0c0f76705e438a5a9dda9d",
+  "real_model_runs": 0,
+  "surface": "packaged Orca CLI and Electron local runtime, loopback, isolated profile, no pairing",
+  "observations": {
+    "runtime": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:34.655330+00:00",
+      "elapsed_ms": 5906
+    },
+    "repo-add": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:35.753681+00:00",
+      "elapsed_ms": 7015
+    },
+    "fixture-terminal": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:36.477844+00:00",
+      "elapsed_ms": 7734,
+      "terminal": {
+        "handle": "term_46687c0c-e7ee-424e-a627-50993815c98b",
+        "title": "Isolated test coordinator",
+        "ptyId": "daf1f89d-24e7-4fdf-b4c5-36d5b3e7afea::C:/Users/Doruk/AppData/Local/Temp/orca-research-2026-12-03/cli-fixture-d/orca-fixture-buybma1f/fixture-repo@@af3d993c"
+      }
+    },
+    "run-create": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:37.093176+00:00",
+      "elapsed_ms": 8343,
+      "run_id": "run_e129590f5c86"
+    },
+    "run-use": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:37.488894+00:00",
+      "elapsed_ms": 8750,
+      "run_id": "run_e129590f5c86"
+    },
+    "task-A": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:37.799418+00:00",
+      "elapsed_ms": 9062,
+      "task": {
+        "taskId": "task_9ec3e49079fa",
+        "status": "ready"
+      }
+    },
+    "task-B": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:38.105816+00:00",
+      "elapsed_ms": 9359,
+      "task": {
+        "taskId": "task_14f063aaecf6",
+        "status": "ready"
+      }
+    },
+    "task-list": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:38.408622+00:00",
+      "elapsed_ms": 9672,
+      "task": {
+        "runId": "run_e129590f5c86"
+      }
+    },
+    "send-A": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:38.709230+00:00",
+      "elapsed_ms": 9968
+    },
+    "send-B": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:39.026433+00:00",
+      "elapsed_ms": 10281
+    },
+    "peek-before": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:39.321181+00:00",
+      "elapsed_ms": 10578,
+      "messages": [
+        {
+          "id": "msg_3b078528db92",
+          "subject": "fixture-A"
+        },
+        {
+          "id": "msg_1569aba6abab",
+          "subject": "fixture-B"
+        }
+      ]
+    },
+    "consume-first": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:39.627904+00:00",
+      "elapsed_ms": 10890,
+      "messages": [
+        {
+          "id": "msg_3b078528db92",
+          "subject": "fixture-A"
+        },
+        {
+          "id": "msg_1569aba6abab",
+          "subject": "fixture-B"
+        }
+      ]
+    },
+    "consume-second": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:39.941183+00:00",
+      "elapsed_ms": 11203,
+      "messages": []
+    },
+    "peek-after": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:40.448975+00:00",
+      "elapsed_ms": 11703,
+      "messages": []
+    },
+    "worktree-child": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:40.776654+00:00",
+      "elapsed_ms": 12031,
+      "worktree": {
+        "id": "daf1f89d-24e7-4fdf-b4c5-36d5b3e7afea::C:/Users/Doruk/orca/workspaces/fixture-repo/fixture-child-2",
+        "branch": "refs/heads/fixture-child-2"
+      },
+      "has_lineage": true
+    },
+    "worktree-top": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:43.145752+00:00",
+      "elapsed_ms": 14406,
+      "worktree": {
+        "id": "daf1f89d-24e7-4fdf-b4c5-36d5b3e7afea::C:/Users/Doruk/orca/workspaces/fixture-repo/fixture-top-2",
+        "branch": "refs/heads/fixture-top-2"
+      },
+      "has_lineage": false
+    },
+    "git-worktrees": {
+      "label": "git-worktrees",
+      "registered": 3,
+      "all_same_head": true
+    },
+    "terminal-work-child": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:45.146824+00:00",
+      "elapsed_ms": 16406,
+      "terminal": {
+        "handle": "term_e5657153-4f81-4f07-b709-80cd3ec5c977",
+        "title": "Fixture child",
+        "ptyId": "daf1f89d-24e7-4fdf-b4c5-36d5b3e7afea::C:/Users/Doruk/orca/workspaces/fixture-repo/fixture-child-2@@98308d28"
+      }
+    },
+    "terminal-work-top": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:45.669445+00:00",
+      "elapsed_ms": 16922,
+      "terminal": {
+        "handle": "term_38ce56d2-7503-4152-b884-3f4bc788907d",
+        "title": "Fixture top",
+        "ptyId": "daf1f89d-24e7-4fdf-b4c5-36d5b3e7afea::C:/Users/Doruk/orca/workspaces/fixture-repo/fixture-top-2@@71ac162e"
+      }
+    },
+    "external-oracle": {
+      "label": "external-oracle",
+      "passed": true,
+      "processes": [
+        {
+          "pid": 5840,
+          "started": 1796254848.381951,
+          "finished": 1796254852.3828788
+        },
+        {
+          "pid": 35060,
+          "started": 1796254848.799669,
+          "finished": 1796254852.8003738
+        }
+      ],
+      "overlap_seconds": 3.583,
+      "surface": "terminal process"
+    },
+    "terminal-close": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:52.885580+00:00",
+      "elapsed_ms": 24140,
+      "pty_killed": true
+    },
+    "terminal-list-after": {
+      "exit": 0,
+      "utc": "2026-12-02T23:40:53.338671+00:00",
+      "elapsed_ms": 24593,
+      "remaining_count": 0
+    }
+  },
+  "repeat": {
+    "pending_C": {
+      "taskId": "task_b30898372b14",
+      "status": "pending"
+    },
+    "task_states": [
+      "ready",
+      "pending",
+      "ready"
+    ],
+    "remote_negative_control": {
+      "exit": 1,
+      "error_code": "invalid_argument",
+      "absent_target": true
+    },
+    "process_oracle": {
+      "label": "external-oracle",
+      "passed": true,
+      "processes": [
+        {
+          "pid": 31360,
+          "started": 1796254960.2554324,
+          "finished": 1796254964.2563944
+        },
+        {
+          "pid": 24264,
+          "started": 1796254960.6231363,
+          "finished": 1796254964.6240585
+        }
+      ],
+      "overlap_seconds": 3.633,
+      "surface": "terminal process"
+    }
+  }
+}

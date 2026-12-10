@@ -1,0 +1,366 @@
+{
+  "route": "Hermes summary budget with a direct Codex consumer",
+  "hermes_native_live": "not_run_no_native_provider_login",
+  "fixture": {
+    "full_bytes": 43156,
+    "compact_bytes": 2768,
+    "full_sha256": "48fafde86f9d8a3bb101975e52f070cc14beb8407ce90ce71495b5001995222e",
+    "marker_is_in_spill": true,
+    "marker_is_in_compact": false
+  },
+  "arms": {
+    "compact-missing": {
+      "arm": "compact-missing",
+      "answer": "MISSING",
+      "expected": "MISSING",
+      "accepted": true,
+      "status": "completed",
+      "context_bytes": 2678,
+      "source": {
+        "agent_path": "/root",
+        "thread_id": "01a23cde-21c1-7711-bbc5-f00cbfa2c87f",
+        "file": "native.json",
+        "turns": {
+          "01a23cde-21de-7c62-ab4c-ec3ebd55cceb": {
+            "started_at": "2026-12-03T17:05:20.366Z",
+            "end": "2026-12-03T17:05:42.262Z",
+            "status": "task_complete",
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "responses": 3,
+            "usage": {
+              "input_tokens": 68357,
+              "cached_input_tokens": 44928,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 191,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 68548,
+              "uncached_input_tokens": 23429,
+              "uncached_input_plus_output": 23620
+            }
+          }
+        },
+        "tools": [
+          {
+            "name": "exec",
+            "line": 17,
+            "turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb"
+          },
+          {
+            "name": "exec",
+            "line": 24,
+            "turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb"
+          }
+        ],
+        "response_count": 3,
+        "duplicates": 0,
+        "rollout_token_count_matched": true,
+        "usage": {
+          "input_tokens": 68357,
+          "cached_input_tokens": 44928,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 191,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 68548,
+          "uncached_input_tokens": 23429,
+          "uncached_input_plus_output": 23620
+        },
+        "responses": [
+          {
+            "response_id": "resp_0756f44bf787110c016b11a153069887d29282001aee71cdfc",
+            "thread_id": "01a23cde-21c1-7711-bbc5-f00cbfa2c87f",
+            "turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "root_turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "timestamp": "2026-12-03T17:05:27.111Z",
+            "line": 18,
+            "phase": "other_tool",
+            "usage": {
+              "input_tokens": 22512,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 93,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22605
+            }
+          },
+          {
+            "response_id": "resp_0756f44bf787110c016b11a15d976087d2900569ad580b4b96",
+            "thread_id": "01a23cde-21c1-7711-bbc5-f00cbfa2c87f",
+            "turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "root_turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "timestamp": "2026-12-03T17:05:37.334Z",
+            "line": 25,
+            "phase": "other_tool",
+            "usage": {
+              "input_tokens": 22784,
+              "cached_input_tokens": 22400,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 87,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22871
+            }
+          },
+          {
+            "response_id": "resp_0756f44bf787110c016b11a1641f9487d2aa8fe070c7eb8bad",
+            "thread_id": "01a23cde-21c1-7711-bbc5-f00cbfa2c87f",
+            "turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "root_turn_id": "01a23cde-21de-7c62-ab4c-ec3ebd55cceb",
+            "timestamp": "2026-12-03T17:05:42.244Z",
+            "line": 31,
+            "phase": "answer",
+            "usage": {
+              "input_tokens": 23061,
+              "cached_input_tokens": 22528,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 11,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 23072
+            }
+          }
+        ]
+      },
+      "measured_tool_calls": [
+        {
+          "name": "exec",
+          "references_missing_spill": true,
+          "references_hermes_spill": false
+        },
+        {
+          "name": "exec",
+          "references_missing_spill": true,
+          "references_hermes_spill": false
+        }
+      ]
+    },
+    "compact-no-read": {
+      "arm": "compact-no-read",
+      "answer": "MISSING",
+      "expected": "MISSING",
+      "accepted": true,
+      "status": "completed",
+      "context_bytes": 2768,
+      "source": {
+        "agent_path": "/root",
+        "thread_id": "01a23cdd-df7a-7580-be25-ad215e38d712",
+        "file": "native.json",
+        "turns": {
+          "01a23cdd-df98-7650-8278-f930083a814b": {
+            "started_at": "2026-12-03T17:05:03.393Z",
+            "end": "2026-12-03T17:05:08.085Z",
+            "status": "task_complete",
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "responses": 1,
+            "usage": {
+              "input_tokens": 22531,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 11,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22542,
+              "uncached_input_tokens": 22531,
+              "uncached_input_plus_output": 22542
+            }
+          }
+        },
+        "tools": [],
+        "response_count": 1,
+        "duplicates": 0,
+        "rollout_token_count_matched": true,
+        "usage": {
+          "input_tokens": 22531,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22542,
+          "uncached_input_tokens": 22531,
+          "uncached_input_plus_output": 22542
+        },
+        "responses": [
+          {
+            "response_id": "resp_06c103fa77fe9d4f016b11a14255cc87d2bcdbef3c3d5dddcd",
+            "thread_id": "01a23cdd-df7a-7580-be25-ad215e38d712",
+            "turn_id": "01a23cdd-df98-7650-8278-f930083a814b",
+            "root_turn_id": "01a23cdd-df98-7650-8278-f930083a814b",
+            "timestamp": "2026-12-03T17:05:08.050Z",
+            "line": 17,
+            "phase": "answer",
+            "usage": {
+              "input_tokens": 22531,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 11,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22542
+            }
+          }
+        ]
+      },
+      "measured_tool_calls": []
+    },
+    "compact-recover": {
+      "arm": "compact-recover",
+      "answer": "hermes-39c8d7bf1f",
+      "expected": "hermes-39c8d7bf1f",
+      "accepted": true,
+      "status": "completed",
+      "context_bytes": 2768,
+      "source": {
+        "agent_path": "/root",
+        "thread_id": "01a23cdd-f266-7933-959d-c1aff82d41e7",
+        "file": "native.json",
+        "turns": {
+          "01a23cdd-f290-7fa0-a358-e8a834dfbecf": {
+            "started_at": "2026-12-03T17:05:08.253Z",
+            "end": "2026-12-03T17:05:20.233Z",
+            "status": "task_complete",
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "responses": 2,
+            "usage": {
+              "input_tokens": 45313,
+              "cached_input_tokens": 22528,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 141,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 45454,
+              "uncached_input_tokens": 22785,
+              "uncached_input_plus_output": 22926
+            }
+          }
+        },
+        "tools": [
+          {
+            "name": "exec",
+            "line": 17,
+            "turn_id": "01a23cdd-f290-7fa0-a358-e8a834dfbecf"
+          }
+        ],
+        "response_count": 2,
+        "duplicates": 0,
+        "rollout_token_count_matched": true,
+        "usage": {
+          "input_tokens": 45313,
+          "cached_input_tokens": 22528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 141,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 45454,
+          "uncached_input_tokens": 22785,
+          "uncached_input_plus_output": 22926
+        },
+        "responses": [
+          {
+            "response_id": "resp_0e3aea7edf8246a7016b11a14670e887d2bcdf02ae2b572832",
+            "thread_id": "01a23cdd-f266-7933-959d-c1aff82d41e7",
+            "turn_id": "01a23cdd-f290-7fa0-a358-e8a834dfbecf",
+            "root_turn_id": "01a23cdd-f290-7fa0-a358-e8a834dfbecf",
+            "timestamp": "2026-12-03T17:05:14.400Z",
+            "line": 18,
+            "phase": "other_tool",
+            "usage": {
+              "input_tokens": 22544,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 121,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22665
+            }
+          },
+          {
+            "response_id": "resp_0e3aea7edf8246a7016b11a14e272c87d29f69822a8da3fae9",
+            "thread_id": "01a23cdd-f266-7933-959d-c1aff82d41e7",
+            "turn_id": "01a23cdd-f290-7fa0-a358-e8a834dfbecf",
+            "root_turn_id": "01a23cdd-f290-7fa0-a358-e8a834dfbecf",
+            "timestamp": "2026-12-03T17:05:20.206Z",
+            "line": 26,
+            "phase": "answer",
+            "usage": {
+              "input_tokens": 22769,
+              "cached_input_tokens": 22528,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 20,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 22789
+            }
+          }
+        ]
+      },
+      "measured_tool_calls": [
+        {
+          "name": "exec",
+          "references_missing_spill": false,
+          "references_hermes_spill": true
+        }
+      ]
+    },
+    "full": {
+      "arm": "full",
+      "answer": "hermes-39c8d7bf1f",
+      "expected": "hermes-39c8d7bf1f",
+      "accepted": true,
+      "status": "completed",
+      "context_bytes": 43156,
+      "source": {
+        "agent_path": "/root",
+        "thread_id": "01a23cdd-c8e9-77a1-832a-aaa574f8878f",
+        "file": "native.json",
+        "turns": {
+          "01a23cdd-c9f4-7960-b398-a7f0a646e653": {
+            "started_at": "2026-12-03T17:04:57.877Z",
+            "end": "2026-12-03T17:05:03.275Z",
+            "status": "task_complete",
+            "model": "gpt-6.2-sol",
+            "effort": "medium",
+            "responses": 1,
+            "usage": {
+              "input_tokens": 32118,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 20,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 32138,
+              "uncached_input_tokens": 32118,
+              "uncached_input_plus_output": 32138
+            }
+          }
+        },
+        "tools": [],
+        "response_count": 1,
+        "duplicates": 0,
+        "rollout_token_count_matched": true,
+        "usage": {
+          "input_tokens": 32118,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 20,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 32138,
+          "uncached_input_tokens": 32118,
+          "uncached_input_plus_output": 32138
+        },
+        "responses": [
+          {
+            "response_id": "resp_03b5973e404fc9d6016b11a13cf0b487d29bc75856cc60df68",
+            "thread_id": "01a23cdd-c8e9-77a1-832a-aaa574f8878f",
+            "turn_id": "01a23cdd-c9f4-7960-b398-a7f0a646e653",
+            "root_turn_id": "01a23cdd-c9f4-7960-b398-a7f0a646e653",
+            "timestamp": "2026-12-03T17:05:03.252Z",
+            "line": 17,
+            "phase": "answer",
+            "usage": {
+              "input_tokens": 32118,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 20,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 32138
+            }
+          }
+        ]
+      },
+      "measured_tool_calls": []
+    }
+  }
+}

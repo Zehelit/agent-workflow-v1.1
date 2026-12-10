@@ -1,0 +1,12 @@
+[
+  {
+    "line": 12,
+    "scope": "response_item",
+    "role_or_event": "user"
+  },
+  {
+    "line": 13,
+    "scope": "event_msg",
+    "role_or_event": "item_completed"
+  }
+]

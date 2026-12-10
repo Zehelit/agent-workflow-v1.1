@@ -1,0 +1,168 @@
+{
+  "client": {
+    "seconds": 28.969,
+    "exit": 0,
+    "value": {
+      "threadId": "mcp:f8d44ab9-d94c-44e0-b468-79ec5a24c9fa",
+      "runId": "run:thread:mcp%3Af8d44ab9-d94c-44e0-b468-79ec5a24c9fa:ordinal:2",
+      "status": "completed",
+      "reply": "65",
+      "error": null
+    }
+  },
+  "child_status": "completed",
+  "completion_wake": "always",
+  "delivery": {
+    "state": "delivered",
+    "observedByRunId": null
+  },
+  "roles": {
+    "parent": {
+      "native_thread_id": "01a2449a-fe47-7b31-86e1-334e01b55442",
+      "native_turns": {
+        "01a2449b-0465-7363-a24e-b4bc45cba2cc": {
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh",
+          "terminal": "task_complete",
+          "answer": "QUEUED"
+        },
+        "01a2449b-550a-73c3-9ae0-f2043318921a": {
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh",
+          "terminal": "task_complete",
+          "answer": "65"
+        }
+      },
+      "responses": {
+        "resp_090aa0f25c28242f016b139c6ea65487d28d83393820ad43d7": {
+          "turn_id": "01a2449b-0465-7363-a24e-b4bc45cba2cc",
+          "usage": {
+            "input_tokens": 25616,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 52,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 25668
+          }
+        },
+        "resp_090aa0f25c28242f016b139c70eb7887d29f4ecf85210d6fa5": {
+          "turn_id": "01a2449b-0465-7363-a24e-b4bc45cba2cc",
+          "usage": {
+            "input_tokens": 26102,
+            "cached_input_tokens": 25472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 137,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 26239
+          }
+        },
+        "resp_090aa0f25c28242f016b139c7598c087d282affb07c5e19648": {
+          "turn_id": "01a2449b-0465-7363-a24e-b4bc45cba2cc",
+          "usage": {
+            "input_tokens": 26306,
+            "cached_input_tokens": 26112,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 79,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 26385
+          }
+        },
+        "resp_090aa0f25c28242f016b139c78857887d28d92559643ee5ef8": {
+          "turn_id": "01a2449b-0465-7363-a24e-b4bc45cba2cc",
+          "usage": {
+            "input_tokens": 26960,
+            "cached_input_tokens": 26112,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 26967
+          }
+        },
+        "resp_090aa0f25c28242f016b139c806d9c87d2bfae4f2fa0d30c58": {
+          "turn_id": "01a2449b-550a-73c3-9ae0-f2043318921a",
+          "usage": {
+            "input_tokens": 27122,
+            "cached_input_tokens": 26624,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 42,
+            "reasoning_output_tokens": 35,
+            "total_tokens": 27164
+          }
+        }
+      },
+      "t3_runs": [
+        {
+          "id": "run:thread:mcp%3Af8d44ab9-d94c-44e0-b468-79ec5a24c9fa:ordinal:1",
+          "ordinal": 1,
+          "status": "completed",
+          "modelSelection": {
+            "instanceId": "codex",
+            "model": "gpt-6.2-sol",
+            "options": [
+              {
+                "id": "reasoningEffort",
+                "value": "xhigh"
+              }
+            ]
+          }
+        },
+        {
+          "id": "run:thread:mcp%3Af8d44ab9-d94c-44e0-b468-79ec5a24c9fa:ordinal:2",
+          "ordinal": 2,
+          "status": "completed",
+          "modelSelection": {
+            "instanceId": "codex",
+            "model": "gpt-6.2-sol",
+            "options": [
+              {
+                "id": "reasoningEffort",
+                "value": "xhigh"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "child": {
+      "native_thread_id": "01a2449b-3712-77c0-baf3-fc155369ede1",
+      "native_turns": {
+        "01a2449b-3c13-72c0-bdf8-0af9eb2db770": {
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh",
+          "terminal": "task_complete",
+          "answer": "65"
+        }
+      },
+      "responses": {
+        "resp_021dff08f4518c9b016b139c7c6f3887d298cba24cdf3c465a": {
+          "turn_id": "01a2449b-3c13-72c0-bdf8-0af9eb2db770",
+          "usage": {
+            "input_tokens": 25543,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 84,
+            "reasoning_output_tokens": 77,
+            "total_tokens": 25627
+          }
+        }
+      },
+      "t3_runs": [
+        {
+          "id": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A23229be5-17f0-4d48-acba-ef675c3e0d21%253Adelegate-task%253A638ca9dc-7be5-4cdb-b8ea-7c012959321b:ordinal:1",
+          "ordinal": 1,
+          "status": "completed",
+          "modelSelection": {
+            "instanceId": "codex",
+            "model": "gpt-6.2-sol",
+            "options": [
+              {
+                "id": "reasoningEffort",
+                "value": "xhigh"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "root": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-4e1g1tqr",
+  "provider": "scripted loopback",
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "resume_launcher": "fixture cmd adds --no-daemon and --no-alt-screen",
+  "hook": {
+    "key": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-4e1g1tqr\\codex-home\\hooks.json:session_start:0:0",
+    "eventName": "sessionStart",
+    "currentHash": "sha256:6253bd07fee930d20d4e1e75da0ea5a4ae4000dc1ce9e23802a492c15137f0e2",
+    "trustStatus": "untrusted"
+  },
+  "pane": "w1:p1",
+  "start_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a24750-5a53-7660-92bd-96d1664f3b45"
+  },
+  "restart_exit": 0,
+  "restored_reference": {
+    "agent": "codex",
+    "kind": "id",
+    "source": "herdr:codex",
+    "value": "01a24750-5a53-7660-92bd-96d1664f3b45"
+  },
+  "error": "Expected observation did not arrive",
+  "last_screen": "Microsoft Windows [Version 10.0.26300.10075]\n(c) Microsoft Corporation. Tüm hakları saklıdır.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-4e1g1tqr\\work>codex resume 01a24750-5a53-7660-92bd-96d1664f3b45\nWARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary di\nr \"C:\\\\Users\\\\Doruk\\\\AppData\\\\Local\\\\Temp\\\\\" (codex_home: AbsolutePathBuf(\"C:\\\\Users\\\\Doruk\\\\AppData\\\\Local\\\\Temp\\\\herdr\n-hook-roundtrip-4e1g1tqr\\\\codex-home\"))\nError: the CLI package does not match this platform or executable\nTo work without the background server, rerun the same command with --no-daemon (including resume or fork and its argumen\nts).\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-4e1g1tqr\\work>HERDR-HOOK-AFTER. Return the fixture answer.\n'HERDR-HOOK-AFTER.' is not recognized as an internal or external command,\noperable program or batch file.\n\nC:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-hook-roundtrip-4e1g1tqr\\work>\n",
+  "last_server_exit": 0
+}

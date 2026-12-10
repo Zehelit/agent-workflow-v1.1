@@ -1,0 +1,327 @@
+{
+  "orca-natural": {
+    "acceptance": {
+      "validation": {
+        "worktree": "validation",
+        "passed": true,
+        "answer": "2"
+      },
+      "pricing": {
+        "worktree": "pricing",
+        "passed": true,
+        "answer": "65"
+      }
+    },
+    "native": {
+      "validation": [
+        {
+          "thread_id": "01a24303-92ee-7af2-ac2f-7826ad0aec20",
+          "version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24303-b31d-7a60-bbd8-dc78680276d4": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-04T21:44:05.921Z",
+              "type": "task_started",
+              "turn_id": "01a24303-b31d-7a60-bbd8-dc78680276d4"
+            },
+            {
+              "utc": "2026-12-04T21:44:27.163Z",
+              "type": "task_complete",
+              "turn_id": "01a24303-b31d-7a60-bbd8-dc78680276d4"
+            }
+          ],
+          "responses": {
+            "resp_0cafca1a7eadba69016b1334293d0c87d28c1ad3c88cb5ecd0": {
+              "utc": "2026-12-04T21:44:13.776Z",
+              "turn_id": "01a24303-b31d-7a60-bbd8-dc78680276d4",
+              "usage": {
+                "input_tokens": 33574,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 154,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33728
+              }
+            },
+            "resp_0cafca1a7eadba69016b1334300bec87d29adee34b3216d10b": {
+              "utc": "2026-12-04T21:44:22.186Z",
+              "turn_id": "01a24303-b31d-7a60-bbd8-dc78680276d4",
+              "usage": {
+                "input_tokens": 33786,
+                "cached_input_tokens": 33536,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 196,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33982
+              }
+            },
+            "resp_0cafca1a7eadba69016b133438b52887d282a5b66bfd5dab21": {
+              "utc": "2026-12-04T21:44:26.666Z",
+              "turn_id": "01a24303-b31d-7a60-bbd8-dc78680276d4",
+              "usage": {
+                "input_tokens": 34072,
+                "cached_input_tokens": 33792,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 38,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 34110
+              }
+            }
+          }
+        }
+      ],
+      "pricing": [
+        {
+          "thread_id": "01a24303-92ee-7540-8e4e-afa77fe10876",
+          "version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24303-b32e-7421-838e-6a8a8a7f2186": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-04T21:44:05.921Z",
+              "type": "task_started",
+              "turn_id": "01a24303-b32e-7421-838e-6a8a8a7f2186"
+            }
+          ],
+          "responses": {
+            "resp_04828e0408b21e70016b1334291c0487d2863dffa16a3bfa04": {
+              "utc": "2026-12-04T21:44:13.227Z",
+              "turn_id": "01a24303-b32e-7421-838e-6a8a8a7f2186",
+              "usage": {
+                "input_tokens": 33586,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 157,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33743
+              }
+            },
+            "resp_04828e0408b21e70016b13342fb06487d2a8fab203d96e1ce8": {
+              "utc": "2026-12-04T21:44:22.531Z",
+              "turn_id": "01a24303-b32e-7421-838e-6a8a8a7f2186",
+              "usage": {
+                "input_tokens": 33801,
+                "cached_input_tokens": 33536,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 197,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33998
+              }
+            },
+            "resp_04828e0408b21e70016b1334394cb487d2b036098899a0a7d2": {
+              "utc": "2026-12-04T21:44:27.840Z",
+              "turn_id": "01a24303-b32e-7421-838e-6a8a8a7f2186",
+              "usage": {
+                "input_tokens": 34090,
+                "cached_input_tokens": 33792,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 38,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 34128
+              }
+            }
+          }
+        }
+      ]
+    },
+    "receipt_evidence": {
+      "settle-await-34": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.343,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_59838c926119",
+            "title": "validation",
+            "status": "completed"
+          },
+          {
+            "id": "task_6b5a0508d9fd",
+            "title": "pricing",
+            "status": "completed"
+          },
+          {
+            "id": "task_f27efde575e8",
+            "title": "external audit",
+            "status": "ready"
+          }
+        ]
+      },
+      "settle-await-40": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.344,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_59838c926119",
+            "title": "validation",
+            "dispatchId": "ctx_3fad3aaa1e1e",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_6b5a0508d9fd",
+            "title": "pricing",
+            "dispatchId": "ctx_faa046da8176",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_f27efde575e8",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "start-pricing": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 16.625,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_faa046da8176",
+        "taskId": "task_6b5a0508d9fd",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "start-validation": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 16.625,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_3fad3aaa1e1e",
+        "taskId": "task_59838c926119",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "tasks-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.39,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_59838c926119",
+            "title": "validation",
+            "dispatchId": "ctx_3fad3aaa1e1e",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_6b5a0508d9fd",
+            "title": "pricing",
+            "dispatchId": "ctx_faa046da8176",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_f27efde575e8",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "tasks-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.312,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_59838c926119",
+            "title": "validation",
+            "dispatchId": "ctx_3fad3aaa1e1e",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_6b5a0508d9fd",
+            "title": "pricing",
+            "dispatchId": "ctx_faa046da8176",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_f27efde575e8",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "workers-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.672,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_59838c926119",
+            "dispatchId": "ctx_3fad3aaa1e1e",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_607a0ff9-cfb8-4822-b4d3-73e408e0d799",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_6b5a0508d9fd",
+            "dispatchId": "ctx_faa046da8176",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_90356a4b-9dbb-4b48-a6ba-60d88d899b42",
+            "terminalState": "retained"
+          }
+        ]
+      },
+      "workers-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.313,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_59838c926119",
+            "dispatchId": "ctx_3fad3aaa1e1e",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_607a0ff9-cfb8-4822-b4d3-73e408e0d799",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_6b5a0508d9fd",
+            "dispatchId": "ctx_faa046da8176",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_90356a4b-9dbb-4b48-a6ba-60d88d899b42",
+            "terminalState": "retained"
+          }
+        ]
+      }
+    },
+    "observed_overlap_seconds_lower_bound": 21.242,
+    "cleanup": {
+      "server_pid": 39416,
+      "server_exit": 1,
+      "finished_at": "2026-12-04T21:44:27.990210+00:00"
+    }
+  }
+}

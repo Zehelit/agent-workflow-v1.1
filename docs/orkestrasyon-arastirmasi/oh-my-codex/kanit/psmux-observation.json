@@ -1,0 +1,37 @@
+{
+  "absent_before": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "start": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "active": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "panes": {
+    "exit": 0,
+    "stdout": "%1 18988",
+    "stderr": ""
+  },
+  "capture": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "shutdown": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "absent_after": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

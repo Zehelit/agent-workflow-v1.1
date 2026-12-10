@@ -1,0 +1,20 @@
+{
+  "candidate": "Orca",
+  "revision": "1e933fbcf0168e02081b9d15167e82e07c3858b4",
+  "observed_main": "726735619db0a27c3a68d48351157ad7673feecf",
+  "stable": "v1.4.287",
+  "stable_revision": "2b532cbb78828706c43415fb5052adddca152c19",
+  "windows_setup_sha256": "b9935a0f646a3e9ca6ccaaaa9b5f4d4aeb17f1d0ba0c0f76705e438a5a9dda9d",
+  "environment": "Windows x64; Node 24, pnpm 12.18",
+  "provider": "deterministic local terminal processes; no real model runs",
+  "reproduction": [
+    "portable_probe.py <staged-v1.4.287-package> and an isolated ORCA_USER_DATA_PATH",
+    "see test-results.json for upstream test configurations and summary"
+  ],
+  "sha256": {
+    "portable-observation.json": "c51422f0c2f1d1570ba0e5c0fad026a71f4c52c90d355e7b719bbc720706e70e",
+    "portable_probe.py": "adcdd4874ca732f43b57e8df40ad5935f44d4e18f0f87272359ffde817fd75fe",
+    "test-results.json": "98b3a72cbcffa6734534edc04c3c86852f5ff8fc2bb27a2694441eb58c294b63",
+    "worker-contract-tests.json": "ac59c5de8a5a5e646b1f3009caf193e0b1f120bad1f317c02d1e66d69b1c7284"
+  }
+}

@@ -1,0 +1,18 @@
+▶ ADR-0016: replace pointer the caller can call (#1342, #1358)
+  ✔ #1342 case C subagent (tools: Read, mcp__x__y): a replace in budget that names no ctx tool (72.6188ms)
+  ✔ #1342 case B subagent (Bash, no ctx): names the search.mjs line and no ctx tool; the line works (318.3748ms)
+  ✔ #1342 case A general-purpose subagent: still a replace, with the callable ctx_search pointer (46.0137ms)
+  ✔ #1382 claude-code-guide, web-fetch, statusline-setup WebFetch: the output passes whole, no dead-end replace (5.3075ms)
+  ✔ #1382 built-in claude subagent WebFetch: a replace with the callable ctx_search pointer (34.4138ms)
+  ✔ #1342 two subagent calls (tool_use_id tu1, tu2) are two sources with two labels (65.8678ms)
+  ✔ #1358 the search.mjs line quotes $( ), a backtick and $HOME: the shell runs nothing and passes the terms whole (283.2979ms)
+  ✔ #1358 main-session MCP result: query is never empty, and the search.mjs line returns a middle line from any cwd (222.0554ms)
+✔ ADR-0016: replace pointer the caller can call (#1342, #1358) (2187.7329ms)
+ℹ tests 8
+ℹ suites 1
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4529.7007

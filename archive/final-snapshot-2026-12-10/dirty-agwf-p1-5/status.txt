@@ -1,0 +1,16 @@
+ M skills/agent-workflow-current/SKILL.md
+ M skills/agent-workflow-current/scripts/route.py
+ M skills/agent-workflow-v1-1/SKILL.md
+ M skills/agent-workflow-v1-1/private/limit-watcher/scripts/monitor.py
+ M skills/agent-workflow-v1-1/references/account-wake-controls.md
+ M skills/agent-workflow-v1-1/references/commands.md
+ M skills/agent-workflow-v1-1/references/operations.md
+ M skills/agent-workflow-v1-1/scripts/account_wake.py
+ M skills/agent-workflow-v1-1/scripts/candidate.py
+ M skills/agent-workflow-v1-1/scripts/workflow.py
+ M skills/agent-workflow-v1-1/tests/test_account_wake_startup.py
+ M skills/agent-workflow-v1-1/tests/test_candidate_coexistence.py
+ M skills/agent-workflow-v1-1/tests/test_watcher_engine.py
+?? docs/superpowers/plans/2026-12-02-agwf-alt-ajan-karari.md
+?? skills/agent-workflow-v1-1/scripts/goal_card.py
+?? skills/agent-workflow-v1-1/scripts/usage_refresh.py

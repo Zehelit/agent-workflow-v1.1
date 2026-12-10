@@ -1,0 +1,45 @@
+{
+  "node": "v26.13.1",
+  "root": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-layout-quote-control-FoQE86",
+  "observations": [
+    {
+      "name": "quoted-default",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "echo create>>\"C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-layout-quote-control-FoQE86\\quoted-default with space\\ran\" && echo marker"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Dosya adı, dizin adı veya birim etiketi sözdizimi hatalı.\r\n",
+      "marker": null
+    },
+    {
+      "name": "quoted-verbatim",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "\"echo create>>\"C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-layout-quote-control-FoQE86\\quoted-verbatim with space\\ran\" && echo marker\""
+      ],
+      "exit": 0,
+      "stdout": "marker\r\n",
+      "stderr": "",
+      "marker": "create \r\n"
+    },
+    {
+      "name": "plain-default",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "echo create>>C:\\Users\\Doruk\\AppData\\Local\\Temp\\t3-layout-quote-control-FoQE86\\plain-default\\ran && echo marker"
+      ],
+      "exit": 0,
+      "stdout": "marker\r\n",
+      "stderr": "",
+      "marker": "create \r\n"
+    }
+  ]
+}

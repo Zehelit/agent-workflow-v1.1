@@ -1,0 +1,3613 @@
+{
+  "suites": [
+    {
+      "suite": "server",
+      "passed": 633,
+      "failed": 5,
+      "skipped": 1,
+      "files": [
+        {
+          "file": "src/mcp/OrchestratorMcpService.test.ts",
+          "assertions": [
+            {
+              "title": "OrchestratorMcpService retries terminal acknowledgement with a fresh command id",
+              "status": "passed",
+              "duration_ms": 27.315399999999954
+            },
+            {
+              "title": "OrchestratorMcpService reports a restart-cut child as working until its continuation settles",
+              "status": "passed",
+              "duration_ms": 8.755799999999908
+            },
+            {
+              "title": "OrchestratorMcpService reports a child run the provider has not started yet as starting",
+              "status": "passed",
+              "duration_ms": 3.3092999999998938
+            },
+            {
+              "title": "OrchestratorMcpService takes a silent run's report only from the same task's earlier runs",
+              "status": "passed",
+              "duration_ms": 3.612999999999829
+            },
+            {
+              "title": "OrchestratorMcpService tells the parent to end its turn only while its task still runs",
+              "status": "passed",
+              "duration_ms": 5.804099999999835
+            },
+            {
+              "title": "OrchestratorMcpService does not dispose delivery when a nonterminal task has no active child run",
+              "status": "passed",
+              "duration_ms": 4.725599999999758
+            },
+            {
+              "title": "OrchestratorMcpService cancels an orphaned follow-up through its parent when the child has no runs",
+              "status": "passed",
+              "duration_ms": 3.7239999999997053
+            },
+            {
+              "title": "OrchestratorMcpService cancels an orphaned follow-up through its parent when the child has a finished run",
+              "status": "passed",
+              "duration_ms": 3.2959999999998217
+            },
+            {
+              "title": "OrchestratorMcpService does not dispose delivery when the child stop fails",
+              "status": "passed",
+              "duration_ms": 3.2316000000000713
+            },
+            {
+              "title": "OrchestratorMcpService returns cancel requested when post-stop disposal fails",
+              "status": "passed",
+              "duration_ms": 3.135899999999765
+            },
+            {
+              "title": "OrchestratorMcpService reports the dispatch cause instead of the generic wrapper when disposing a finished task's completion delivery fails",
+              "status": "passed",
+              "duration_ms": 2.4070999999999003
+            },
+            {
+              "title": "OrchestratorMcpService refuses to cancel a task whose child now runs above the parent's modes",
+              "status": "passed",
+              "duration_ms": 2.9653999999995904
+            },
+            {
+              "title": "OrchestratorMcpService refuses to cancel a task when a task under it now runs above the parent's modes",
+              "status": "passed",
+              "duration_ms": 2.7026999999998225
+            },
+            {
+              "title": "OrchestratorMcpService reports a task under the child that its user raises while it is being stopped",
+              "status": "passed",
+              "duration_ms": 2.6651999999999134
+            },
+            {
+              "title": "OrchestratorMcpService checks the tasks under a deleted child before cancelling it",
+              "status": "passed",
+              "duration_ms": 1.7389000000002852
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on parent completion",
+              "status": "passed",
+              "duration_ms": 14.26279999999997
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on nested child completion",
+              "status": "passed",
+              "duration_ms": 4.992400000000089
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on child run completion",
+              "status": "passed",
+              "duration_ms": 5.973599999999806
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on child question",
+              "status": "passed",
+              "duration_ms": 5.9177999999997155
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on child approval",
+              "status": "passed",
+              "duration_ms": 6.0250999999998385
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task wait still returns on Node fetch's 300 s idle timeout",
+              "status": "passed",
+              "duration_ms": 12.518199999999979
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution returns task and thread handles at the default wait budget",
+              "status": "passed",
+              "duration_ms": 4.250300000000152
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution returns task and thread handles at the capped wait budget",
+              "status": "passed",
+              "duration_ms": 3.0833999999999833
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution returns task and thread handles at the shorter requested wait budget",
+              "status": "passed",
+              "duration_ms": 2.6203999999997905
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution leaves a result undelivered when the caller goes away after its wait times out",
+              "status": "passed",
+              "duration_ms": 2.9429000000000087
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution keeps a secret request pending for its ten-minute default",
+              "status": "passed",
+              "duration_ms": 15.46429999999964
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution keeps a secret request pending for its one-hour maximum",
+              "status": "passed",
+              "duration_ms": 44.3146999999999
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution opens a new secret card when a later run reuses a clientRequestId",
+              "status": "passed",
+              "duration_ms": 3.5951999999997497
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution advertises orchestration capability from registered adapters rather than a driver allowlist",
+              "status": "passed",
+              "duration_ms": 5.054900000000089
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution listed models skips legacy models, lists the first 8 of large catalogs, and keeps pinned models",
+              "status": "passed",
+              "duration_ms": 2.206199999999626
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution listed models lists models for an instance named constructor",
+              "status": "passed",
+              "duration_ms": 1.4137999999993554
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution listed models search matches every word and caps each provider's matches",
+              "status": "passed",
+              "duration_ms": 11.774400000000242
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution listed models describes models by id, distinct label, and option values",
+              "status": "passed",
+              "duration_ms": 1.2718999999997322
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution listed models marks which listed models are the user's favorites",
+              "status": "passed",
+              "duration_ms": 1.210599999999431
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution rechecks a delegated model that is already advertised",
+              "status": "passed",
+              "duration_ms": 2.5369999999993524
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution rechecks a delegated model that is newly advertised",
+              "status": "passed",
+              "duration_ms": 1.9620000000004438
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution rechecks a delegated model that is still unavailable",
+              "status": "passed",
+              "duration_ms": 2.861499999999978
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution delegates to a model only the parent project's folder config advertises",
+              "status": "passed",
+              "duration_ms": 1.9382000000005064
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution gives a worktree child in a project whose folder holds several repositories",
+              "status": "passed",
+              "duration_ms": 1.7006000000001222
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution starts a worktree child of a multi-repository project from the parent task folder's branch",
+              "status": "passed",
+              "duration_ms": 1.7007000000003245
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution names the parent's branch as a worktree child's base so other repositories can match it",
+              "status": "passed",
+              "duration_ms": 531.9061000000002
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution rejects delegation to a provider without a registered adapter",
+              "status": "passed",
+              "duration_ms": 2.4375
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the dispatch cause instead of the generic wrapper when delegating fails",
+              "status": "passed",
+              "duration_ms": 1.8512000000000626
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the dispatch cause instead of the generic wrapper when create_threads' thread.create dispatch fails",
+              "status": "passed",
+              "duration_ms": 2.7806000000000495
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the dispatch cause instead of the generic wrapper when create_threads' message.dispatch dispatch fails",
+              "status": "passed",
+              "duration_ms": 2.0296000000007552
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the dispatch cause instead of the generic wrapper when create_threads' thread.created.record dispatch fails",
+              "status": "passed",
+              "duration_ms": 1.5871999999999389
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution an unadvertised model refusal names advertised slugs to retry with",
+              "status": "passed",
+              "duration_ms": 2.2707000000000335
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution driver-only delegation skips an instance the project turned off",
+              "status": "passed",
+              "duration_ms": 1.9825000000000728
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution prepares a delegated child whose async caller goes away after its run commits",
+              "status": "passed",
+              "duration_ms": 1.907100000000355
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution prepares a delegated child whose wait caller goes away after its run commits",
+              "status": "passed",
+              "duration_ms": 1.7080999999998312
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution retrying an accepted driver-only delegation replays even after the project disables every candidate",
+              "status": "passed",
+              "duration_ms": 2.012100000000828
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution replays accepted creation on the parent instance without authorizing new disabled work",
+              "status": "passed",
+              "duration_ms": 1107.6934
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution replays accepted creation on the alternate instance without authorizing new disabled work",
+              "status": "passed",
+              "duration_ms": 973.0228999999999
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a blocking local delegation cancelled mid-wait wakes its parent like an async task",
+              "status": "passed",
+              "duration_ms": 550.5511999999999
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a blocking remote delegation cancelled mid-wait wakes its parent like an async task",
+              "status": "passed",
+              "duration_ms": 522.6251999999995
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution inherits an available parent instance for driver-only targets and otherwise selects a healthy peer",
+              "status": "passed",
+              "duration_ms": 12.1257999999998
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's lists a webhook task without its URL to a caller that may run it",
+              "status": "passed",
+              "duration_ms": 2.701499999999214
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's lists only the named task within the requested project",
+              "status": "passed",
+              "duration_ms": 1.868199999999888
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's returns a webhook URL when creating a task, not when updating it",
+              "status": "passed",
+              "duration_ms": 4.520399999999427
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's checks a bound task against its thread's current modes",
+              "status": "passed",
+              "duration_ms": 1.691200000000208
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's refuses to replay a creation over a task whose thread now runs above the caller",
+              "status": "passed",
+              "duration_ms": 1.5921000000007552
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution scheduled tasks at modes above the caller's reports a saved task even when its bound thread cannot be read",
+              "status": "passed",
+              "duration_ms": 1.6247000000003027
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task starts from the project's default branch",
+              "status": "passed",
+              "duration_ms": 1.3835999999992055
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task uses the environment's default model when the project inherits it",
+              "status": "passed",
+              "duration_ms": 1.2893999999996595
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title drops an emoji the limit splits",
+              "status": "passed",
+              "duration_ms": 2.747099999999591
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title keeps an emoji that ends at the limit",
+              "status": "passed",
+              "duration_ms": 1.5010999999994965
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title drops a flag the limit splits",
+              "status": "passed",
+              "duration_ms": 1.4301000000004933
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title drops a joined emoji the limit splits",
+              "status": "passed",
+              "duration_ms": 2.0011999999996988
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title stops at a CR",
+              "status": "passed",
+              "duration_ms": 2.1687999999994645
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title stops at a Unicode line separator",
+              "status": "passed",
+              "duration_ms": 3.457800000000134
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a prompt-derived title stops at a Unicode paragraph separator",
+              "status": "passed",
+              "duration_ms": 1.8722999999999956
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task an explicit title stops at the first line break",
+              "status": "passed",
+              "duration_ms": 1.606699999999364
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task keeps one thread when fresh sessions are turned off before the first run",
+              "status": "passed",
+              "duration_ms": 1.3680999999996857
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task refuses unbinding into fresh sessions in one call, which would keep the thread",
+              "status": "passed",
+              "duration_ms": 1.3274000000001251
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task follows the default branch when a task is unbound from its thread",
+              "status": "passed",
+              "duration_ms": 1.4641999999994368
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task keeps the saved workspace when an unbound task stays unbound",
+              "status": "passed",
+              "duration_ms": 1.3033999999997832
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no remote, only master starts from master",
+              "status": "passed",
+              "duration_ms": 1.6242000000002008
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no remote, main and master starts from main",
+              "status": "passed",
+              "duration_ms": 1.165100000000166
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no remote, neither main nor master starts from main",
+              "status": "passed",
+              "duration_ms": 1.25
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no recorded HEAD, remote main and a sta… starts from origin/main",
+              "status": "passed",
+              "duration_ms": 1.092399999999543
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no recorded HEAD, master only on the re… starts from origin/master",
+              "status": "passed",
+              "duration_ms": 1.1693000000004758
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no recorded HEAD, local main and master… starts from origin/master",
+              "status": "passed",
+              "duration_ms": 1.0676000000003114
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task no recorded HEAD, nothing conventional … starts from main",
+              "status": "passed",
+              "duration_ms": 1.166400000000067
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a recorded HEAD whose branch is gone starts from origin/master",
+              "status": "passed",
+              "duration_ms": 1.170100000000275
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a remote not called origin starts from upstream/develop",
+              "status": "passed",
+              "duration_ms": 1.0120999999999185
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution the base branch of an unbound scheduled task a remote not called origin, no recorded… starts from upstream/main",
+              "status": "passed",
+              "duration_ms": 1.03899999999976
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the child run's selection after a restart and the thread selection before launch",
+              "status": "passed",
+              "duration_ms": 1.5104000000001179
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution inherits delegated options, merges overrides, and resets on explicit clearing or a new target",
+              "status": "passed",
+              "duration_ms": 14.23909999999978
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution a task may pick the agent's own mode only from a full-access parent",
+              "status": "passed",
+              "duration_ms": 5.081400000000031
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution accepts the inherited options it reports back as a delegate target",
+              "status": "passed",
+              "duration_ms": 2.9229999999997744
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution validates options against the model a target names by alias",
+              "status": "passed",
+              "duration_ms": 2.547099999999773
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution reports the dispatch cause instead of the generic wrapper when interrupting fails",
+              "status": "passed",
+              "duration_ms": 3.513199999999415
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution resolveRuntimeMode refuses an explicit mode the target provider does not offer",
+              "status": "passed",
+              "duration_ms": 0.8049999999993815
+            },
+            {
+              "title": "OrchestratorMcpService provider resolution resolveRuntimeMode steps an inherited mode down to the broadest one the provider offers",
+              "status": "passed",
+              "duration_ms": 0.4771999999993568
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup points a bare uuid at the mcp: thread it belongs to",
+              "status": "passed",
+              "duration_ms": 3.2794999999996435
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup points a pasted thread link at the thread it names",
+              "status": "passed",
+              "duration_ms": 5.991500000000087
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup keeps the plain message for an id that matches nothing",
+              "status": "passed",
+              "duration_ms": 1.710599999999431
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup does not name an mcp: thread that was deleted",
+              "status": "passed",
+              "duration_ms": 1.5132999999996173
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup tells an agent steering a finished thread to start a new turn instead",
+              "status": "passed",
+              "duration_ms": 1.9369999999998981
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup records the linked environment's thread that sent a message",
+              "status": "passed",
+              "duration_ms": 2.6062000000001717
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup refuses waiting without orchestration capability before reading the target",
+              "status": "passed",
+              "duration_ms": 1.3079000000007
+            },
+            {
+              "title": "OrchestratorMcpService thread lookup waits on the caller's own thread without a separate shell lookup",
+              "status": "passed",
+              "duration_ms": 1.4292000000004919
+            },
+            {
+              "title": "OrchestratorMcpService thread list lists snoozed threads across every project with allProjects",
+              "status": "passed",
+              "duration_ms": 2.073500000000422
+            },
+            {
+              "title": "OrchestratorMcpService thread list refuses a projectId that names no project",
+              "status": "passed",
+              "duration_ms": 1.4661999999998443
+            },
+            {
+              "title": "OrchestratorMcpService thread list counts a thread holding awaited background work as live in the status filter",
+              "status": "passed",
+              "duration_ms": 1.6295000000000073
+            },
+            {
+              "title": "OrchestratorMcpService thread list skips building shells for settled threads when every status filter is live",
+              "status": "passed",
+              "duration_ms": 4.4013999999997395
+            },
+            {
+              "title": "OrchestratorMcpService thread list builds shells only for the threads on the page",
+              "status": "passed",
+              "duration_ms": 1.5715000000000146
+            },
+            {
+              "title": "OrchestratorMcpService thread list points a caller outside any thread at allProjects when it omits projectId",
+              "status": "passed",
+              "duration_ms": 1.3454000000001543
+            },
+            {
+              "title": "OrchestratorMcpService thread stop t3_thread_interrupt stop reports the run it interrupted on a running turn",
+              "status": "passed",
+              "duration_ms": 1860.6348000000007
+            },
+            {
+              "title": "OrchestratorMcpService thread stop t3_thread_interrupt stop reports the run it interrupted on a running turn with a queued message",
+              "status": "passed",
+              "duration_ms": 1828.6076999999987
+            }
+          ]
+        },
+        {
+          "file": "src/mcp/OrchestratorMcpToolkit.integration.test.ts",
+          "assertions": [
+            {
+              "title": "orchestrator MCP toolkit reports distinct child results",
+              "status": "passed",
+              "duration_ms": 3878.8014
+            },
+            {
+              "title": "orchestrator MCP toolkit reports identical child results",
+              "status": "passed",
+              "duration_ms": 3640.7457999999997
+            },
+            {
+              "title": "orchestrator MCP toolkit reports emoji child results",
+              "status": "passed",
+              "duration_ms": 3680.881799999999
+            },
+            {
+              "title": "orchestrator MCP toolkit reports long child results",
+              "status": "passed",
+              "duration_ms": 3472.542999999998
+            }
+          ]
+        },
+        {
+          "file": "src/mcp/TaskCancelUsageLimit.integration.test.ts",
+          "assertions": [
+            {
+              "title": "a delegated child whose task is cancelled after its limit resumes at the reset: false",
+              "status": "passed",
+              "duration_ms": 1964.2755999999995
+            },
+            {
+              "title": "a delegated child whose task is cancelled as its limit lands resumes at the reset: false",
+              "status": "passed",
+              "duration_ms": 1710.9393
+            },
+            {
+              "title": "a delegated child whose task is cancelled never resumes at the reset: true",
+              "status": "passed",
+              "duration_ms": 2192.0191999999997
+            },
+            {
+              "title": "task_cancel cancels the follow-up its parent queued in the child",
+              "status": "passed",
+              "duration_ms": 2485.7559999999994
+            }
+          ]
+        },
+        {
+          "file": "src/peer/RemoteDelegation.test.ts",
+          "assertions": [
+            {
+              "title": "a task delegated to the box wakes the laptop's parent when it ends there",
+              "status": "passed",
+              "duration_ms": 1579.8724000000002
+            },
+            {
+              "title": "preserves remote observation guards with no active parent run",
+              "status": "passed",
+              "duration_ms": 1051.5825000000004
+            },
+            {
+              "title": "preserves remote observation guards with a newer run owned by another provider",
+              "status": "passed",
+              "duration_ms": 1033.849500000004
+            },
+            {
+              "title": "with the beta off here, a task already running there still ends, and no new one starts",
+              "status": "passed",
+              "duration_ms": 1050.4190999999992
+            },
+            {
+              "title": "a task named only by environment inherits the parent's model, within the link",
+              "status": "passed",
+              "duration_ms": 1103.0123000000021
+            },
+            {
+              "title": "a task inheriting over a auto-accept-edits link carries the parent's agent mode: false",
+              "status": "passed",
+              "duration_ms": 1252.7421000000031
+            },
+            {
+              "title": "a task inheriting over a full-access link carries the parent's agent mode: true",
+              "status": "passed",
+              "duration_ms": 1096.5131000000038
+            },
+            {
+              "title": "a task naming another driver there never runs its model on the parent's instance",
+              "status": "passed",
+              "duration_ms": 1272.9083000000028
+            },
+            {
+              "title": "refuses worktree isolation for a task there before launching anything",
+              "status": "passed",
+              "duration_ms": 1057.6097000000009
+            },
+            {
+              "title": "follows an open task again after the laptop restarts",
+              "status": "passed",
+              "duration_ms": 1927.4074000000037
+            },
+            {
+              "title": "fails the task when the box revokes the link, and cancel interrupts it there",
+              "status": "passed",
+              "duration_ms": 1297.851300000002
+            },
+            {
+              "title": "a task's result is its own run's whole last reply, not a later run's",
+              "status": "passed",
+              "duration_ms": 1131.3522999999986
+            },
+            {
+              "title": "a task whose thread there waits on its own task ends with the answer after it",
+              "status": "passed",
+              "duration_ms": 972.751400000001
+            },
+            {
+              "title": "the same key from another provider session is another task",
+              "status": "passed",
+              "duration_ms": 1065.7943999999989
+            },
+            {
+              "title": "reports the failed remote run's error instead of its earlier reply (undefined)",
+              "status": "passed",
+              "duration_ms": 963.132399999995
+            },
+            {
+              "title": "reports the failed remote run's error instead of its earlier reply (Working before the provider failed.)",
+              "status": "passed",
+              "duration_ms": 983.9102000000057
+            },
+            {
+              "title": "ignores later-run errors and reads the failed run's full error (ownError=false)",
+              "status": "passed",
+              "duration_ms": 988.9690999999948
+            },
+            {
+              "title": "ignores later-run errors and reads the failed run's full error (ownError=true)",
+              "status": "passed",
+              "duration_ms": 903.9571999999971
+            },
+            {
+              "title": "reads a failed task through full activity pages (tail-error)",
+              "status": "passed",
+              "duration_ms": 976.8874999999971
+            },
+            {
+              "title": "reads a failed task through full activity pages (middle-error)",
+              "status": "passed",
+              "duration_ms": 1002.1377999999968
+            },
+            {
+              "title": "reads a failed task through full activity pages (reply-fallback)",
+              "status": "passed",
+              "duration_ms": 1041.9369000000006
+            },
+            {
+              "title": "reads a failed task through full activity pages (cancel-refill)",
+              "status": "passed",
+              "duration_ms": 1103.9161999999997
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (terminal)",
+              "status": "passed",
+              "duration_ms": 911.740899999997
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (long)",
+              "status": "passed",
+              "duration_ms": 971.1691999999966
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (later-run)",
+              "status": "passed",
+              "duration_ms": 978.5144
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (sparse)",
+              "status": "passed",
+              "duration_ms": 982.4599000000017
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (growing)",
+              "status": "passed",
+              "duration_ms": 951.8450000000012
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (shrinking)",
+              "status": "passed",
+              "duration_ms": 951.4398999999976
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (cancel)",
+              "status": "passed",
+              "duration_ms": 910.9588999999978
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (no-run)",
+              "status": "passed",
+              "duration_ms": 918.3536999999997
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (cancelled)",
+              "status": "passed",
+              "duration_ms": 959.5108999999939
+            },
+            {
+              "title": "reads a successful task with an aligned tail probe (interrupted)",
+              "status": "passed",
+              "duration_ms": 982.9415999999983
+            },
+            {
+              "title": "keeps a successful remote reply despite an error item in the run's activity",
+              "status": "passed",
+              "duration_ms": 903.5386999999973
+            },
+            {
+              "title": "fails the task when its thread there is gone, or the link here is",
+              "status": "passed",
+              "duration_ms": 1007.9665999999997
+            },
+            {
+              "title": "cancel ends the task here even when the link is gone",
+              "status": "passed",
+              "duration_ms": 987.8608999999997
+            },
+            {
+              "title": "a parent stopped while the task's result is read still stops its thread there",
+              "status": "passed",
+              "duration_ms": 1031.5169000000024
+            },
+            {
+              "title": "a stop the box refuses because the parent was lowered ends instead of retrying",
+              "status": "passed",
+              "duration_ms": 936.5795000000071
+            },
+            {
+              "title": "stopping the parent stops its task there",
+              "status": "passed",
+              "duration_ms": 915.700199999992
+            },
+            {
+              "title": "the parent's Stop queues stopping a task that runs only there",
+              "status": "passed",
+              "duration_ms": 929.4667999999947
+            },
+            {
+              "title": "a follower that keeps hitting defects fails the task and wakes the parent",
+              "status": "passed",
+              "duration_ms": 960.5130999999965
+            },
+            {
+              "title": "defects separated by a still-running wait do not add up to giving up",
+              "status": "passed",
+              "duration_ms": 907.9869000000035
+            },
+            {
+              "title": "defects separated by a failed attempt do not add up to giving up",
+              "status": "passed",
+              "duration_ms": 905.2152999999962
+            },
+            {
+              "title": "a follower that keeps hitting defects leaves a stop it owes owed",
+              "status": "passed",
+              "duration_ms": 902.1801000000123
+            },
+            {
+              "title": "stopping the parent stops follow-up work on a task there that has its result",
+              "status": "passed",
+              "duration_ms": 1276.1714000000065
+            },
+            {
+              "title": "a follow-up there ends with its own reply, not one queued behind it (sent)",
+              "status": "passed",
+              "duration_ms": 973.126700000008
+            },
+            {
+              "title": "a follow-up there ends with its own reply, not one queued behind it (recorded out of order)",
+              "status": "passed",
+              "duration_ms": 971.0812000000005
+            },
+            {
+              "title": "a follow-up there ends with its own reply when the follow-up run is restarted",
+              "status": "passed",
+              "duration_ms": 952.4615000000049
+            },
+            {
+              "title": "a follow-up there ends with its own reply when the queued run is restarted",
+              "status": "passed",
+              "duration_ms": 928.2726000000112
+            },
+            {
+              "title": "a follow-up sent after the parent's own run ended is still a task",
+              "status": "passed",
+              "duration_ms": 896.8475000000035
+            },
+            {
+              "title": "a delayed Stop acknowledgement leaves a newer Stop owed",
+              "status": "passed",
+              "duration_ms": 957.4222999999911
+            },
+            {
+              "title": "a Stop on a task that has its result reaches there after a restart",
+              "status": "passed",
+              "duration_ms": 1257.4899000000005
+            },
+            {
+              "title": "a parent stopped while the box is unreachable still stops its task there",
+              "status": "passed",
+              "duration_ms": 974.5884000000078
+            },
+            {
+              "title": "a task cancelled while the box is unreachable is stopped there after a restart",
+              "status": "passed",
+              "duration_ms": 1253.6708000000071
+            },
+            {
+              "title": "a task whose thread there has no run ends with its last reply",
+              "status": "passed",
+              "duration_ms": 930.0751000000018
+            },
+            {
+              "title": "a local task runs in this thread's project",
+              "status": "passed",
+              "duration_ms": 564.6217000000033
+            },
+            {
+              "title": "cancelling a queued follow-up task there cancels only its own run",
+              "status": "passed",
+              "duration_ms": 1519.1787999999942
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/CheckpointCaptureService.test.ts",
+          "assertions": [
+            {
+              "title": "CheckpointCaptureServiceV2 captures without decoding history or losing newer delegated completion, ordinal=1, ref lookup fails=false",
+              "status": "passed",
+              "duration_ms": 31.4070999999999
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 captures without decoding history or losing newer delegated completion, ordinal=1, ref lookup fails=true",
+              "status": "passed",
+              "duration_ms": 13.300400000000081
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 captures without decoding history or losing newer delegated completion, ordinal=128, ref lookup fails=false",
+              "status": "passed",
+              "duration_ms": 8.544399999999769
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 does not capture a stopped run that a rollback already discarded",
+              "status": "passed",
+              "duration_ms": 2.4050999999999476
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 ends a waiting run as interrupted when Stop was accepted before capture",
+              "status": "passed",
+              "duration_ms": 5.674600000000282
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 attributes the baselines a late capture materializes to the stopped run 1",
+              "status": "passed",
+              "duration_ms": 4.414600000000064
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 attributes the baselines a late capture materializes to the stopped run 2",
+              "status": "passed",
+              "duration_ms": 3.891599999999926
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 records the checkpoint and keeps a run cancelled, cancelled during capture=false",
+              "status": "passed",
+              "duration_ms": 7.411499999999705
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 records the checkpoint and keeps a run cancelled, cancelled during capture=true",
+              "status": "passed",
+              "duration_ms": 6.590799999999945
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 completes a side chat run with a missing checkpoint and never touches git",
+              "status": "passed",
+              "duration_ms": 5.911000000000058
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 captures a turn without re-reading the previous checkpoint",
+              "status": "passed",
+              "duration_ms": 3587.0308999999997
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 checkpoints the repositories a folder that is not a repository holds",
+              "status": "passed",
+              "duration_ms": 4185.967900000001
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 keeps a clone inside a Git project folder out of that folder's checkpoint",
+              "status": "passed",
+              "duration_ms": 2398.3811000000005
+            },
+            {
+              "title": "CheckpointCaptureServiceV2 keeps a submodule's pin in its repository's checkpoint",
+              "status": "passed",
+              "duration_ms": 4628.942200000001
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/DelegatedCompletionDelivery.test.ts",
+          "assertions": [
+            {
+              "title": "delegated completion delivery repairs holds an idle parent on a pending finished task only while reserved",
+              "status": "passed",
+              "duration_ms": 56.97150000000056
+            },
+            {
+              "title": "delegated completion delivery repairs holds an idle parent on a pending finished task only while unreserved",
+              "status": "passed",
+              "duration_ms": 17.153800000000047
+            },
+            {
+              "title": "delegated completion delivery repairs holds an idle parent on a pending finished task only while rolled back",
+              "status": "passed",
+              "duration_ms": 19.374799999999595
+            },
+            {
+              "title": "delegated completion delivery repairs interrupting a completion wake disposes both cohorts without reviving them on late results",
+              "status": "passed",
+              "duration_ms": 116.93670000000111
+            },
+            {
+              "title": "delegated completion delivery repairs acceptance batches pending siblings without acknowledging their results",
+              "status": "passed",
+              "duration_ms": 35.96739999999954
+            },
+            {
+              "title": "delegated completion delivery repairs acceptance batches a settled_only sibling once its spawning run ended",
+              "status": "passed",
+              "duration_ms": 22.50710000000072
+            },
+            {
+              "title": "delegated completion delivery repairs builds completion text and metadata from the same live cohort",
+              "status": "passed",
+              "duration_ms": 18.638600000000224
+            },
+            {
+              "title": "delegated completion delivery repairs counts already delivered siblings in the completion notice",
+              "status": "passed",
+              "duration_ms": 23.7599999999984
+            },
+            {
+              "title": "delegated completion delivery repairs compacts before the cache expires only when no result is waiting",
+              "status": "passed",
+              "duration_ms": 19.08640000000014
+            },
+            {
+              "title": "delegated completion delivery repairs compacts before the cache expires only when a result is waiting to be sent",
+              "status": "passed",
+              "duration_ms": 15.294299999999566
+            },
+            {
+              "title": "delegated completion delivery repairs compacts before the cache expires only when a result was just sent",
+              "status": "passed",
+              "duration_ms": 27.924600000000282
+            },
+            {
+              "title": "delegated completion delivery repairs uses task_status for oversized UTF-8 result beyond the inline budget",
+              "status": "passed",
+              "duration_ms": 23.91949999999997
+            },
+            {
+              "title": "delegated completion delivery repairs uses task_status for combined results beyond the inline budget",
+              "status": "passed",
+              "duration_ms": 25.798399999999674
+            },
+            {
+              "title": "delegated completion delivery repairs does not re-offer when wake-policy upgrades after delivered ownership settled",
+              "status": "passed",
+              "duration_ms": 14.689500000000407
+            },
+            {
+              "title": "delegated completion delivery repairs treats repeated acknowledge and dispose with distinct command IDs as successful no-ops",
+              "status": "passed",
+              "duration_ms": 35.83630000000085
+            },
+            {
+              "title": "delegated completion delivery repairs acknowledging a queued wake's results rewrites it, then cancels it",
+              "status": "passed",
+              "duration_ms": 39.50770000000011
+            },
+            {
+              "title": "delegated completion delivery repairs keeps a failed run that settled between acknowledge's read and commit",
+              "status": "passed",
+              "duration_ms": 25.199500000000626
+            },
+            {
+              "title": "delegated completion delivery repairs keeps a completed run that settled between acknowledge's read and commit",
+              "status": "passed",
+              "duration_ms": 21.960300000000643
+            },
+            {
+              "title": "delegated completion delivery repairs keeps a completed run that settled between accept's read and commit",
+              "status": "passed",
+              "duration_ms": 26.764000000001033
+            },
+            {
+              "title": "delegated completion delivery repairs keeps a completed run that settled between wake-policy's read and commit",
+              "status": "passed",
+              "duration_ms": 21.123600000000806
+            },
+            {
+              "title": "interrupted completion wakes an interrupt keeps a completion wake's other siblings",
+              "status": "passed",
+              "duration_ms": 115.35690000000068
+            },
+            {
+              "title": "interrupted completion wakes Stop disposes a completion wake's other siblings",
+              "status": "passed",
+              "duration_ms": 46.681000000000495
+            },
+            {
+              "title": "interrupted completion wakes an interrupt reserves a completion wake's other siblings",
+              "status": "passed",
+              "duration_ms": 98.66779999999926
+            },
+            {
+              "title": "interrupted completion wakes cancelling a queued completion wake keeps its other siblings",
+              "status": "passed",
+              "duration_ms": 70.83140000000094
+            },
+            {
+              "title": "interrupted completion wakes settling with a queued completion wake disposes its running siblings",
+              "status": "passed",
+              "duration_ms": 88.1875
+            },
+            {
+              "title": "subagent follow-ups keeps an idle parent waiting until each finished task's wake is dispatched",
+              "status": "passed",
+              "duration_ms": 100.03049999999894
+            },
+            {
+              "title": "subagent follow-ups a late unobserved read wakes a pending result without restarting",
+              "status": "passed",
+              "duration_ms": 24.988799999999173
+            },
+            {
+              "title": "subagent follow-ups recovers a reserved delivery without loading conversation history",
+              "status": "passed",
+              "duration_ms": 12.704999999999927
+            },
+            {
+              "title": "subagent follow-ups keeps a checkpoint completion committed between finalize's read and write",
+              "status": "passed",
+              "duration_ms": 46.994800000000396
+            },
+            {
+              "title": "subagent follow-ups pauses queued follow-up cards and resumes them",
+              "status": "passed",
+              "duration_ms": 130.88969999999972
+            },
+            {
+              "title": "subagent follow-ups checkpoint retry releases a pending sibling after its wake offer failed",
+              "status": "passed",
+              "duration_ms": 82.4437999999991
+            },
+            {
+              "title": "subagent follow-ups delivers the run a background command's wake starts after the original result (live)",
+              "status": "passed",
+              "duration_ms": 62.199100000001636
+            },
+            {
+              "title": "subagent follow-ups delivers the run a background command's wake starts after the original result (checkpoint-retry)",
+              "status": "passed",
+              "duration_ms": 63.994300000000294
+            },
+            {
+              "title": "subagent follow-ups delivers the run a background command's wake starts after the original result (checkpoint-offer-retry)",
+              "status": "passed",
+              "duration_ms": 56.26879999999983
+            },
+            {
+              "title": "subagent follow-ups holds a follow-up open while the child's own subagent still runs",
+              "status": "passed",
+              "duration_ms": 128.25530000000072
+            },
+            {
+              "title": "subagent follow-ups holds a follow-up open while the child's awaited background command runs (woken)",
+              "status": "passed",
+              "duration_ms": 95.34510000000046
+            },
+            {
+              "title": "subagent follow-ups holds a follow-up open while the child's awaited background command runs (cancelled)",
+              "status": "passed",
+              "duration_ms": 109.08659999999873
+            },
+            {
+              "title": "subagent follow-ups settles a follow-up whose own run started no background work",
+              "status": "passed",
+              "duration_ms": 70.12930000000051
+            },
+            {
+              "title": "subagent follow-ups tracks a user's follow-up but not the compaction sent ahead of it",
+              "status": "passed",
+              "duration_ms": 48.0572000000011
+            },
+            {
+              "title": "subagent follow-ups tracks a run a sibling's send starts on a finished child as the parent's work",
+              "status": "passed",
+              "duration_ms": 42.65780000000086
+            },
+            {
+              "title": "subagent follow-ups settles a follow-up when its own work ends while another's still runs",
+              "status": "passed",
+              "duration_ms": 119.3698000000004
+            },
+            {
+              "title": "subagent follow-ups gives a wake to the follow-up whose run started the work, not a later one",
+              "status": "passed",
+              "duration_ms": 155.73559999999998
+            },
+            {
+              "title": "subagent follow-ups waits for a run the follow-up's child queued on its own thread",
+              "status": "passed",
+              "duration_ms": 108.45679999999993
+            },
+            {
+              "title": "subagent follow-ups keeps a follow-up running when the run its child queued is removed early",
+              "status": "passed",
+              "duration_ms": 125.119200000001
+            },
+            {
+              "title": "subagent follow-ups settles a follow-up on its last turn when the run it queued is removed",
+              "status": "passed",
+              "duration_ms": 100.75900000000001
+            },
+            {
+              "title": "subagent follow-ups settles a follow-up on its last turn when the run it queued is held",
+              "status": "passed",
+              "duration_ms": 131.86659999999938
+            },
+            {
+              "title": "subagent follow-ups waits for every run its child queued when a later one is moved ahead",
+              "status": "passed",
+              "duration_ms": 217.97470000000067
+            },
+            {
+              "title": "subagent follow-ups delivers a completed follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 187.9346999999998
+            },
+            {
+              "title": "subagent follow-ups delivers a failed follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 106.54759999999987
+            },
+            {
+              "title": "subagent follow-ups delivers a interrupted follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 128.97420000000056
+            },
+            {
+              "title": "subagent follow-ups delivers a restarted follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 159.01599999999962
+            },
+            {
+              "title": "subagent follow-ups delivers a stopped follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 121.6292999999987
+            },
+            {
+              "title": "subagent follow-ups delivers a overlapping follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 175.20299999999952
+            },
+            {
+              "title": "subagent follow-ups delivers a after-cancel follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 114.26720000000023
+            },
+            {
+              "title": "subagent follow-ups delivers a cancelled follow-up independently of the original task",
+              "status": "passed",
+              "duration_ms": 133.47739999999976
+            },
+            {
+              "title": "subagent follow-ups tracks a child's usage-limit auto-resume as a follow-up",
+              "status": "passed",
+              "duration_ms": 102.4349000000002
+            },
+            {
+              "title": "subagent follow-ups serializes a recovered child answer with its parent and tracks the follow-up",
+              "status": "passed",
+              "duration_ms": 62.5622000000003
+            },
+            {
+              "title": "delegated tasks across a server restart queues a child result without creating a provider history handoff and releases its process",
+              "status": "passed",
+              "duration_ms": 41.39149999999972
+            },
+            {
+              "title": "delegated tasks across a server restart queues a child result without creating a provider history handoff and keeps while an unawaited background com… its process",
+              "status": "passed",
+              "duration_ms": 33.902000000000044
+            },
+            {
+              "title": "delegated tasks across a server restart holds a restart-cancelled child for its continuation's result",
+              "status": "passed",
+              "duration_ms": 64.55949999999939
+            },
+            {
+              "title": "delegated tasks across a server restart settles a restart-cancelled child whose continuation declines to start",
+              "status": "passed",
+              "duration_ms": 52.29039999999986
+            },
+            {
+              "title": "delegated tasks across a server restart reports a child whose monitor the restart cut as interrupted, not completed",
+              "status": "passed",
+              "duration_ms": 31.093000000000757
+            },
+            {
+              "title": "delegated tasks across a server restart reports a child its parent's Stop reached as interrupted",
+              "status": "passed",
+              "duration_ms": 44.85939999999937
+            },
+            {
+              "title": "delegated tasks across a server restart cancelling a delegated task stops its waiting worktree retry once",
+              "status": "passed",
+              "duration_ms": 49.961999999999534
+            },
+            {
+              "title": "delegated tasks across a server restart cancelling a task whose child already finished keeps its completed result",
+              "status": "passed",
+              "duration_ms": 42.22449999999844
+            },
+            {
+              "title": "delegated tasks across a server restart delivers the child's report when a run queued behind it ends without text",
+              "status": "passed",
+              "duration_ms": 22.391200000000026
+            },
+            {
+              "title": "delegated tasks across a server restart re-offers a cut delivery even when a continuation resumes its turn",
+              "status": "passed",
+              "duration_ms": 38.879399999999805
+            },
+            {
+              "title": "delegated tasks across a server restart settles a cancelled child whose held wakes wait behind it",
+              "status": "passed",
+              "duration_ms": 40.800600000000486
+            },
+            {
+              "title": "delegated tasks across a server restart holding a follow-up during runtime recovery makes its parent task idle",
+              "status": "passed",
+              "duration_ms": 120.22140000000036
+            },
+            {
+              "title": "delegated tasks across a server restart settles a child whose provider failure holds its queued wakes",
+              "status": "passed",
+              "duration_ms": 19.57220000000052
+            },
+            {
+              "title": "delegated tasks across a server restart recovers an unpublished child failure after its completion delivery was disposed",
+              "status": "passed",
+              "duration_ms": 49.447699999998804
+            },
+            {
+              "title": "delegated tasks across a server restart wakes the parent for a settled_only result with a running continuation: false",
+              "status": "passed",
+              "duration_ms": 34.841199999998935
+            },
+            {
+              "title": "delegated tasks across a server restart wakes the parent for a settled_only result with a running continuation: true",
+              "status": "passed",
+              "duration_ms": 35.16440000000148
+            },
+            {
+              "title": "delegated tasks across a server restart finalizes a child whose run ended before a background command settled",
+              "status": "passed",
+              "duration_ms": 50.464200000000346
+            },
+            {
+              "title": "delegated tasks across a server restart finalizes a child whose run ended before a nested subagent settled",
+              "status": "passed",
+              "duration_ms": 51.124400000000605
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/Orchestrator.receipt-race.test.ts",
+          "assertions": [
+            {
+              "title": "a command id reused concurrently for two threads succeeds for only one",
+              "status": "passed",
+              "duration_ms": 517.8294999999998
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/RemoteDelegatedTask.test.ts",
+          "assertions": [
+            {
+              "title": "a delegated task in a linked environment is recorded on its parent without a child thread here, once",
+              "status": "passed",
+              "duration_ms": 59.827800000000025
+            },
+            {
+              "title": "a delegated task in a linked environment keeps a newer stop recoverable after an older acknowledgement",
+              "status": "passed",
+              "duration_ms": 27.210299999999734
+            },
+            {
+              "title": "a delegated task in a linked environment owes a stop there for a Stop here that loses the race to its result",
+              "status": "passed",
+              "duration_ms": 14.529899999999998
+            },
+            {
+              "title": "a delegated task in a linked environment wakes its parent with the result when it completes there",
+              "status": "passed",
+              "duration_ms": 19.813500000000204
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/ThreadLaunchService.test.ts",
+          "assertions": [
+            {
+              "title": "attributes user-configured automations in new threads without changing their prompt",
+              "status": "passed",
+              "duration_ms": 566.6939999999995
+            },
+            {
+              "title": "attributes agent-configured automations in new threads without changing their prompt",
+              "status": "passed",
+              "duration_ms": 489.15200000000004
+            },
+            {
+              "title": "attributes user-configured automations in existing threads without changing their prompt",
+              "status": "passed",
+              "duration_ms": 408.22360000000026
+            },
+            {
+              "title": "attributes agent-configured automations in existing threads without changing their prompt",
+              "status": "passed",
+              "duration_ms": 418.53949999999986
+            },
+            {
+              "title": "returns no dispatched thread when sending an automation to a missing thread fails",
+              "status": "passed",
+              "duration_ms": 410.9903000000004
+            },
+            {
+              "title": "leaves delegated tasks and workflow agent steps out of the top-level list",
+              "status": "passed",
+              "duration_ms": 407.96659999999974
+            },
+            {
+              "title": "runs a thread-bound automation on the provider the thread uses now",
+              "status": "passed",
+              "duration_ms": 399.8101000000006
+            },
+            {
+              "title": "retains automation and sender attribution while a message waits in the queue",
+              "status": "passed",
+              "duration_ms": 406.0154000000002
+            },
+            {
+              "title": "a run asked for a result stores what its agent submits once it fits the schema",
+              "status": "passed",
+              "duration_ms": 438.59109999999964
+            },
+            {
+              "title": "a run that was not asked for a result rejects a submission",
+              "status": "passed",
+              "duration_ms": 381.15499999999884
+            },
+            {
+              "title": "provisions independent launches concurrently instead of behind a global semaphore",
+              "status": "passed",
+              "duration_ms": 441.96140000000014
+            },
+            {
+              "title": "uses the first conversation message for a title after  /COMPACT ",
+              "status": "passed",
+              "duration_ms": 470.9250000000011
+            },
+            {
+              "title": "keeps native maintenance commands out of steering and restart messages",
+              "status": "passed",
+              "duration_ms": 522.4984999999997
+            },
+            {
+              "title": "arms durable title generation after accepting the first message",
+              "status": "passed",
+              "duration_ms": 379.3752999999997
+            },
+            {
+              "title": "a rejected initial message leaves no title change and no new thread",
+              "status": "passed",
+              "duration_ms": 365.6867000000002
+            },
+            {
+              "title": "keeps prefix 'my-prefix' with collision 'null' when naming fails",
+              "status": "passed",
+              "duration_ms": 432.7389000000003
+            },
+            {
+              "title": "keeps prefix 'my-prefix' with collision 'my-prefix' when naming fails",
+              "status": "passed",
+              "duration_ms": 385.91430000000037
+            },
+            {
+              "title": "keeps prefix 'team/topic' with collision 'team' when naming fails",
+              "status": "passed",
+              "duration_ms": 416.0488000000005
+            },
+            {
+              "title": "starts a worktree with the default temporary name when settings secrets cannot be read",
+              "status": "passed",
+              "duration_ms": 396.97680000000037
+            },
+            {
+              "title": "renames a temporary branch with a configured prefix when generation succeeds",
+              "status": "passed",
+              "duration_ms": 402.35989999999947
+            },
+            {
+              "title": "records the checkout's branch on a root launch that names none",
+              "status": "passed",
+              "duration_ms": 376.3701999999994
+            },
+            {
+              "title": "launches a worktree request for Scratch at the root, in its own folder",
+              "status": "passed",
+              "duration_ms": 401.41469999999936
+            },
+            {
+              "title": "stores a non-Git scheduled task at the root and keeps worktrees elsewhere (Scratch: true)",
+              "status": "passed",
+              "duration_ms": 391.78480000000127
+            },
+            {
+              "title": "stores a non-Git scheduled task at the root and keeps worktrees elsewhere (Scratch: false)",
+              "status": "passed",
+              "duration_ms": 352.1890000000003
+            },
+            {
+              "title": "runs a Scratch scheduled task saved with a worktree in its own folder",
+              "status": "passed",
+              "duration_ms": 376.7616999999991
+            },
+            {
+              "title": "a launch in an existing worktree that names no branch records branch task-branch",
+              "status": "passed",
+              "duration_ms": 373.0617000000002
+            },
+            {
+              "title": "a launch in a worktree whose branch lookup fails that names no branch records branch null",
+              "status": "passed",
+              "duration_ms": 374.84109999999964
+            },
+            {
+              "title": "launches from stable with the fetched commit and remote PR base",
+              "status": "failed",
+              "duration_ms": 3432.245600000002,
+              "reason": "AssertionError: expected 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\lau…' to equal 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\lau…'"
+            },
+            {
+              "title": "launches from upstream/release with the fetched commit and remote PR base",
+              "status": "failed",
+              "duration_ms": 2853.5419,
+              "reason": "AssertionError: expected 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\lau…' to equal 'C:\\Users\\Doruk\\AppData\\Local\\Temp\\lau…'"
+            },
+            {
+              "title": "re-bases a stored base that no longer exists on the remote default branch",
+              "status": "passed",
+              "duration_ms": 2542.753499999999
+            },
+            {
+              "title": "keeps a `:/` commit-search base instead of re-basing",
+              "status": "passed",
+              "duration_ms": 1347.7464
+            },
+            {
+              "title": "skips a stale tracking ref when the remote reports the base branch is gone",
+              "status": "passed",
+              "duration_ms": 1683.053200000002
+            },
+            {
+              "title": "fetches the origin base from the remote it already resolved",
+              "status": "passed",
+              "duration_ms": 365.8950999999979
+            },
+            {
+              "title": "shows the fetch diagnosis when preparing a worktree from origin fails",
+              "status": "passed",
+              "duration_ms": 391.2342000000026
+            },
+            {
+              "title": "names the missing base branch when a worktree cannot be created from it",
+              "status": "passed",
+              "duration_ms": 1718.4269999999997
+            },
+            {
+              "title": "rejects a preparation retry after the project disables its provider",
+              "status": "passed",
+              "duration_ms": 413.91939999999886
+            },
+            {
+              "title": "does not release a prepared run after the project disables its provider",
+              "status": "passed",
+              "duration_ms": 401.1922000000013
+            },
+            {
+              "title": "holds the queue until retry when workspace preparation fails",
+              "status": "passed",
+              "duration_ms": 453.47379999999976
+            },
+            {
+              "title": "holds the queue until retry when workspace preparation is interrupted",
+              "status": "passed",
+              "duration_ms": 399.78449999999793
+            },
+            {
+              "title": "holds the queue until retry when workspace preparation is stopped again during retry",
+              "status": "passed",
+              "duration_ms": 412.2329000000027
+            },
+            {
+              "title": "keeps setup stopped when departing",
+              "status": "passed",
+              "duration_ms": 421.7887999999948
+            },
+            {
+              "title": "keeps setup stopped when departed",
+              "status": "passed",
+              "duration_ms": 374.3320999999996
+            },
+            {
+              "title": "returns from prepareRun without retrying a scheduling failure",
+              "status": "passed",
+              "duration_ms": 388.8827999999994
+            },
+            {
+              "title": "fails a run whose preparation failure could not be stored until storage recovers",
+              "status": "passed",
+              "duration_ms": 393.4183000000048
+            },
+            {
+              "title": "holds every message that arrives after the setup failed without a worktree",
+              "status": "passed",
+              "duration_ms": 396.7580999999991
+            },
+            {
+              "title": "holds every message that arrives after the setup interrupted without a worktree",
+              "status": "passed",
+              "duration_ms": 436.85599999999977
+            },
+            {
+              "title": "replays a server-allocated launch",
+              "status": "passed",
+              "duration_ms": 393.47550000000047
+            },
+            {
+              "title": "replays an accepted launch after the project disables the instance",
+              "status": "passed",
+              "duration_ms": 443.23129999999946
+            },
+            {
+              "title": "an agent's launch never starts work above the modes it asks for",
+              "status": "passed",
+              "duration_ms": 424.0821999999971
+            },
+            {
+              "title": "rejects a server-allocated launch replay with a mismatching thread id",
+              "status": "passed",
+              "duration_ms": 391.9699000000037
+            },
+            {
+              "title": "does not treat an unrelated accepted command receipt as a launch",
+              "status": "passed",
+              "duration_ms": 369.4083000000028
+            },
+            {
+              "title": "bounds concurrent first launches to one thread per command",
+              "status": "passed",
+              "duration_ms": 379.9297000000006
+            },
+            {
+              "title": "does not let a failing same-command caller strand a concurrent durable launch",
+              "status": "passed",
+              "duration_ms": 401.0343999999968
+            },
+            {
+              "title": "reports one concurrent same-command launch as new and the rest as resumed",
+              "status": "passed",
+              "duration_ms": 397.66910000000644
+            },
+            {
+              "title": "does not report a retry as resumed when the earlier attempt only claimed the thread",
+              "status": "passed",
+              "duration_ms": 431.85399999999936
+            },
+            {
+              "title": "schedules an accepted preparing message exactly once, from its accepted worktree base",
+              "status": "passed",
+              "duration_ms": 390.14250000000175
+            },
+            {
+              "title": "prepares a launch whose caller goes away after its first message commits",
+              "status": "passed",
+              "duration_ms": 402.36930000000575
+            },
+            {
+              "title": "creates a strong provider-thread mapping for an imported native session",
+              "status": "passed",
+              "duration_ms": 480.161500000002
+            },
+            {
+              "title": "imports a native ACP session again after its T3 thread is deleted",
+              "status": "passed",
+              "duration_ms": 432.77619999999297
+            },
+            {
+              "title": "does not report a native ACP session as imported when its history read fails",
+              "status": "passed",
+              "duration_ms": 386.65170000000217
+            },
+            {
+              "title": "shared intake preserves durable attachment bytes after a lost launch result",
+              "status": "passed",
+              "duration_ms": 502.84829999999783
+            },
+            {
+              "title": "cancels tracked setup before provider work is released",
+              "status": "passed",
+              "duration_ms": 437.66739999999845
+            },
+            {
+              "title": "a thread started through a link below full access gets no worktree from a project's layout command",
+              "status": "failed",
+              "duration_ms": 1813.1784000000043,
+              "reason": "AssertionError: expected 'failed' to equal 'starting'"
+            },
+            {
+              "title": "an agent's launch runs a project's approved layout command only when the thread that asked is in Full access",
+              "status": "failed",
+              "duration_ms": 2088.9542999999976,
+              "reason": "AssertionError: expected 'failed' to equal 'starting'"
+            },
+            {
+              "title": "a repeated launch is prepared for the thread that asked for the accepted one",
+              "status": "passed",
+              "duration_ms": 1233.707500000004
+            },
+            {
+              "title": "an agent's launch leaves a project's layout command unrun when the thread that asked leaves Full access before the worktree is made",
+              "status": "passed",
+              "duration_ms": 1042.2949999999983
+            },
+            {
+              "title": "an agent's launch leaves the project's setup script unrun when its thread leaves Full access while the worktree is made",
+              "status": "passed",
+              "duration_ms": 417.5599000000002
+            },
+            {
+              "title": "an agent's launch from a thread below Full access leaves the project's setup script unrun",
+              "status": "passed",
+              "duration_ms": 485.3637999999992
+            },
+            {
+              "title": "cancels task folder setup with side chat",
+              "status": "passed",
+              "duration_ms": 2584.556399999994
+            },
+            {
+              "title": "cancels task folder setup with side chat without a run",
+              "status": "passed",
+              "duration_ms": 2447.841699999997
+            },
+            {
+              "title": "cancels task folder setup with independent launch",
+              "status": "passed",
+              "duration_ms": 1935.3654999999999
+            },
+            {
+              "title": "deletes a claimed worktree's branch when setup is cancelled before checkout returns",
+              "status": "passed",
+              "duration_ms": 416.9968000000008
+            },
+            {
+              "title": "stops an in-flight branch rename when tracked setup is cancelled",
+              "status": "passed",
+              "duration_ms": 401.3202999999994
+            },
+            {
+              "title": "starts the agent of a new worktree thread only after its branch is renamed",
+              "status": "passed",
+              "duration_ms": 466.3677000000025
+            },
+            {
+              "title": "names a new worktree thread's branch while its worktree is being created",
+              "status": "passed",
+              "duration_ms": 391.01090000000113
+            },
+            {
+              "title": "tells the thread when its worktree branch could not be renamed",
+              "status": "passed",
+              "duration_ms": 450.81120000000374
+            },
+            {
+              "title": "starts the agent on the temporary branch when branch naming hangs",
+              "status": "passed",
+              "duration_ms": 374.42929999999615
+            },
+            {
+              "title": "reports submodule downloads as their own setup step",
+              "status": "passed",
+              "duration_ms": 403.1544999999969
+            },
+            {
+              "title": "releases an async setup before its completion with exit 0",
+              "status": "passed",
+              "duration_ms": 422.7881000000052
+            },
+            {
+              "title": "releases an async setup before its completion with exit 1",
+              "status": "passed",
+              "duration_ms": 396.8275999999969
+            },
+            {
+              "title": "shows an async setup as done while the agent still waits for its branch name",
+              "status": "passed",
+              "duration_ms": 434.3445999999967
+            },
+            {
+              "title": "refuses a worktree in a non-Git project before checking base origin/master",
+              "status": "passed",
+              "duration_ms": 376.58690000000206
+            },
+            {
+              "title": "refuses a worktree in a non-Git project before checking base :/initial",
+              "status": "passed",
+              "duration_ms": 376.04669999999896
+            },
+            {
+              "title": "runs a person's worktree request in a plain folder with nothing to check out",
+              "status": "passed",
+              "duration_ms": 352.7250000000058
+            },
+            {
+              "title": "gives a worktree child the repositories of its parent's task folder, or refuses none",
+              "status": "passed",
+              "duration_ms": 335.7968000000037
+            },
+            {
+              "title": "leaves uncertain Git detection failures to workspace preparation",
+              "status": "passed",
+              "duration_ms": 378.6854000000021
+            },
+            {
+              "title": "refuses a new worktree whose base ref is missing",
+              "status": "passed",
+              "duration_ms": 387.40729999999894
+            },
+            {
+              "title": "refuses a new worktree whose base ref has no origin to come from",
+              "status": "passed",
+              "duration_ms": 559.6828000000023
+            },
+            {
+              "title": "refuses a new worktree whose base ref was deleted on its remote",
+              "status": "passed",
+              "duration_ms": 404.843200000003
+            },
+            {
+              "title": "refuses a new worktree whose base ref is a previous checkout there never was",
+              "status": "passed",
+              "duration_ms": 371.3465999999971
+            },
+            {
+              "title": "refuses a new worktree whose explicit branch already exists",
+              "status": "passed",
+              "duration_ms": 1117.0645999999979
+            },
+            {
+              "title": "refuses a new worktree branch werkstatt/baseline that collides with branch werkstatt",
+              "status": "passed",
+              "duration_ms": 417.83430000000226
+            },
+            {
+              "title": "refuses a new worktree branch foo that collides with branch foo/bar",
+              "status": "passed",
+              "duration_ms": 384.4363000000012
+            },
+            {
+              "title": "replays an accepted send after the project disables the instance",
+              "status": "passed",
+              "duration_ms": 406.32480000000214
+            }
+          ]
+        },
+        {
+          "file": "src/peer/handoff/ThreadHandoff.test.ts",
+          "assertions": [
+            {
+              "title": "finishes the original thread move after disconnecting during packaging",
+              "status": "passed",
+              "duration_ms": 5836.986
+            },
+            {
+              "title": "a thread moves with its conversation and work after 0 lost import replies",
+              "status": "passed",
+              "duration_ms": 6478.424799999999
+            },
+            {
+              "title": "a thread moves with its conversation and work after 2 lost import replies",
+              "status": "passed",
+              "duration_ms": 6489.300899999998
+            },
+            {
+              "title": "a thread on a branch ending in a nonbreaking space lands on that branch",
+              "status": "passed",
+              "duration_ms": 6111.251199999999
+            },
+            {
+              "title": "a move offers every checkout there that has the thread's repository",
+              "status": "passed",
+              "duration_ms": 4264.5605
+            },
+            {
+              "title": "a thread moved over a limited link stays fenced until its user there adopts it",
+              "status": "passed",
+              "duration_ms": 5315.939000000002
+            },
+            {
+              "title": "a thread still held to a limited link cannot be moved on until it is adopted",
+              "status": "passed",
+              "duration_ms": 4463.390099999997
+            },
+            {
+              "title": "a move refused because the branch diverged releases the source thread",
+              "status": "passed",
+              "duration_ms": 4797.6895
+            },
+            {
+              "title": "a move refused because the worktree unavailable releases the source thread",
+              "status": "failed",
+              "duration_ms": 4991.057199999996,
+              "reason": "AssertionError: expected 'git worktree failed.' to contain 'A checkout already sits where this on…'"
+            },
+            {
+              "title": "an agent's move waits for the user to accept and for its turn to end, and a message before then cancels it",
+              "status": "passed",
+              "duration_ms": 9069.9502
+            },
+            {
+              "title": "a restart does not settle turns that ended before it",
+              "status": "passed",
+              "duration_ms": 3896.5175000000017
+            },
+            {
+              "title": "settling a thread with no move reads no runs or messages",
+              "status": "passed",
+              "duration_ms": 2363.130200000007
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "assertions": [
+            {
+              "title": "CodexAdapterV2 context usage uses the current context rather than cumulative processed tokens",
+              "status": "passed",
+              "duration_ms": 4.30739999999787
+            },
+            {
+              "title": "CodexAdapterV2 assistant message streaming flushes buffered text synchronously before item and turn completion",
+              "status": "passed",
+              "duration_ms": 8.353900000001886
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy routes subscription-sharing subagents through T3 delegation",
+              "status": "passed",
+              "duration_ms": 3.022400000001653
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy selects native collaboration modes without prompt overrides with hasT3Mcp=undefined",
+              "status": "passed",
+              "duration_ms": 1.4855999999999767
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy selects native collaboration modes without prompt overrides with hasT3Mcp=false",
+              "status": "passed",
+              "duration_ms": 1.1512000000002445
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy selects native collaboration modes without prompt overrides with hasT3Mcp=true",
+              "status": "passed",
+              "duration_ms": 1.0050999999948544
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy derives concrete Codex turn policies from every T3 runtime mode",
+              "status": "passed",
+              "duration_ms": 0.9714999999996508
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy grants a multi-folder thread's other folders only to a writable sandbox",
+              "status": "passed",
+              "duration_ms": 1.9584000000031665
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy sends the chosen cyber access program, else the model's default",
+              "status": "passed",
+              "duration_ms": 1.8605999999999767
+            },
+            {
+              "title": "CodexAdapterV2 runtime policy sends MCP app model context as untrusted Codex context",
+              "status": "passed",
+              "duration_ms": 1.048399999999674
+            },
+            {
+              "title": "CodexAdapterV2 native protocol logging logs decoded app-server frames once with credentials redacted",
+              "status": "passed",
+              "duration_ms": 2.059400000005553
+            },
+            {
+              "title": "CodexAdapterV2 rollback mapping derives native rollback count from durable provider turns",
+              "status": "passed",
+              "duration_ms": 0.8643999999985681
+            },
+            {
+              "title": "CodexAdapterV2 fork boundary resolves the selected provider turn to an inclusive native fork boundary",
+              "status": "passed",
+              "duration_ms": 0.6918000000005122
+            },
+            {
+              "title": "CodexAdapterV2 fork boundary keeps the rollback-count fallback when the boundary turn lacks a native id",
+              "status": "passed",
+              "duration_ms": 0.4605999999985215
+            },
+            {
+              "title": "CodexAdapterV2 process exit retires the shared session after numeric (active turn: false)",
+              "status": "passed",
+              "duration_ms": 87.87330000000657
+            },
+            {
+              "title": "CodexAdapterV2 process exit retires the shared session after SIGKILL (active turn: false)",
+              "status": "passed",
+              "duration_ms": 15.305099999997765
+            },
+            {
+              "title": "CodexAdapterV2 process exit retires the shared session after numeric (active turn: true)",
+              "status": "passed",
+              "duration_ms": 14.730100000000675
+            },
+            {
+              "title": "CodexAdapterV2 process exit retires the shared session after SIGKILL (active turn: true)",
+              "status": "passed",
+              "duration_ms": 14.13350000000355
+            },
+            {
+              "title": "CodexAdapterV2 process exit counts the app-server as a running agent until its session closes",
+              "status": "passed",
+              "duration_ms": 3.79040000000532
+            },
+            {
+              "title": "CodexAdapterV2 process exit stops the app-server's systemd scope once its session closes",
+              "status": "passed",
+              "duration_ms": 1.3708000000042375
+            },
+            {
+              "title": "CodexAdapterV2 session initialize sends one initialize when two threads start on a fresh session at once",
+              "status": "passed",
+              "duration_ms": 13.770500000005995
+            },
+            {
+              "title": "CodexAdapterV2 session initialize retries initialize after a failed handshake",
+              "status": "passed",
+              "duration_ms": 14.812899999997171
+            },
+            {
+              "title": "CodexAdapterV2 session initialize refuses to open a session on a Codex version marked broken",
+              "status": "passed",
+              "duration_ms": 9.902399999999034
+            },
+            {
+              "title": "CodexAdapterV2 session initialize fails the open when initialize never answers during open",
+              "status": "passed",
+              "duration_ms": 8.504699999997683
+            },
+            {
+              "title": "CodexAdapterV2 session initialize retires the shared session when initialize never answers",
+              "status": "passed",
+              "duration_ms": 9.819499999997788
+            },
+            {
+              "title": "CodexAdapterV2 session initialize completes the handshake after a caller is interrupted mid-initialize",
+              "status": "passed",
+              "duration_ms": 11.654799999996612
+            },
+            {
+              "title": "CodexAdapterV2 session initialize fails and retires a shared app-server that never answers thread/start",
+              "status": "passed",
+              "duration_ms": 10.398000000001048
+            },
+            {
+              "title": "CodexAdapterV2 session initialize fails a turn whose config/read the shared app-server never answers",
+              "status": "passed",
+              "duration_ms": 10.834400000007008
+            },
+            {
+              "title": "CodexAdapterV2 session initialize fails a turn whose turn/start the shared app-server never answers",
+              "status": "passed",
+              "duration_ms": 11.004899999999907
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows an approval from t3-code (asked by T3 Code: true) as T3 Code's own: true",
+              "status": "passed",
+              "duration_ms": 18.07789999999659
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows an approval from t3-code-direct (asked by T3 Code: true) as T3 Code's own: true",
+              "status": "passed",
+              "duration_ms": 12.522100000001956
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows an approval from deploys (asked by T3 Code: true) as T3 Code's own: false",
+              "status": "passed",
+              "duration_ms": 13.562100000002829
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows an approval from t3-code (asked by T3 Code: false) as T3 Code's own: false",
+              "status": "passed",
+              "duration_ms": 11.472900000000664
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows what T3 Code's own tool asks to the person in a Full access turn (plan mode)",
+              "status": "passed",
+              "duration_ms": 12.544999999998254
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows what T3 Code's own tool asks to the person in a Full access turn (default mode)",
+              "status": "passed",
+              "duration_ms": 12.723000000005413
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles MCP access approvals in full-access with a present turn id",
+              "status": "passed",
+              "duration_ms": 11.737700000005134
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles MCP access approvals in auto-accept-edits with a null turn id",
+              "status": "passed",
+              "duration_ms": 11.47320000000036
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation full access asks about a dangerous command: false",
+              "status": "passed",
+              "duration_ms": 12.100899999997637
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation full access asks about a managed-network command: true",
+              "status": "passed",
+              "duration_ms": 11.238100000002305
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation resumes Codex without a prompt only for an existing conversation (native)",
+              "status": "passed",
+              "duration_ms": 12.043299999997544
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation resumes Codex without a prompt only for an existing conversation (ordinary)",
+              "status": "passed",
+              "duration_ms": 13.41700000000128
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation a steer that changes the service tier still steers when Codex accepts the settings update",
+              "status": "passed",
+              "duration_ms": 16.347200000003795
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation a steer that changes the service tier still steers when Codex rejects the settings update",
+              "status": "passed",
+              "duration_ms": 14.033300000002782
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation steers carry MCP app notes Codex has not been sent",
+              "status": "passed",
+              "duration_ms": 16.187999999994645
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation a speed change with no message updates Codex's next-turn settings",
+              "status": "passed",
+              "duration_ms": 16.12390000000596
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps native image views available to the clients",
+              "status": "passed",
+              "duration_ms": 16.30229999999574
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a partial proposed plan when its turn is interrupted",
+              "status": "passed",
+              "duration_ms": 17.35779999999795
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rejects a previous run's native turn when it completes before the new start response",
+              "status": "passed",
+              "duration_ms": 19.093699999997625
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rejects a previous run's native turn when it completes after the new start response",
+              "status": "passed",
+              "duration_ms": 19.579900000004272
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation delivers native history with supported app-server protocol",
+              "status": "passed",
+              "duration_ms": 15.005499999999302
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation delivers native history with unsupported app-server protocol",
+              "status": "passed",
+              "duration_ms": 12.874500000005355
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation delivers native history with invalid app-server protocol",
+              "status": "passed",
+              "duration_ms": 11.120800000004238
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation adds the session MCP server and gives stdio servers the thread id",
+              "status": "passed",
+              "duration_ms": 10.80340000000433
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps a loaded thread usable after a stdio MCP server is removed",
+              "status": "passed",
+              "duration_ms": 14.183799999998882
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation sets the thread source for user threads and delegate_task children",
+              "status": "passed",
+              "duration_ms": 10.687800000006973
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation adds the user's MCP servers and skill switches as their own config keys",
+              "status": "passed",
+              "duration_ms": 10.528100000003178
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation replays historical and dotted MCP config while enforcing other thread config",
+              "status": "passed",
+              "duration_ms": 4.333699999995588
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation waits for native start before interrupting an acknowledged queued turn",
+              "status": "passed",
+              "duration_ms": 16.2158999999956
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation never samples a suggestion for a subagent thread",
+              "status": "passed",
+              "duration_ms": 16.859899999995832
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation never samples a suggestion for a remote thread",
+              "status": "passed",
+              "duration_ms": 12.571499999998196
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation never samples a suggestion for a toggled-off thread",
+              "status": "passed",
+              "duration_ms": 11.943500000001222
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation does not suggest a sample that imitates a delegated task wake",
+              "status": "passed",
+              "duration_ms": 13.617500000000291
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation samples a next-prompt suggestion after a completed root turn",
+              "status": "passed",
+              "duration_ms": 12.859800000005635
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps an asynchronous Codex question actionable after the turn completes",
+              "status": "passed",
+              "duration_ms": 11.702700000001641
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps an asynchronous Codex alert distinguishable from the final answer",
+              "status": "passed",
+              "duration_ms": 12.236700000001292
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation returns a Codex question's answer under its native question id",
+              "status": "passed",
+              "duration_ms": 11.795100000003004
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation records the model Codex reports on the root provider turn",
+              "status": "passed",
+              "duration_ms": 11.245900000001711
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation names the native thread after the T3 title and retries a failed rename",
+              "status": "passed",
+              "duration_ms": 15.342899999996007
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation signs a Codex MCP server in only while it isn't connected in the thread",
+              "status": "passed",
+              "duration_ms": 43.506799999995565
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation surfaces a user MCP server that fails to start before the turn, with a sign-in when it needs one",
+              "status": "passed",
+              "duration_ms": 11.807300000000396
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation surfaces a user MCP server that fails to start during the turn, with a sign-in when it needs one",
+              "status": "passed",
+              "duration_ms": 11.381300000008196
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation shows a repeated MCP startup failure once per thread until the server recovers",
+              "status": "passed",
+              "duration_ms": 13.333199999993667
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation reports MCP servers starting only until the thread's turn opens",
+              "status": "passed",
+              "duration_ms": 11.770999999993364
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops asking for commands the user allowed for the session",
+              "status": "passed",
+              "duration_ms": 16.132700000001932
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation preserves T3 context on the wire and restores it after compaction",
+              "status": "passed",
+              "duration_ms": 14.906099999992875
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation does not restore T3 context that Codex kept through compaction",
+              "status": "passed",
+              "duration_ms": 11.658800000004703
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation compacts Codex with the native RPC and completes the compaction turn",
+              "status": "passed",
+              "duration_ms": 9.97149999999965
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished contextCompaction on failed without changing completed items",
+              "status": "passed",
+              "duration_ms": 17.364000000001397
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished contextCompaction on interrupted without changing completed items",
+              "status": "passed",
+              "duration_ms": 10.411500000001979
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished contextCompaction on Stop without changing completed items",
+              "status": "passed",
+              "duration_ms": 11.2100999999966
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished webSearch on completed without changing completed items",
+              "status": "passed",
+              "duration_ms": 11.717300000003888
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished webSearch on failed without changing completed items",
+              "status": "passed",
+              "duration_ms": 10.363400000002002
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished webSearch on interrupted without changing completed items",
+              "status": "passed",
+              "duration_ms": 13.824599999992643
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles unfinished webSearch on Stop without changing completed items",
+              "status": "passed",
+              "duration_ms": 11.520899999988615
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates stopped hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 14.474400000006426
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates completed hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 13.833799999993062
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates warning hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 11.900600000008126
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates empty hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 13.76469999999972
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates wrong-turn hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 11.105500000005122
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates wrong-thread hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 10.79790000000503
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates unscoped hook output with a interrupted turn only",
+              "status": "passed",
+              "duration_ms": 12.013900000005378
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates stopped hook output with a completed turn only",
+              "status": "passed",
+              "duration_ms": 11.829299999997602
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation correlates stopped hook output with a failed turn only",
+              "status": "passed",
+              "duration_ms": 13.996100000003935
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation runs an unselected effort at the catalog default on thread/start and turn/start",
+              "status": "passed",
+              "duration_ms": 9.562799999999697
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation resumes a provider thread without requesting or decoding its history",
+              "status": "passed",
+              "duration_ms": 13.392300000006799
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation recovers archived-session errors",
+              "status": "passed",
+              "duration_ms": 9.884700000009616
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation preserves missing-thread errors",
+              "status": "passed",
+              "duration_ms": 12.006399999998393
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation propagates unarchive missing-thread err…",
+              "status": "passed",
+              "duration_ms": 9.360100000005332
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation does not retry archived errors twice",
+              "status": "passed",
+              "duration_ms": 16.63519999998971
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation waits for thread/closed after a closing…",
+              "status": "passed",
+              "duration_ms": 22.834699999992154
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation retries at once when the thread already…",
+              "status": "passed",
+              "duration_ms": 11.64320000000589
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries recover",
+              "status": "passed",
+              "duration_ms": 892.897100000002
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries completion-only",
+              "status": "passed",
+              "duration_ms": 12.227899999998044
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries exhaust",
+              "status": "passed",
+              "duration_ms": 20.760999999998603
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries stop",
+              "status": "passed",
+              "duration_ms": 10.886700000002747
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries stop-continued",
+              "status": "passed",
+              "duration_ms": 12.389299999995274
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries stop-starting",
+              "status": "passed",
+              "duration_ms": 11.748299999992014
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries started-first",
+              "status": "passed",
+              "duration_ms": 11.68289999999979
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries completed-first",
+              "status": "passed",
+              "duration_ms": 11.609899999995832
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries new-run",
+              "status": "passed",
+              "duration_ms": 11.494299999991199
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries steer",
+              "status": "passed",
+              "duration_ms": 12.830199999996694
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries start-fails",
+              "status": "passed",
+              "duration_ms": 10.653800000000047
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles terminal Codex capacity failures when retries keep-changed-tier",
+              "status": "passed",
+              "duration_ms": 13.687900000004447
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation reports a thread another Codex client is writing to as in use",
+              "status": "passed",
+              "duration_ms": 9.321000000010827
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation resolves retryable app-server errors on resumed provider activity",
+              "status": "passed",
+              "duration_ms": 12.436999999990803
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation orders a later provider retry after progress from the same turn",
+              "status": "passed",
+              "duration_ms": 12.133499999996275
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation orders a later provider failure after progress from the same turn",
+              "status": "passed",
+              "duration_ms": 11.017500000001746
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation marks a command Auto-review denied as declined with the reviewer's reason",
+              "status": "passed",
+              "duration_ms": 10.619300000005751
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation marks a file change Auto-review denied as declined",
+              "status": "passed",
+              "duration_ms": 11.384399999995367
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation fails a stalled 429 provider retry as a usage limit and stops the Codex turn",
+              "status": "passed",
+              "duration_ms": 14.829799999992247
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation retains Codex reasoning parts when the turn is completed",
+              "status": "passed",
+              "duration_ms": 14.469700000001467
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation retains Codex reasoning parts when the turn is interrupted",
+              "status": "passed",
+              "duration_ms": 11.572500000009313
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation persists only the completed reply after stream retries (completed item: final)",
+              "status": "passed",
+              "duration_ms": 13.274600000004284
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation persists only the completed reply after stream retries (completed item: draft-1)",
+              "status": "passed",
+              "duration_ms": 14.922099999996135
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation persists only the completed reply after stream retries (completed item: draft-3)",
+              "status": "passed",
+              "duration_ms": 12.315100000007078
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation preserves a final answer that repeats a preceding partial answer (streamed: false)",
+              "status": "passed",
+              "duration_ms": 10.842599999989034
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation preserves a final answer that repeats a preceding partial answer (streamed: true)",
+              "status": "passed",
+              "duration_ms": 11.65350000000035
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation marks a reply cut off by Stop interrupted (image: false)",
+              "status": "passed",
+              "duration_ms": 10.533699999999953
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation marks a reply cut off by Stop interrupted (image: true)",
+              "status": "passed",
+              "duration_ms": 23.029099999999744
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation projects generated images: a text reply gains each saved image once",
+              "status": "passed",
+              "duration_ms": 13.551499999986845
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation projects generated images: an image-only result becomes the reply",
+              "status": "passed",
+              "duration_ms": 10.658400000000256
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation retains generating images after settlement until complete",
+              "status": "passed",
+              "duration_ms": 18.139200000005076
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation retains generating images after settlement until stop",
+              "status": "passed",
+              "duration_ms": 13.36040000000503
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation suppresses a trailing empty final answer after a non-empty final answer",
+              "status": "passed",
+              "duration_ms": 11.608800000001793
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation marks a root command it wakes the agent for once the command finishes",
+              "status": "passed",
+              "duration_ms": 13.7274000000034
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation wakes for every command but the one the user stopped (onStop)",
+              "status": "passed",
+              "duration_ms": 12.127600000007078
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation wakes for every command but the one the user stopped (onStopAbandoned)",
+              "status": "passed",
+              "duration_ms": 11.395699999993667
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation settles a command Codex never completed once its terminal is gone",
+              "status": "passed",
+              "duration_ms": 10.694499999997788
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation routes a late command result when a sibling command finishes first",
+              "status": "passed",
+              "duration_ms": 10.963500000012573
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation routes a late command result when its process id is unknown and a termina…",
+              "status": "passed",
+              "duration_ms": 13.76620000001276
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation wakes with well-formed text when the cuts split an emoji",
+              "status": "passed",
+              "duration_ms": 13.34330000000773
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps commands interrupted after native thread closure (persistent tool: false)",
+              "status": "passed",
+              "duration_ms": 18.5454999999929
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps commands interrupted after native thread closure (persistent tool: true)",
+              "status": "passed",
+              "duration_ms": 14.964200000002165
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation waits for an idle unsubscribe's native …",
+              "status": "passed",
+              "duration_ms": 13.141900000002352
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation discards a close waiter when the thread…",
+              "status": "passed",
+              "duration_ms": 11.70799999999872
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a command after root completion when termination returns true",
+              "status": "passed",
+              "duration_ms": 13.748500000001513
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a command after root completion when termination returns false",
+              "status": "passed",
+              "duration_ms": 12.950599999996484
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a command after root completion when termination returns still_running",
+              "status": "passed",
+              "duration_ms": 12.145099999994272
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a command after root completion when termination returns thread_unloaded",
+              "status": "passed",
+              "duration_ms": 10.540199999988545
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops a completed run's background command without a client-supplied run",
+              "status": "passed",
+              "duration_ms": 1851.3769999999931
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation ends a background command when its Codex process is gone",
+              "status": "passed",
+              "duration_ms": 1792.1443
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation records a command's late result after its run stopped listening",
+              "status": "passed",
+              "duration_ms": 1743.2065000000002
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation contains commands that start before and after the interrupt response",
+              "status": "passed",
+              "duration_ms": 18.041599999996834
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation contains descendant commands and keeps Stop authoritative",
+              "status": "passed",
+              "duration_ms": 18.049700000003213
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation interrupts descendants that start after the initial Stop snapshot",
+              "status": "passed",
+              "duration_ms": 15.24100000000908
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rolling back a thread interrupts a native subagent still running after its parent turn",
+              "status": "passed",
+              "duration_ms": 16.83959999999206
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps reading notifications while interrupting a child turn that starts after Stop",
+              "status": "passed",
+              "duration_ms": 14.480100000000675
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from first-request-reset evidence",
+              "status": "passed",
+              "duration_ms": 14.278800000000047
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from newer-reset-during-read evidence",
+              "status": "passed",
+              "duration_ms": 9.484499999991385
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from replacement evidence",
+              "status": "passed",
+              "duration_ms": 10.271099999998114
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from late-reset evidence",
+              "status": "passed",
+              "duration_ms": 9.874299999995856
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from matching-details evidence",
+              "status": "passed",
+              "duration_ms": 10.865700000009383
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from deferred-reset evidence",
+              "status": "passed",
+              "duration_ms": 15.140400000003865
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from retry evidence",
+              "status": "passed",
+              "duration_ms": 11.48770000001241
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from message-reset evidence",
+              "status": "passed",
+              "duration_ms": 23.57600000000093
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from exhausted-429 evidence",
+              "status": "passed",
+              "duration_ms": 22.170200000007753
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from exhausted-500 evidence",
+              "status": "passed",
+              "duration_ms": 25.754100000005565
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from disconnected-completion evidence",
+              "status": "passed",
+              "duration_ms": 15.54429999999411
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from disconnected-notification evidence",
+              "status": "passed",
+              "duration_ms": 16.668900000004214
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from connection-failed evidence",
+              "status": "passed",
+              "duration_ms": 13.785499999998137
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from http-connection-failed evidence",
+              "status": "passed",
+              "duration_ms": 13.948199999998906
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from http-provider-failure evidence",
+              "status": "passed",
+              "duration_ms": 14.920000000012806
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from chatgpt-workspace-limit evidence",
+              "status": "passed",
+              "duration_ms": 15.577900000003865
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from chatgpt-sharing-prose-retry evidence",
+              "status": "passed",
+              "duration_ms": 11.626900000002934
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from chatgpt-sharing-prose evidence",
+              "status": "passed",
+              "duration_ms": 11.218000000008033
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from invalid-encrypted-history evidence",
+              "status": "passed",
+              "duration_ms": 10.579700000002049
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from terminal-disconnection evidence",
+              "status": "passed",
+              "duration_ms": 14.70560000000114
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from sharing-code-mention-retry evidence",
+              "status": "passed",
+              "duration_ms": 15.498400000011316
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-disconnection evidence",
+              "status": "passed",
+              "duration_ms": 12.763800000000629
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-replacement evidence",
+              "status": "passed",
+              "duration_ms": 15.300900000002002
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-http-status evidence",
+              "status": "passed",
+              "duration_ms": 10.388200000001234
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-truncated-replacement evidence",
+              "status": "passed",
+              "duration_ms": 10.665999999997439
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-terminal-status evidence",
+              "status": "passed",
+              "duration_ms": 12.233299999992596
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-exhaustion evidence",
+              "status": "passed",
+              "duration_ms": 11.517699999996694
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-blank-details evidence",
+              "status": "passed",
+              "duration_ms": 10.559599999993225
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation classifies Codex terminal failures from generic-exhaustion-status evidence",
+              "status": "passed",
+              "duration_ms": 11.203000000008615
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseTooManyFailedAttempts completion HTTP status from 500 to 429 (retry: false)",
+              "status": "passed",
+              "duration_ms": 11.069699999992736
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseTooManyFailedAttempts completion HTTP status from 429 to 500 (retry: true)",
+              "status": "passed",
+              "duration_ms": 9.219200000006822
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseTooManyFailedAttempts completion HTTP status from 429 to null (retry: false)",
+              "status": "passed",
+              "duration_ms": 10.500499999994645
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseTooManyFailedAttempts completion HTTP status from 429 to null (retry: true)",
+              "status": "passed",
+              "duration_ms": 11.503599999996368
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseStreamDisconnected completion HTTP status from null to 503 (retry: false)",
+              "status": "passed",
+              "duration_ms": 9.797200000000885
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseStreamDisconnected completion HTTP status from 503 to null (retry: false)",
+              "status": "passed",
+              "duration_ms": 14.454899999996996
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseStreamDisconnected completion HTTP status from null to 503 (retry: true)",
+              "status": "passed",
+              "duration_ms": 11.252200000002631
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation honors responseStreamDisconnected completion HTTP status from null to null (retry: false)",
+              "status": "passed",
+              "duration_ms": 9.485899999999674
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation fails the turn when Codex reports an error info the schema does not list",
+              "status": "passed",
+              "duration_ms": 9.98530000000028
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation terminalizes running command items before turn.terminal on failed turns",
+              "status": "passed",
+              "duration_ms": 10.069499999997788
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation resumes an unloaded native thread and retries an MCP resource read",
+              "status": "passed",
+              "duration_ms": 10.668000000005122
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation captures an MCP app's resource and holds the turn open until it lands",
+              "status": "passed",
+              "duration_ms": 43.10030000000552
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation captures the app of a tool call that defers to its form",
+              "status": "passed",
+              "duration_ms": 18.945099999997183
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation terminalizes leftover nonpersistent dynamic tools when a completed turn never closes them",
+              "status": "passed",
+              "duration_ms": 17.906600000002072
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation wakes the parent when a native child finishes after the parent's turn",
+              "status": "passed",
+              "duration_ms": 16.12159999999858
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles a late native child after the capacity retry completed",
+              "status": "passed",
+              "duration_ms": 17.074900000006892
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles a late native child after the capacity retry failed",
+              "status": "passed",
+              "duration_ms": 14.601499999989755
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles a late native child after the capacity retry interrupted",
+              "status": "passed",
+              "duration_ms": 18.295800000007148
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles a late native child after the capacity retry starting",
+              "status": "passed",
+              "duration_ms": 15.196199999991222
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation handles a late native child after the capacity retry replied-last",
+              "status": "passed",
+              "duration_ms": 12.077799999999115
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation stops native children when capacity retry startup fails",
+              "status": "passed",
+              "duration_ms": 13.958899999997811
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation names a late child spawned without a prompt in its wake",
+              "status": "passed",
+              "duration_ms": 11.546799999996438
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation wakes the root only when its direct child finishes, not a grandchild",
+              "status": "passed",
+              "duration_ms": 12.525600000008126
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation leaves a late child's result to the root's next turn when one is running",
+              "status": "passed",
+              "duration_ms": 11.50109999999404
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps model/rerouted child metadata when an older lookup finishes later",
+              "status": "passed",
+              "duration_ms": 12.235699999990175
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation creates a child from activity without the parent's effort",
+              "status": "passed",
+              "duration_ms": 11.329400000002352
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation creates a child from spawn without the parent's effort",
+              "status": "passed",
+              "duration_ms": 11.965100000001257
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation creates a child from activity then spawn without the parent's effort",
+              "status": "passed",
+              "duration_ms": 10.038500000009662
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation preserves a subagent result across a trailing empty final and resume",
+              "status": "passed",
+              "duration_ms": 13.370100000000093
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation normalizes subagent shutdown without losing its lifecycle",
+              "status": "passed",
+              "duration_ms": 11.760699999998906
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation normalizes subagent activity-completed without losing its lifecycle",
+              "status": "passed",
+              "duration_ms": 10.831999999994878
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation normalizes subagent late-activity-completed without losing its lifecycle",
+              "status": "passed",
+              "duration_ms": 10.61590000000433
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation normalizes subagent stale-running without losing its lifecycle",
+              "status": "passed",
+              "duration_ms": 11.346999999994296
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation normalizes subagent duplicate-completed without losing its lifecycle",
+              "status": "passed",
+              "duration_ms": 10.048699999999371
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation fails honestly when rolling back a legacy Codex thread",
+              "status": "passed",
+              "duration_ms": 9.107000000003609
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation unarchives an unloaded Codex thread before rolling it back",
+              "status": "passed",
+              "duration_ms": 10.17609999999695
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rewinding Codex twice to thread start keeps imported history",
+              "status": "passed",
+              "duration_ms": 10.796300000001793
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rewinding Codex twice to a control turn reverts the later rec…",
+              "status": "passed",
+              "duration_ms": 9.619099999996251
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation rewinding Codex twice to a control turn fails when no later t…",
+              "status": "passed",
+              "duration_ms": 8.248300000006566
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation does not revert the kept Codex turn when a rollback is retried",
+              "status": "passed",
+              "duration_ms": 10.05109999999695
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation falls back to fork-local thread/revert on paginated history when the source turn lacks a native reference",
+              "status": "passed",
+              "duration_ms": 13.949500000002445
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation unarchives an archived Codex source thread before forking it",
+              "status": "passed",
+              "duration_ms": 11.492899999997462
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps a turn open after an unconfirmed Stop until Codex completes it later",
+              "status": "passed",
+              "duration_ms": 12.16830000000482
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps a turn open after an unconfirmed Stop until its thread is unloaded",
+              "status": "passed",
+              "duration_ms": 24.637400000006892
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps a turn open after an unconfirmed Stop until Codex completes it after the session's Stop deadline",
+              "status": "passed",
+              "duration_ms": 11.403900000004796
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation keeps a turn open after an unconfirmed Stop until Codex completes it after a second Stop fails",
+              "status": "passed",
+              "duration_ms": 12.4319000000105
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals keeps a /goal run open across the turns Codex continues on its own",
+              "status": "passed",
+              "duration_ms": 12.267299999992247
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals rejects an oversized /goal objective before any goal request",
+              "status": "passed",
+              "duration_ms": 9.399799999999232
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals sends a /goal objective at the 4000 character limit unchanged",
+              "status": "passed",
+              "duration_ms": 11.346900000004098
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals settles a run held for the next goal turn when Stop arrives in between",
+              "status": "passed",
+              "duration_ms": 11.647099999987404
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals moves a Stop that names an earlier goal turn to the turn Codex continued with",
+              "status": "passed",
+              "duration_ms": 11.382100000002538
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals pauses a goal Codex does not continue before its run settles",
+              "status": "passed",
+              "duration_ms": 10.760999999998603
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals pauses a goal at once while a delegated task will wake the thread",
+              "status": "passed",
+              "duration_ms": 14.87269999999262
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals handles a persisted goal after adapter restart: worker wake",
+              "status": "passed",
+              "duration_ms": 9.992199999993318
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals handles a persisted goal after adapter restart: operator pause",
+              "status": "passed",
+              "duration_ms": 8.982699999993201
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals handles a persisted goal after adapter restart: provider blocked",
+              "status": "passed",
+              "duration_ms": 8.956200000000536
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals keeps a goal waiting for the wake when the wake turn fails to start",
+              "status": "passed",
+              "duration_ms": 11.345400000005611
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals failed wake after paused",
+              "status": "passed",
+              "duration_ms": 13.622100000007777
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals failed wake after clear",
+              "status": "passed",
+              "duration_ms": 9.960899999990943
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals failed wake after active",
+              "status": "passed",
+              "duration_ms": 10.3524000000034
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals failed wake after blocked",
+              "status": "passed",
+              "duration_ms": 11.224999999991269
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals stops a turn Codex starts while the expiry pause is in flight",
+              "status": "passed",
+              "duration_ms": 11.04780000000028
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals settles the run when Codex never answers the expiry pause",
+              "status": "passed",
+              "duration_ms": 11.636899999997695
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals Stop prevents a capacity retry while pausing its goal",
+              "status": "passed",
+              "duration_ms": 13.668499999999767
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals pauses an active goal before Stop interrupts its turn",
+              "status": "passed",
+              "duration_ms": 13.606500000008964
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals pauses a goal turn Codex starts on a resumed thread whose response is decoded",
+              "status": "passed",
+              "duration_ms": 15.184299999993527
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation native goals pauses a goal turn Codex starts on a resumed thread whose response is undecodable",
+              "status": "passed",
+              "duration_ms": 13.135800000003655
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths answers without waiting for late paths or borrowing another item's paths",
+              "status": "passed",
+              "duration_ms": 14.559299999993527
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths matches file paths to items approved out of order",
+              "status": "passed",
+              "duration_ms": 23.65799999999581
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths keeps every path of a completed multi-file patch",
+              "status": "passed",
+              "duration_ms": 10.890499999994063
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths C-quotes a control character in a multi-file patch path",
+              "status": "passed",
+              "duration_ms": 10.244999999995343
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths records a lone added file's patch-like contents as added lines",
+              "status": "passed",
+              "duration_ms": 9.913500000009662
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths gives empty added and deleted files no hunk in a multi-file patch",
+              "status": "passed",
+              "duration_ms": 11.12039999999979
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths shows what an approval grants apart from the reason the model gave",
+              "status": "passed",
+              "duration_ms": 14.8408999999956
+            },
+            {
+              "title": "CodexAdapterV2 post-settle continuation Codex file-change approval paths classifies permission requests that only list sandbox entries",
+              "status": "passed",
+              "duration_ms": 10.658199999990757
+            },
+            {
+              "title": "codexDynamicToolOutput translates inputImage data URLs into image blocks the work log can serve",
+              "status": "passed",
+              "duration_ms": 0.6091000000014901
+            },
+            {
+              "title": "CodexAdapterV2 app-server process stops an app-server that ignores SIGTERM within its kill deadline",
+              "status": "skipped",
+              "duration_ms": null
+            }
+          ]
+        },
+        {
+          "file": "src/mcp/toolkits/orchestrator/tools.test.ts",
+          "assertions": [
+            {
+              "title": "states t3_thread_read page size limits in the parameter descriptions",
+              "status": "passed",
+              "duration_ms": 4.494000000000142
+            },
+            {
+              "title": "refuses a t3_thread_update whose fields do not fit its action",
+              "status": "passed",
+              "duration_ms": 0.7413000000001375
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "replay",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "file": "src/orchestration-v2/CheckpointRollbackService.taskFolder.test.ts",
+          "assertions": [
+            {
+              "title": "rewinds the project folder and every repository a discarded turn changed, symlinked worktrees directory=false",
+              "status": "passed",
+              "duration_ms": 12991.443900000002
+            },
+            {
+              "title": "rewinds the project folder and every repository a discarded turn changed, symlinked worktrees directory=true",
+              "status": "passed",
+              "duration_ms": 12937.9983
+            },
+            {
+              "title": "rewinds a linked project folder's repositories to how each was before the turn",
+              "status": "passed",
+              "duration_ms": 9486.130400000002
+            },
+            {
+              "title": "names the repositories a rewind could not restore: one whose baseline is lost",
+              "status": "passed",
+              "duration_ms": 5578.809899999993
+            },
+            {
+              "title": "names the repositories a rewind could not restore: one whose baseline is lost and whose run sn…",
+              "status": "passed",
+              "duration_ms": 5984.366200000004
+            },
+            {
+              "title": "refuses to restore files when a linked project folder has no repository to restore",
+              "status": "passed",
+              "duration_ms": 1977.240700000002
+            },
+            {
+              "title": "refuses a project folder whose own snapshot is missing, before any folder changes",
+              "status": "passed",
+              "duration_ms": 4644.975100000011
+            },
+            {
+              "title": "puts restored folders back when a later folder's restore fails",
+              "status": "passed",
+              "duration_ms": 10828.9038
+            },
+            {
+              "title": "restores a task folder storage cleanup removed before rewinding it, project is a repository=true",
+              "status": "passed",
+              "duration_ms": 12622.700600000011
+            },
+            {
+              "title": "restores a task folder storage cleanup removed before rewinding it, project is a repository=false",
+              "status": "passed",
+              "duration_ms": 8338.11510000001
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/testkit/CodexReplayFixtures.integration.test.ts",
+          "assertions": [
+            {
+              "title": "Codex replay fixtures runs simple/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2648.3529
+            },
+            {
+              "title": "Codex replay fixtures runs tool_call_read_only_on_request/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2539.8377999999993
+            },
+            {
+              "title": "Codex replay fixtures runs tool_call_workspace_never/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2531.300500000001
+            },
+            {
+              "title": "Codex replay fixtures runs tool_call_restricted_granular/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2257.9856
+            },
+            {
+              "title": "Codex replay fixtures runs subagent/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2497.8472
+            },
+            {
+              "title": "Codex replay fixtures runs subagent_continue/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 3678.1428000000014
+            },
+            {
+              "title": "Codex replay fixtures runs subagent_v2/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2690.4719000000005
+            },
+            {
+              "title": "Codex replay fixtures runs subagent_v2_approval/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2628.581100000003
+            },
+            {
+              "title": "Codex replay fixtures runs subagent_v2_nested/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2490.4572000000044
+            },
+            {
+              "title": "Codex replay fixtures runs subagent_v2_nested_approval/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2345.5566000000035
+            },
+            {
+              "title": "Codex replay fixtures runs codex_model_reroute/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2601.349500000004
+            },
+            {
+              "title": "Codex replay fixtures runs multi_turn/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2700.9419999999955
+            },
+            {
+              "title": "Codex replay fixtures runs queued_cancelled_while_active/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2079.0162000000055
+            },
+            {
+              "title": "Codex replay fixtures runs queued_turn/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2744.6447000000044
+            },
+            {
+              "title": "Codex replay fixtures runs todo_list/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2090.044399999999
+            },
+            {
+              "title": "Codex replay fixtures runs web_search/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2050.286699999997
+            },
+            {
+              "title": "Codex replay fixtures runs plan_questions/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2060.704899999997
+            },
+            {
+              "title": "Codex replay fixtures runs proposed_plan/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2041.700300000004
+            },
+            {
+              "title": "Codex replay fixtures runs message_steering/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2143.142
+            },
+            {
+              "title": "Codex replay fixtures runs turn_interrupt/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 1505.4829000000027
+            },
+            {
+              "title": "Codex replay fixtures runs command_output_streaming/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 2084.2039000000004
+            },
+            {
+              "title": "Codex replay fixtures runs turn_interrupt_mid_tool/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 1529.451000000001
+            },
+            {
+              "title": "Codex replay fixtures runs thread_rollback/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 3918.190800000004
+            },
+            {
+              "title": "Codex replay fixtures runs thread_rollback_after_restart/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 4477.080900000001
+            },
+            {
+              "title": "Codex replay fixtures runs thread_rollback_to_stopped_turn/codex through OrchestratorV2 using deterministic replay",
+              "status": "passed",
+              "duration_ms": 5195.9619999999995
+            },
+            {
+              "title": "Codex replay fixtures records prompt delivery after Stop (received: true)",
+              "status": "passed",
+              "duration_ms": 1455.2339999999967
+            },
+            {
+              "title": "Codex replay fixtures records prompt delivery after Stop (received: false)",
+              "status": "passed",
+              "duration_ms": 1376.3202999999921
+            },
+            {
+              "title": "persists recorded Codex snapshots through provider transactions in the real run consumer",
+              "status": "passed",
+              "duration_ms": 2482.8870000000024
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/testkit/OrchestratorReplayRecovery.integration.test.ts",
+          "assertions": [
+            {
+              "title": "orchestrator replay recovery resumes a provider-native Codex thread after recreating the orchestrator runtime",
+              "status": "passed",
+              "duration_ms": 3604.7954999999993
+            },
+            {
+              "title": "orchestrator replay recovery resumes a provider-native Cursor thread after recreating the orchestrator runtime",
+              "status": "passed",
+              "duration_ms": 1697.0472
+            },
+            {
+              "title": "orchestrator replay recovery keeps a Claude subagent resumed after a server restart in its own thread",
+              "status": "passed",
+              "duration_ms": 3780.1653000000006
+            },
+            {
+              "title": "orchestrator replay recovery reopens the thread of a Claude subagent the restart cancelled when resumed",
+              "status": "passed",
+              "duration_ms": 3383.288200000001
+            }
+          ]
+        },
+        {
+          "file": "src/orchestration-v2/testkit/OrchestratorReplayRestartBackgroundNote.integration.test.ts",
+          "assertions": [
+            {
+              "title": "restart-cancelled background work keeps the thread settled and tells the next user turn once when continuation is false",
+              "status": "passed",
+              "duration_ms": 4781.1903
+            },
+            {
+              "title": "restart-cancelled background work keeps the thread settled and tells the next user turn once when continuation is true",
+              "status": "passed",
+              "duration_ms": 4227.9454000000005
+            },
+            {
+              "title": "restart-cancelled background work sends a slash command verbatim and tells the next user turn instead",
+              "status": "passed",
+              "duration_ms": 4288.3932
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "provider",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        {
+          "file": "src/server/orchestrationInstructions.test.ts",
+          "assertions": [
+            {
+              "title": "T3 device instructions route device work through device_open and give Claude the line that loads the tools",
+              "status": "passed",
+              "duration_ms": 2.1177000000000135
+            },
+            {
+              "title": "T3 device instructions open the app before the returned command's snapshots, screenshots and input",
+              "status": "passed",
+              "duration_ms": 0.4531000000000063
+            },
+            {
+              "title": "T3 device instructions keep the failure rule from taking over or closing a session another thread holds",
+              "status": "passed",
+              "duration_ms": 0.13670000000001892
+            },
+            {
+              "title": "T3 device instructions reach OpenCode and Cursor only when the session holds device access",
+              "status": "passed",
+              "duration_ms": 0.6916000000000508
+            },
+            {
+              "title": "T3 device instructions reach ACP agents again when device access changes mid-thread",
+              "status": "passed",
+              "duration_ms": 0.3805999999999585
+            }
+          ]
+        },
+        {
+          "file": "src/server/usageLimits.test.ts",
+          "assertions": [
+            {
+              "title": "applyUsageLimitsUpdate returns the published object itself when no window moved",
+              "status": "passed",
+              "duration_ms": 2.522199999999998
+            },
+            {
+              "title": "applyUsageLimitsUpdate upserts by id and keeps the reset a percent-only update omits",
+              "status": "passed",
+              "duration_ms": 0.6003000000000043
+            },
+            {
+              "title": "applyUsageLimitsUpdate leaves an unsupported account and an empty update alone",
+              "status": "passed",
+              "duration_ms": 0.19420000000002346
+            },
+            {
+              "title": "applyUsageLimitsUpdate marks a first sparse update as unavailable",
+              "status": "passed",
+              "duration_ms": 0.20220000000000482
+            },
+            {
+              "title": "applyUsageLimitsUpdate preserves reset credits and a $0 cap when a streamed window update changes usage",
+              "status": "passed",
+              "duration_ms": 0.2005999999999517
+            },
+            {
+              "title": "resolveUsageLimitsAfterProbe uses read order for windows while taking metadata from the successful probe",
+              "status": "passed",
+              "duration_ms": 0.27080000000000837
+            },
+            {
+              "title": "resolveUsageLimitsAfterProbe keeps the last good windows through a failed probe but not an unsupported one",
+              "status": "passed",
+              "duration_ms": 0.15750000000002728
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "retest": {
+    "files": 2,
+    "failed": 5,
+    "unselected": 101,
+    "reasons": [
+      "Two worktree paths are semantically the same, but assertion compares forward slash to native backslash.",
+      "Two permission and project layout launch cases settle failed where starting was expected. Root cause was not isolated.",
+      "Unavailable worktree returned git worktree failed. The assertion stopped before testing that the source was released."
+    ]
+  }
+}

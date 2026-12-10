@@ -1,0 +1,31 @@
+{
+  "discoveries": [
+    {
+      "name": "dispatching-parallel-agents",
+      "scope": "repo",
+      "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+    },
+    {
+      "name": "executing-plans",
+      "scope": "repo",
+      "sha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "scope": "repo",
+      "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65"
+    },
+    {
+      "name": "subagent-driven-development",
+      "scope": "repo",
+      "sha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d"
+    },
+    {
+      "name": "using-git-worktrees",
+      "scope": "repo",
+      "sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd"
+    }
+  ],
+  "model_requests": 0,
+  "version": "7.0.2"
+}

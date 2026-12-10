@@ -1,0 +1,1 @@
+pane=%1 tmux_set=True codex=C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\app\resources\codex.exe

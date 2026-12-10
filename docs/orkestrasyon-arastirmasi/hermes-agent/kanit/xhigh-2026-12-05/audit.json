@@ -1,0 +1,66 @@
+{
+  "parent_result": {
+    "validation": 2,
+    "pricing": 65,
+    "total": 67
+  },
+  "billing": [
+    {
+      "model": "gpt-6.2-sol",
+      "billing_provider": "openai-codex",
+      "billing_mode": "subscription_included",
+      "api_call_count": 2,
+      "input_tokens": 3832,
+      "output_tokens": 97,
+      "cache_read_tokens": 2560,
+      "reasoning_tokens": 0,
+      "role": "parent",
+      "requested_effort": "xhigh",
+      "stored_reasoning_config": null,
+      "start": 1796490805.674034,
+      "end": null
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "billing_provider": "openai-codex",
+      "billing_mode": "subscription_included",
+      "api_call_count": 1,
+      "input_tokens": 1148,
+      "output_tokens": 5,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 0,
+      "role": "validation",
+      "requested_effort": "xhigh",
+      "stored_reasoning_config": {
+        "enabled": true,
+        "effort": "xhigh"
+      },
+      "start": 1796490832.2248154,
+      "end": 1796490833.9581661
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "billing_provider": "openai-codex",
+      "billing_mode": "subscription_included",
+      "api_call_count": 1,
+      "input_tokens": 1144,
+      "output_tokens": 5,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 0,
+      "role": "pricing",
+      "requested_effort": "xhigh",
+      "stored_reasoning_config": {
+        "enabled": true,
+        "effort": "xhigh"
+      },
+      "start": 1796490832.2432764,
+      "end": 1796490833.9256668
+    }
+  ],
+  "totals": {
+    "raw_total": 8791,
+    "uncached_input_plus_output": 6231
+  },
+  "child_session_overlap_seconds": 1.682,
+  "parent_usage_excludes_children": true
+}

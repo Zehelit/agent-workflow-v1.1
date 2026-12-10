@@ -1,0 +1,57 @@
+{
+  "arm": "cancel",
+  "started_at": "2026-12-03T07:47:47.877371+00:00",
+  "seconds": 13.235,
+  "thread_id": "01a23adf-b02d-7ad2-a420-bc65dab1bd48",
+  "root_turn_id": "01a23adf-b03c-7b41-acd9-de62f905c374",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "provider": "openai",
+  "status": "completed",
+  "error": null,
+  "answer": "{\n  \"validation\": 2,\n  \"pricing\": \"Interrupted while running (previous_status: running).\"\n}",
+  "oracle_passed": true,
+  "sources": [
+    {
+      "thread_id": "01a23adf-b02d-7ad2-a420-bc65dab1bd48",
+      "agent_path": "/root",
+      "file": "rollout-0.json"
+    },
+    {
+      "thread_id": "01a23adf-c2f3-7d22-9ff8-5a52f1252951",
+      "agent_path": "/root/validation",
+      "file": "rollout-1.json"
+    },
+    {
+      "thread_id": "01a23adf-d015-7b21-9c04-77e6957dee66",
+      "agent_path": "/root/pricing",
+      "file": "rollout-2.json"
+    }
+  ],
+  "activities": [
+    {
+      "id": "call_a0460516c3df4872bd0494c6cfa0b2ea",
+      "kind": "started",
+      "agentThreadId": "01a23adf-c2f3-7d22-9ff8-5a52f1252951",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "call_33f555fa1c2d4ba69a600ee3d6db7aa6",
+      "kind": "started",
+      "agentThreadId": "01a23adf-d015-7b21-9c04-77e6957dee66",
+      "agentPath": "/root/pricing"
+    },
+    {
+      "id": "call_3069b529878b4f58bf34f1ecab519a99",
+      "kind": "interrupted",
+      "agentThreadId": "01a23adf-d015-7b21-9c04-77e6957dee66",
+      "agentPath": "/root/pricing"
+    },
+    {
+      "id": "subagent-completed-01a23adf-c2fb-7c63-b85a-02b818e41a6b",
+      "kind": "completed",
+      "agentThreadId": "01a23adf-c2f3-7d22-9ff8-5a52f1252951",
+      "agentPath": "/root/validation"
+    }
+  ]
+}

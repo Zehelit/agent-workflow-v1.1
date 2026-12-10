@@ -1,0 +1,58 @@
+{
+  "selector_resolution": {
+    "selection": "current",
+    "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25"
+  },
+  "pinned_files": 48,
+  "binding_results": [
+    {
+      "id": "repo-design-explicit-1795050768",
+      "manifest": "09350d0d236892d25a669da9e430133e372e966aa4aa8244799dae0f93f6901a",
+      "selection": "bound"
+    },
+    {
+      "id": "explicit-invoke-v11-20261110",
+      "manifest": "09350d0d236892d25a669da9e430133e372e966aa4aa8244799dae0f93f6901a",
+      "selection": "bound"
+    },
+    {
+      "id": "tools-whitelist-scenarios-20261119",
+      "manifest": "09350d0d236892d25a669da9e430133e372e966aa4aa8244799dae0f93f6901a",
+      "selection": "bound"
+    }
+  ],
+  "config_flags": [
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-current/SKILL.md",
+      "enabled": true
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/roles/architect/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/roles/coordinator/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/roles/implementer/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/roles/researcher/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/roles/verifier/SKILL.md",
+      "enabled": false
+    },
+    {
+      "path": "C:/Users/Doruk/.codex/skills/agent-workflow-v1-1/private/limit-watcher/SKILL.md",
+      "enabled": false
+    }
+  ]
+}

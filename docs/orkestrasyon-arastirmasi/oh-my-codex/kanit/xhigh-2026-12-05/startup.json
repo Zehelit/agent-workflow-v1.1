@@ -1,0 +1,7 @@
+{
+  "requestedModel": "gpt-6.2-sol",
+  "requestedEffort": "xhigh",
+  "observation": "Both worker panes displayed This conversation is open in another app, outside the fixture. Stopped the exact test session.",
+  "isolatedTestRollouts": 0,
+  "stopped": true
+}

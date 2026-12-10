@@ -1,0 +1,144 @@
+{
+  "orca-xhigh-embedded": {
+    "acceptance": {},
+    "native": {},
+    "receipt_evidence": {
+      "start-pricing": {
+        "exit": 1,
+        "ok": true,
+        "seconds": 67.266,
+        "error": null,
+        "state": "starting",
+        "stage": "awaiting_agent",
+        "dispatchId": "ctx_3a85935fe5fb",
+        "taskId": "task_56127aed9b4f",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "start-validation": {
+        "exit": 1,
+        "ok": true,
+        "seconds": 67.266,
+        "error": null,
+        "state": "starting",
+        "stage": "awaiting_agent",
+        "dispatchId": "ctx_744ecfd7d853",
+        "taskId": "task_a595f525a353",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "tasks-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.328,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a595f525a353",
+            "title": "validation",
+            "dispatchId": "ctx_744ecfd7d853",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_56127aed9b4f",
+            "title": "pricing",
+            "dispatchId": "ctx_3a85935fe5fb",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_2caa5b65ecdd",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "tasks-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.313,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_a595f525a353",
+            "title": "validation",
+            "dispatchId": "ctx_744ecfd7d853",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_56127aed9b4f",
+            "title": "pricing",
+            "dispatchId": "ctx_3a85935fe5fb",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_2caa5b65ecdd",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "workers-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.562,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_a595f525a353",
+            "dispatchId": "ctx_744ecfd7d853",
+            "workerState": "starting",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_a9907178-ff5f-4c85-a051-1a760ee4b3b1",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_56127aed9b4f",
+            "dispatchId": "ctx_3a85935fe5fb",
+            "workerState": "starting",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_22879a10-0cb0-4a04-b702-f2310af166d1",
+            "terminalState": "retained"
+          }
+        ]
+      },
+      "workers-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.547,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_a595f525a353",
+            "dispatchId": "ctx_744ecfd7d853",
+            "workerState": "starting",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_a9907178-ff5f-4c85-a051-1a760ee4b3b1",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_56127aed9b4f",
+            "dispatchId": "ctx_3a85935fe5fb",
+            "workerState": "starting",
+            "dispatchStatus": "pending",
+            "agentTerminalHandle": "term_22879a10-0cb0-4a04-b702-f2310af166d1",
+            "terminalState": "retained"
+          }
+        ]
+      }
+    },
+    "observed_overlap_seconds_lower_bound": null,
+    "cleanup": {
+      "server_pid": 21440,
+      "server_exit": 1,
+      "finished_at": "2026-12-04T22:34:46.137770+00:00"
+    }
+  }
+}

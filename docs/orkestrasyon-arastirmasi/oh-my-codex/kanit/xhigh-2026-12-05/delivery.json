@@ -1,0 +1,601 @@
+{
+  "recorded_at": "2026-12-05T04:51:19.268465+00:00",
+  "team": "fixture-with-two-work-5f539e63",
+  "worker_count": 2,
+  "seed": "1ab01936b158912eff1ca9544cf3781a477dc624",
+  "policy": {
+    "worker_launch_mode": "interactive",
+    "display_mode": "split_pane",
+    "dispatch_mode": "hook_preferred_with_fallback",
+    "dispatch_ack_timeout_ms": 2000
+  },
+  "workers": {
+    "worker-1": {
+      "pane": "%5",
+      "pid": 27744,
+      "head": "ac34a46008a2b1d6c8bdcc3b9070313c0446933f",
+      "committed_files": [
+        "validation.py"
+      ],
+      "dirty_files": [],
+      "task": {
+        "id": "1",
+        "status": "completed",
+        "owner": "worker-1",
+        "version": 3
+      },
+      "worker": {
+        "state": "blocked",
+        "reason": "OMX completion blocked: fixture_finish.py passes smoke and writes the evidence, but the lifecycle CLI fails at Node execFileSync git with spawnSync git EPERM.",
+        "updated_at": "2026-12-05T04:49:42.7761203Z"
+      },
+      "acceptance": {
+        "file_exists": true,
+        "sha256": "08a0d947b4918d6f7730e426c88a8a09d4deff3d252f83cb2e1b82a0634380f0",
+        "observed": [
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "cases_passed": 5
+      },
+      "native": [
+        {
+          "thread_id": "01a24485-ff6f-75d0-89d5-50f0170805ad",
+          "cli_version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24486-0412-7e83-814d-78b067942e1d": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "time": "2026-12-05T04:46:03.721Z",
+              "event": "task_started",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d"
+            },
+            {
+              "time": "2026-12-05T04:49:56.486Z",
+              "event": "turn_aborted",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d"
+            }
+          ],
+          "responses": {
+            "resp_0c924d677d359c4a016b13970d04f087d2b0d44c310851193d": {
+              "time": "2026-12-05T04:46:11.415Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 18844,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 279,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 19123
+              }
+            },
+            "resp_0c924d677d359c4a016b1397169cc887d29a9e5e6b17e22bc1": {
+              "time": "2026-12-05T04:46:15.465Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 23145,
+                "cached_input_tokens": 19072,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23146
+              }
+            },
+            "resp_0c924d677d359c4a016b13971797bc87d2af4ae574e83253af": {
+              "time": "2026-12-05T04:46:18.179Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 23192,
+                "cached_input_tokens": 22912,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 86,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23278
+              }
+            },
+            "resp_0c924d677d359c4a016b13971b9aac87d29e18dc683fc951d3": {
+              "time": "2026-12-05T04:46:27.765Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 23443,
+                "cached_input_tokens": 23168,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 365,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23808
+              }
+            },
+            "resp_0c924d677d359c4a016b139725951487d2a2bd3497edafc61c": {
+              "time": "2026-12-05T04:46:32.870Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 25320,
+                "cached_input_tokens": 23680,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 119,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 25439
+              }
+            },
+            "resp_0c924d677d359c4a016b13972b210487d2b855763a4add92a0": {
+              "time": "2026-12-05T04:46:43.912Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 25560,
+                "cached_input_tokens": 25216,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 397,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 25957
+              }
+            },
+            "resp_0c924d677d359c4a016b139737654087d2ba17af10b4ef6c17": {
+              "time": "2026-12-05T04:46:54.634Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 26454,
+                "cached_input_tokens": 25472,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 323,
+                "reasoning_output_tokens": 26,
+                "total_tokens": 26777
+              }
+            },
+            "resp_0c924d677d359c4a016b139741636087d2a0b63addf22b5fe4": {
+              "time": "2026-12-05T04:47:05.177Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 27530,
+                "cached_input_tokens": 26752,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 347,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 27877
+              }
+            },
+            "resp_0c924d677d359c4a016b13974bf12c87d28759a5b6d2e3757c": {
+              "time": "2026-12-05T04:47:11.264Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 27955,
+                "cached_input_tokens": 27776,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 118,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 28073
+              }
+            },
+            "resp_0c924d677d359c4a016b139752514087d28db4758cfd4eb482": {
+              "time": "2026-12-05T04:47:27.854Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 29344,
+                "cached_input_tokens": 28032,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 631,
+                "reasoning_output_tokens": 107,
+                "total_tokens": 29975
+              }
+            },
+            "resp_0c924d677d359c4a016b139761c53887d2adbd407181db09ee": {
+              "time": "2026-12-05T04:47:39.124Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 30070,
+                "cached_input_tokens": 29312,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 413,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 30483
+              }
+            },
+            "resp_0c924d677d359c4a016b13976cbea887d2b674a3c5967aed33": {
+              "time": "2026-12-05T04:47:49.847Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 30622,
+                "cached_input_tokens": 29824,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 415,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 31037
+              }
+            },
+            "resp_0c924d677d359c4a016b139778465887d2823fd431e8df2e7a": {
+              "time": "2026-12-05T04:48:00.718Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 31184,
+                "cached_input_tokens": 30592,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 375,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 31559
+              }
+            },
+            "resp_0c924d677d359c4a016b139782202c87d2ad789c767d202d11": {
+              "time": "2026-12-05T04:48:09.655Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 31722,
+                "cached_input_tokens": 31104,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 328,
+                "reasoning_output_tokens": 160,
+                "total_tokens": 32050
+              }
+            },
+            "resp_0c924d677d359c4a016b13978b3d5487d281348a94a7220de6": {
+              "time": "2026-12-05T04:48:22.730Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 32483,
+                "cached_input_tokens": 31616,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 532,
+                "reasoning_output_tokens": 176,
+                "total_tokens": 33015
+              }
+            },
+            "resp_0c924d677d359c4a016b13979a6ea887d2aeb3de5314f2ca71": {
+              "time": "2026-12-05T04:48:37.430Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 33275,
+                "cached_input_tokens": 32896,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 505,
+                "reasoning_output_tokens": 88,
+                "total_tokens": 33780
+              }
+            },
+            "resp_0c924d677d359c4a016b1397a71d3887d2997aac9c1def1ac7": {
+              "time": "2026-12-05T04:48:47.937Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 34020,
+                "cached_input_tokens": 33664,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 400,
+                "reasoning_output_tokens": 88,
+                "total_tokens": 34420
+              }
+            },
+            "resp_0c924d677d359c4a016b1397b1b2b487d2ae6e01e3f2aba1af": {
+              "time": "2026-12-05T04:48:57.167Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 35302,
+                "cached_input_tokens": 33920,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 331,
+                "reasoning_output_tokens": 56,
+                "total_tokens": 35633
+              }
+            },
+            "resp_0c924d677d359c4a016b1397ba8d7c87d2b22766d616046d10": {
+              "time": "2026-12-05T04:49:04.201Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 38908,
+                "cached_input_tokens": 35200,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 243,
+                "reasoning_output_tokens": 63,
+                "total_tokens": 39151
+              }
+            },
+            "resp_0c924d677d359c4a016b1397c2079c87d2ab6e1501f2bed6b0": {
+              "time": "2026-12-05T04:49:15.396Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 40223,
+                "cached_input_tokens": 39040,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 423,
+                "reasoning_output_tokens": 155,
+                "total_tokens": 40646
+              }
+            },
+            "resp_0c924d677d359c4a016b1397cd07d887d28d705af92b245d0f": {
+              "time": "2026-12-05T04:49:22.972Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 41044,
+                "cached_input_tokens": 40576,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 255,
+                "reasoning_output_tokens": 158,
+                "total_tokens": 41299
+              }
+            },
+            "resp_0c924d677d359c4a016b1397d3d74c87d2b0c0d3038074a939": {
+              "time": "2026-12-05T04:49:41.521Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 41495,
+                "cached_input_tokens": 40832,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 838,
+                "reasoning_output_tokens": 292,
+                "total_tokens": 42333
+              }
+            },
+            "resp_0c924d677d359c4a016b1397e94d8c87d2861d6b7ef21b146d": {
+              "time": "2026-12-05T04:49:55.375Z",
+              "turn_id": "01a24486-0412-7e83-814d-78b067942e1d",
+              "usage": {
+                "input_tokens": 42529,
+                "cached_input_tokens": 41344,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 428,
+                "reasoning_output_tokens": 200,
+                "total_tokens": 42957
+              }
+            }
+          }
+        }
+      ]
+    },
+    "worker-2": {
+      "pane": "%9",
+      "pid": 21020,
+      "head": "b5cb802b9454234142e55a6f62e3e6d9dc917bf8",
+      "committed_files": [
+        "pricing.py"
+      ],
+      "dirty_files": [],
+      "task": {
+        "id": "2",
+        "status": "completed",
+        "owner": "worker-2",
+        "version": 3
+      },
+      "worker": {
+        "state": "working",
+        "updated_at": "2026-12-05T04:46:58.2181992Z"
+      },
+      "acceptance": {
+        "file_exists": true,
+        "sha256": "1932707ae72572b45e338fc92ea276002c709516c7a888539b43c38b4c14f163",
+        "observed": [
+          0,
+          65,
+          0,
+          18,
+          5
+        ],
+        "expected": [
+          0,
+          65,
+          0,
+          18,
+          5
+        ],
+        "cases_passed": 5
+      },
+      "native": [
+        {
+          "thread_id": "01a24485-fd2a-7763-9f68-d1ae7bcc5fa1",
+          "cli_version": "0.174.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7": {
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          },
+          "events": [
+            {
+              "time": "2026-12-05T04:46:03.205Z",
+              "event": "task_started",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7"
+            },
+            {
+              "time": "2026-12-05T04:49:56.610Z",
+              "event": "turn_aborted",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7"
+            }
+          ],
+          "responses": {
+            "resp_067ac0f3e3da6f6d016b13970cc2c887d2ad2bd7e158103fa0": {
+              "time": "2026-12-05T04:46:12.458Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 18844,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 341,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 19185
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397161f9887d29c6aae22eb958b58": {
+              "time": "2026-12-05T04:46:15.460Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 19283,
+                "cached_input_tokens": 19072,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 18,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 19301
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139717814487d2af0b5c05e74a72ed": {
+              "time": "2026-12-05T04:46:19.931Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 23682,
+                "cached_input_tokens": 19072,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 166,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 23848
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b13971e346487d289b25ecea7bba2be": {
+              "time": "2026-12-05T04:46:27.390Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 25494,
+                "cached_input_tokens": 23424,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 205,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 25699
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139725ee2c87d28e03e923f8df7460": {
+              "time": "2026-12-05T04:46:36.890Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 25923,
+                "cached_input_tokens": 25472,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 285,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 26208
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139730821887d2b777d055b0966496": {
+              "time": "2026-12-05T04:46:56.093Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 26747,
+                "cached_input_tokens": 25728,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 733,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 27480
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139742a62c87d2b61880e5b7074ff1": {
+              "time": "2026-12-05T04:47:10.614Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 27668,
+                "cached_input_tokens": 26496,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 542,
+                "reasoning_output_tokens": 71,
+                "total_tokens": 28210
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139751559887d29b2abf3a6f62211d": {
+              "time": "2026-12-05T04:47:28.357Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 29547,
+                "cached_input_tokens": 27520,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 699,
+                "reasoning_output_tokens": 121,
+                "total_tokens": 30246
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139762109487d2abf301deeeba77c2": {
+              "time": "2026-12-05T04:47:46.999Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 30441,
+                "cached_input_tokens": 29312,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 791,
+                "reasoning_output_tokens": 293,
+                "total_tokens": 31232
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b139775846887d2a6048f1974a97a02": {
+              "time": "2026-12-05T04:48:02.142Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 31346,
+                "cached_input_tokens": 31104,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 584,
+                "reasoning_output_tokens": 67,
+                "total_tokens": 31930
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397857a2487d2ad71ff83168711d7": {
+              "time": "2026-12-05T04:48:27.825Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 31989,
+                "cached_input_tokens": 31872,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 1069,
+                "reasoning_output_tokens": 422,
+                "total_tokens": 33058
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397a0206887d2b1f0693e51d65054": {
+              "time": "2026-12-05T04:48:46.797Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 33137,
+                "cached_input_tokens": 31872,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 688,
+                "reasoning_output_tokens": 144,
+                "total_tokens": 33825
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397b8a7a887d285c09fac99bf8314": {
+              "time": "2026-12-05T04:49:07.794Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 34706,
+                "cached_input_tokens": 32896,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 508,
+                "reasoning_output_tokens": 152,
+                "total_tokens": 35214
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397c685d087d2a0db41babae64ede": {
+              "time": "2026-12-05T04:49:26.056Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 35492,
+                "cached_input_tokens": 35200,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 722,
+                "reasoning_output_tokens": 307,
+                "total_tokens": 36214
+              }
+            },
+            "resp_067ac0f3e3da6f6d016b1397d897f487d2b066f282679f21b1": {
+              "time": "2026-12-05T04:49:38.681Z",
+              "turn_id": "01a24486-01ef-79e0-ad4a-4a46c9fdd3d7",
+              "usage": {
+                "input_tokens": 36938,
+                "cached_input_tokens": 35456,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 455,
+                "reasoning_output_tokens": 124,
+                "total_tokens": 37393
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

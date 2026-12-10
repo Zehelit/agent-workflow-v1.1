@@ -1,0 +1,28 @@
+{
+  "assertions": {
+    "ordinary_work_needs_no_t3_mcp": true,
+    "same_provider_native_and_wait": true,
+    "cross_provider_managed": true,
+    "explicit_options_managed": true,
+    "separate_checkout_managed": true,
+    "background_managed": true,
+    "host_with_no_native_tools_uses_managed": true,
+    "routing_refusal_over_auto_fallback": true,
+    "no_polling_running_delegate": true,
+    "top_level_user_path": true,
+    "linked_existing_thread_handoff": true,
+    "appended_to_first_prompt": true,
+    "omitted_after_delivery": true,
+    "omitted_without_mcp": true,
+    "acp_deferred_tool_discovery": true,
+    "acp_same_state_does_not_repeat": true,
+    "slash_command_keeps_prefix": true
+  },
+  "section_bytes": [
+    1508,
+    1752,
+    867
+  ],
+  "injected_prompt_bytes": 4258,
+  "provider_inference": false
+}

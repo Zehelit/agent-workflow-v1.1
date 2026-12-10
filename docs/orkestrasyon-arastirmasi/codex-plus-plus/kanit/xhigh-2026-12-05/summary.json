@@ -1,0 +1,86 @@
+{
+  "normal": {
+    "elapsed_seconds": 160.875,
+    "overlap_seconds": 0,
+    "git_https_processes": 6,
+    "codex_processes": 4,
+    "jobs": {
+      "validation": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 67.113
+      },
+      "pricing": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 73.996
+      }
+    }
+  },
+  "no-plugins": {
+    "elapsed_seconds": 13.703,
+    "overlap_seconds": 0,
+    "git_https_processes": 0,
+    "codex_processes": 2,
+    "jobs": {
+      "validation": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 0.577
+      },
+      "pricing": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 0.678
+      }
+    }
+  },
+  "two": {
+    "elapsed_seconds": 5.265,
+    "overlap_seconds": 1.737,
+    "git_https_processes": 0,
+    "codex_processes": 2,
+    "jobs": {
+      "validation": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 0.432
+      },
+      "pricing": {
+        "native_settings": [
+          {
+            "model": "gpt-6.2-sol",
+            "effort": "xhigh"
+          }
+        ],
+        "accepted": true,
+        "post_native_seconds": 0.653
+      }
+    }
+  }
+}

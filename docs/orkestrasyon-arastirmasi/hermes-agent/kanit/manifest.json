@@ -1,0 +1,34 @@
+{
+  "local_date": "2026-12-03",
+  "candidate": "Hermes Agent",
+  "source": "https://github.com/NousResearch/hermes-agent",
+  "revision": "d29f66638e99036b51c6f0fd566b9e443ce0201f",
+  "stable": "v0.23.6",
+  "stable_revision": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+  "observed_main": "1b3d9a729a3cc4eff6efa50ce3f882edb69d2a85",
+  "os": "Windows x64",
+  "python": "3.14.8",
+  "dependency_command": "uv sync --locked --python 3.14 --group dev --group test",
+  "provider": "loopback Chat Completions fake; no external service",
+  "fixture_gateways_released": 4,
+  "model_labels": [
+    "fixture-parent",
+    "fixture-routed-child"
+  ],
+  "reproduction": [
+    "python loopback_probe.py <checkout> <fixture-output>",
+    "python background_probe.py <checkout> <fixture-output> all|separate|paired",
+    "python windows-pwd-control.py <checkout> <fixture-output>",
+    "python -m pytest -p pytest_asyncio.plugin -q --tb=short -rA --junitxml <evidence> <test-files-from-targeted-results>"
+  ],
+  "sha256": {
+    "background-results.json": "80a96ee3f665c1fb8cbe16fcd1ff1bedac9b9d62ea41cd9b0c15f3139d7e2db1",
+    "background_probe.py": "a77baeaf75b5f48a36b36306d5589adbe360234841c38a0286c6a275fae7753d",
+    "cache-audit-tests.json": "b6926ce1a26c4dbcb29e130a563dd4c1a94a1867778ef455823e7efe627986f2",
+    "loopback-results.json": "569c82973d7f49015ebcdf12df8181c3a39ed2fca283d67179c346fdc84c7e21",
+    "loopback_probe.py": "c2cf74aadf7c4e31d131791a48229a3112cdee2b21588fff4a58f29b632a7afb",
+    "targeted-results.json": "62b2eb31920818ad21abbdb0f073a7da4fba0951fef11e240b0a31909ebfb599",
+    "windows-cwd-control.json": "d57ac1197a27f59fff96c248d9d0aec5930ed55262af3647868822127dec74f2",
+    "windows-pwd-control.py": "3bca2b7be4957381b854ac3feedca843b003ccc68c7d6293d138c8fd540eebc1"
+  }
+}

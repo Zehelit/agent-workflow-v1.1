@@ -1,0 +1,88 @@
+[
+  {
+    "command": "QueueDispatch",
+    "exit": 0,
+    "reply": {
+      "event": "DispatchQueued",
+      "metadata": {
+        "team_name": "fixture"
+      },
+      "request_id": "fixture-request-v1",
+      "target": "worker-1"
+    }
+  },
+  {
+    "command": "CaptureSnapshot",
+    "exit": 0,
+    "reply": {
+      "dispatch_records": [
+        {
+          "created_at": "2026-12-02T23:02:54.000Z",
+          "delivered_at": null,
+          "failed_at": null,
+          "metadata": {
+            "team_name": "fixture"
+          },
+          "notified_at": null,
+          "reason": null,
+          "request_id": "fixture-request-v1",
+          "status": "pending",
+          "target": "worker-1"
+        }
+      ],
+      "event": "SnapshotCaptured"
+    }
+  },
+  {
+    "command": "RequestReplay",
+    "exit": 0,
+    "reply": {
+      "cursor": null,
+      "event": "ReplayRequested"
+    }
+  },
+  {
+    "command": "QueueDispatch",
+    "exit": 1,
+    "reply": "omx-runtime: dispatch error: duplicate dispatch request id: fixture-request-v1"
+  },
+  {
+    "command": "MarkNotified",
+    "exit": 0,
+    "reply": {
+      "channel": "fixture",
+      "event": "DispatchNotified",
+      "request_id": "fixture-request-v1"
+    }
+  },
+  {
+    "command": "MarkDelivered",
+    "exit": 0,
+    "reply": {
+      "event": "DispatchDelivered",
+      "request_id": "fixture-request-v1"
+    }
+  },
+  {
+    "command": "CaptureSnapshot",
+    "exit": 0,
+    "reply": {
+      "dispatch_records": [
+        {
+          "created_at": "2026-12-02T23:02:54.217Z",
+          "delivered_at": "2026-12-02T23:02:54.217Z",
+          "failed_at": null,
+          "metadata": {
+            "team_name": "fixture"
+          },
+          "notified_at": "2026-12-02T23:02:54.217Z",
+          "reason": "fixture",
+          "request_id": "fixture-request-v1",
+          "status": "delivered",
+          "target": "worker-1"
+        }
+      ],
+      "event": "SnapshotCaptured"
+    }
+  }
+]

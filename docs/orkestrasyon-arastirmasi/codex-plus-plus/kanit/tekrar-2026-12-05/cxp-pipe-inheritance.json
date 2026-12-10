@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "redirect",
+    "status": "completed",
+    "answer": "2",
+    "cli_to_task_seconds": 0.074,
+    "cli_to_holder_seconds": 4.277
+  },
+  {
+    "mode": "inherit",
+    "status": "completed",
+    "answer": "2",
+    "cli_to_task_seconds": 4.347,
+    "cli_to_holder_seconds": 4.256
+  }
+]

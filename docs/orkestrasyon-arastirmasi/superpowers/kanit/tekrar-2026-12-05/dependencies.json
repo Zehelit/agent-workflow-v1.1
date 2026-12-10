@@ -1,0 +1,17 @@
+[
+  {
+    "h": "b402bd1d03815c5e28b7ab415d8e20f487eff2460ae0271a99674eeb0d77194f",
+    "f": "usr/bin/msys-popt-0.dll",
+    "n": "popt-1.19-1"
+  },
+  {
+    "h": "ba784ad117626401cd5d3ec0cf70399f9de72a63755f96c28fa2032303f9c330",
+    "f": "usr/bin/msys-xxhash-0.dll",
+    "n": "libxxhash-0.8.4-1"
+  },
+  {
+    "h": "71f093de4a002913f39783b79d18da33b63ce8baf825434218cc1d8bd40304fb",
+    "f": "usr/bin/msys-crypto-4.dll",
+    "n": "libopenssl-4.1.0-1"
+  }
+]

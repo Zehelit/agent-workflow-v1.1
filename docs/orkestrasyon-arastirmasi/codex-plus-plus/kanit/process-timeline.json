@@ -1,0 +1,50 @@
+[
+  {
+    "configured_limit": 1,
+    "first_two_overlap_seconds": 0,
+    "process_timeline": [
+      {
+        "label": "1-A",
+        "pid": 34220,
+        "start_utc": "2026-12-02T23:10:32.1282781Z",
+        "finish_utc": "2026-12-02T23:10:32.3215970Z"
+      },
+      {
+        "label": "1-B",
+        "pid": 9876,
+        "start_utc": "2026-12-02T23:10:32.4993865Z",
+        "finish_utc": "2026-12-02T23:10:32.5617259Z"
+      },
+      {
+        "label": "1-C",
+        "pid": 33864,
+        "start_utc": "2026-12-02T23:10:32.8378199Z",
+        "finish_utc": "2026-12-02T23:10:32.8946380Z"
+      }
+    ]
+  },
+  {
+    "configured_limit": 2,
+    "first_two_overlap_seconds": 0.173,
+    "process_timeline": [
+      {
+        "label": "2-A",
+        "pid": 1836,
+        "start_utc": "2026-12-02T23:10:33.3016196Z",
+        "finish_utc": "2026-12-02T23:10:33.4789303Z"
+      },
+      {
+        "label": "2-B",
+        "pid": 18884,
+        "start_utc": "2026-12-02T23:10:33.3062660Z",
+        "finish_utc": "2026-12-02T23:10:33.6438714Z"
+      },
+      {
+        "label": "2-C",
+        "pid": 22416,
+        "start_utc": "2026-12-02T23:10:33.6898458Z",
+        "finish_utc": "2026-12-02T23:10:33.9010133Z"
+      }
+    ]
+  }
+]

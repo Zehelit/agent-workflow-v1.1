@@ -1,0 +1,54 @@
+{
+  "worker-1": {
+    "verified_head": "b6d96f9b5377d3cd43ab5191bfc7893f889a6f92",
+    "status": "completed",
+    "native_worker": "01a24497-f2d0-7991-9924-eedb44180e51",
+    "native_terminal_events": [
+      "task_started",
+      "task_complete"
+    ],
+    "worker_responses": 15,
+    "approval_contexts": [
+      {
+        "model": "codex-auto-review",
+        "effort": "low"
+      }
+    ],
+    "worker_receipt": [
+      {
+        "line": 83,
+        "event": "permission_requested_for_fixture_finish"
+      },
+      {
+        "line": 86,
+        "event": "native_worker_reported_verified_head"
+      }
+    ]
+  },
+  "worker-2": {
+    "verified_head": "f1960b7f9fc98c26cbb59d785b3bda24f07e2dde",
+    "status": "completed",
+    "native_worker": "01a24497-f2d0-79e2-b99f-39160e7a9e77",
+    "native_terminal_events": [
+      "task_started",
+      "task_complete"
+    ],
+    "worker_responses": 13,
+    "approval_contexts": [
+      {
+        "model": "codex-auto-review",
+        "effort": "low"
+      }
+    ],
+    "worker_receipt": [
+      {
+        "line": 69,
+        "event": "permission_requested_for_fixture_finish"
+      },
+      {
+        "line": 72,
+        "event": "native_worker_reported_verified_head"
+      }
+    ]
+  }
+}

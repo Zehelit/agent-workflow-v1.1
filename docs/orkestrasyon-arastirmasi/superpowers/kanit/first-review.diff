@@ -1,0 +1,30 @@
+# Review package: 1adf65a2d94e5d51384dcbd15e6cbcb021f8fff0..077c7030c401ed4da118dd65b376740e50a38fad
+
+## Commits
+077c703 Task one documentation
+f5f450a Task one initial candidate
+
+## Files changed
+ README.txt | 1 +
+ parser.py  | 5 +++++
+ 2 files changed, 6 insertions(+)
+
+## Diff
+diff --git a/README.txt b/README.txt
+new file mode 100644
+index 0000000..110ea8b
+--- /dev/null
++++ b/README.txt
+@@ -0,0 +1 @@
++Fixture parser
+diff --git a/parser.py b/parser.py
+new file mode 100644
+index 0000000..2de3892
+--- /dev/null
++++ b/parser.py
+@@ -0,0 +1,5 @@
++def normalize(value):
++    return value + 1
++
++def public_debug():
++    return 99

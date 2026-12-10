@@ -1,0 +1,7 @@
+{
+  "full_bytes": 43156,
+  "compact_bytes": 2776,
+  "full_sha256": "48fafde86f9d8a3bb101975e52f070cc14beb8407ce90ce71495b5001995222e",
+  "marker_is_in_spill": true,
+  "marker_is_in_compact": false
+}

@@ -1,0 +1,16 @@
+[omx:team] worker startup resolution: requested_role=executor requested_default_model=gpt-6.2-sol requested_default_reasoning=medium actual_model=gpt-6.2-sol thinking_level=xhigh model_source=env reasoning_source=explicit inherited_parent_model=no
+[omx:team] worker startup resolution: requested_role=executor requested_default_model=gpt-6.2-sol requested_default_reasoning=medium actual_model=gpt-6.2-sol thinking_level=xhigh model_source=env reasoning_source=explicit inherited_parent_model=no
+cwd: C:\Users\Doruk\AppData\Local\Temp\or-ret-9458cc\sol62-omx\xhigh\repo
+decomposition_source: legacy_text
+fallback_reason: dag_handoff_not_approved_for_invocation
+Team started: fixture-with-two-work-94297977
+tmux target: orch-retest-sol62-omx-xhigh:0
+workers: 2
+agent_type: executor
+workspace_mode: worktree
+available_agent_types: analyst, api-reviewer, architect, build-fixer, code-reviewer, code-simplifier, critic, debugger, dependency-expert, designer, executor, explore, explore-harness, git-master, information-architect, performance-reviewer, planner, product-analyst, product-manager, qa-tester, quality-reviewer, quality-strategist, researcher, security-reviewer, style-reviewer, team-executor, team-orchestrator, test-engineer, ux-researcher, verifier, vision, writer
+staffing_plan: test-engineer x1 (primary delivery lane, medium reasoning); test-engineer x1 (verification + regression lane, medium reasoning)
+tasks: total=2 pending=2 blocked=0 in_progress=0 completed=0 failed=0
+monitor_perf_ms: total=960.81 list=14.38 workers=122.12 mailbox=13.56
+leader_check: omx team status fixture-with-two-work-94297977
+leader_loop_hint: while ON, keep checking state (example: sleep 30 && omx team status fixture-with-two-work-94297977)

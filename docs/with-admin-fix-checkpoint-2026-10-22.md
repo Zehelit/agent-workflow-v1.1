@@ -1,0 +1,33 @@
+# Yönetici düzeltme koşumu — ara kayıt
+
+**Tarih:** 22 Ekim 2026. **Durum:** Entegre limit izleyici `SAVE_AND_STOP` / `early_reserve` kararı verdiğinde çalışma durduruldu. Bu belge tamamlanma veya kabul raporu değildir. Goal aktiftir; pilot, fayda testi, commit ve push yapılmadı.
+
+## Doğrulanan bulgular
+
+- Geçerli `authority` ölçümünde PowerShell 7.6.7, Codex motoru ve ChatGPT masaüstü sürecinin kendi belirteçleri yüksek/yükseltilmişti. HKLM `SOFTWARE` altında benzersiz deneme anahtarı yazılıp okundu ve silindi. Program Files denemesi komut başlamadan `blocked by policy` ile reddedildi; Windows ACL sonucu çıkarılamaz.
+- `W-A03`: `preflight.py` isteğe bağlı PATH araçlarını zorunlu kabul sonucuna katıyordu. `python3` takma adı bozuk olsa bile açıkça seçilen Python çalışıyorsa genel raporun `FAIL` olması yanlıştı. Kontrollerin `required`/`diagnostic` etkisi ayrıldı; hedefli bozuk takma ad testi geçti. Tam takım yeniden doğrulanmalı.
+- `W-A08`: Build yalnız skill kaynaklarını paketliyordu; kurulu referanslar üç depo aracına işaret ediyordu. `render-active-run.py`, `extract-usage.py` ve şeması kurulu paketin `tools/` altına alınacak şekilde build değiştirildi; `candidate.py` manifest envanteri buna uyarlandı. `check-producer.py` kaynak checkout'una bağlı geliştirme kapısı olarak belgelendi. Paketlenmiş araçların bağımsız yollara bağlandığını sınayan hedefli test geçti. Tam build, kurulum ve proje dışı kullanım henüz kabul edilmedi.
+- `W-A01`: Kontrollü Windows denemesinde açık okuyucu varken `os.replace` WinError 5 verdi. Okuyucu `FILE_SHARE_DELETE` ile açıldığında da `os.replace` başarısız oldu; Microsoft `ReplaceFileW` aynı durumda başarılıydı. Normal Python okuyucusu açıkken `ReplaceFileW` da başarısız oldu. Denenen ilk okuyucu değişikliği testi geçmeyince geri alındı. Gerçek geçmiş olayın okuyucu kimliği belirlenmedi; watcher kodunda bu madde için henüz kalıcı düzeltme yok.
+
+## Test ve çalışma sınırı
+
+- Hedefli readiness bozuk alias testi: geçti. Hedefli paketli araç testi: geçti.
+- Kaynak takımının 247 testi, araç takımının 105 testi tam geçmedi: sırasıyla 17 ve 6 başarısızlık görüldü; ortak ilk hata `manifest dependency inventory mismatch`. Envanter düzeltmesi test süreçleri çalışırken yapıldığı için bu sonuçlar son dosya durumunun kabulü sayılamaz. Sonraki koşumda önce tek paket kurulum testi, sonra tam takımlar yeniden çalıştırılmalı.
+- Entegre watcher `with-admin-fix-20261022` koşumunda `early_reserve` ile durdu. `watcher stop` sonucunda sahip olunan işçi `absent` idi; PID 36784 süreç sorgusunda bulunmadı. Bu nedenle yeni test veya düzeltme başlatılmadı.
+- Codex'te kurulu skill henüz güncellenmedi. Normal kullanıcı, watcher hata yolları ve native tarayıcı kabulü henüz yapılmadı. `W-A05` politika sınırı çözülmüş gibi gösterilemez; `W-A09` uygulamaya özgü eşzamanlı okuma testi v1.0 çekirdeğine mal edilemez.
+# 22 Ekim ikinci devam checkpoint'i: erken durdurma
+
+Watcher `with-admin-fix-r4-20261022` koşumunda beş saatlik pencerede %78 kullanım / %22 kalan ve hız tahmini nedeniyle `SAVE_AND_STOP` (`early_reserve`) bildirdi. PID 36456 için durum `absent`; yeni build, kurulum veya test başlatılmadı. Goal tamamlanmadı.
+
+- İlk kaynak ve kurulu paket düzeltmeleri önceki sonuç belgesinde kayıtlıdır. Kurulu manifest/dış güven pini hâlen `59a2cc26acf41e06ff4e5b59484cf5013778926f267bed260b09fce4ff48aef1`; bu **W-A10 sonrası kaynakla eşleşmez**.
+- Yeni bulunan W-A10: 13 Ekim tarihli çekirdek `state.json` WinError 5 olayı ilk dokuz maddelik raporda yoktu; ön rapora ek kayıt kondu. Çekirdek `write_json` Windows'ta `ReplaceFileW` ile, `read_json` ve `digest` silme paylaşımıyla açılarak güncellendi. Aday girişinin değişken state/control/running/ownership okumaları çekirdeğin aynı paylaşım uyumlu okumasına bağlandı. Kaynak `workflow.py` SHA-256: `9a5aaf0e8505f03774fea94883abd1a073e63be8b664f0b946dd49a3c2afed72`.
+- Yeni gerçek Windows eşzamanlı okuma testleri 2/2 geçti. Aday giriş testleri 15/15, yeni çekirdek pinine karşı watcher engine 33/33 ve depo araçları 106/106 geçti. Tam çekirdek keşfi 217 test çalıştırdı ve iki test düzeneği hatası gösterdi: değişken watcher sağlık dosyasını filtrelemeden önce hashleyen yardımcı işlev ve eski sabit workflow pini. İlk yardımcı işlev, `watcher/` dosyasını okumadan önce dışlayacak şekilde düzeltildi; sabit pin güncel kaynak hash'iyle yeniden doğrulandı. Bu iki düzeltmenin hedefli takımları geçti. **Son değişikliklerden sonra tam çekirdek takımı yeniden çalıştırılmadı.**
+- Tarayıcı eklentisi bu açık Codex sürecinde dosya yüklemesini hâlâ boş `INVISIBLE_MCP_UPLOAD_DIRS` nedeniyle reddetti. Kullanıcı ortamındaki izin kökü, silinecek proje yerine kalıcı `C:\Users\Doruk\Desktop` olarak kaydedildi; Codex yeniden başlatılmadan canlı kabul yapılamaz.
+- Sonraki güvenli sıra: kullanım kararı yeniden `CONTINUE` olduktan sonra kurulu manifesti doğrula ve yeni watcher koşumu başlat; tam çekirdek ile araç testlerini tamamla; yeni kaynak paketi üret ve eski işçi olmadığını doğrulayarak Codex kurulumunu ve dış makbuzu güncelle; yönetici ve orta yetki kabulünü tekrarla; Codex yeniden açıldıysa `@invisible-playwright-mcp` ile gerçek dosya yüklemesini sınayıp raporu güncelle. Pilot/fayda testi ve commit/push başlatma.
+# 22 Ekim limit sıfırlanması sonrası checkpoint
+
+Goal yeniden `active` iken kurulu dış pin `59a2cc26acf41e06ff4e5b59484cf5013778926f267bed260b09fce4ff48aef1` doğrulandı. Bu paket, W-A10 çekirdek kaynak düzeltmesini **hâlâ içermiyor**. `with-admin-fix-r5-20261022` watcher koşumu PID 10564 ile başladı; haftalık kullanım %79'a ulaşıp hızlı tüketim kararıyla %21 kalan değerde `SAVE_AND_STOP` (`early_reserve`) verdi. Durum `identityState: absent`; yeni paket build/kurulum başlatılmadı.
+
+Son kaynakla tam çekirdek keşfi **250 test** çalıştırdı; tek başarısızlık `test_source_and_installed_use_separate_full_run_namespaces` içinde `workflow snapshot` öncesinde gerçek watcher işçisinin `worker identity unverifiable` olarak kaybolmasıydı. Aynı test önceki hedefli koşumda geçmişti. Bu aralıklı davranış, test düzeneğinin gerçek hesabın/işçinin yaşam döngüsüne bağlı olabileceğini gösterir; hata nedeni kanıtlanmadan test atlanmayacak veya ürünün güvenlik kontrolü gevşetilmeyecek. Depo araçları **106/106** geçti. Sonraki aşamada testin geçici watcher sağlık/çıkış kayıtları korunup işçi kaybının gerçek nedeni saptanmalı; ardından tam takım yeniden çalıştırılmalı.
+
+Tarayıcı eklentisi bu Codex sürecinde hâlâ eski boş yükleme ortamını görüyor. Kullanıcı ortamı `C:\Users\Doruk\Desktop` olarak kayıtlı; gerçek dosya yükleme kabulü Codex tamamen yeniden açıldıktan sonra yapılacak. Önceki checkpoint'teki pilot/fayda testi ve commit/push yasağı geçerlidir.

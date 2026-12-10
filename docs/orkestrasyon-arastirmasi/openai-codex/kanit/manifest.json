@@ -1,0 +1,27 @@
+{
+  "plan_snapshot": "258e04a50ad3a60f37d3c300fc12dc1a87256842",
+  "main_observed": "40f961b069b0a64df138a55ab393fc4803b76778",
+  "stable_source": "fcff6f6317b59220fa4a928b10c8f75cc706960d",
+  "stable_binary": "codex-app-server 0.173.0",
+  "desktop_package": "26.1123.12889.0",
+  "desktop_binary": "codex-cli 0.173.0-alpha.4.1",
+  "path_cli": "codex-cli 0.163.0",
+  "environment": "Windows NT 10.0.26300.0 x64",
+  "response_backend": "127.0.0.1 deterministic SSE; zero real providers",
+  "catalog_from_plan_snapshot": true,
+  "stable_asset_sha256": "f26fc9bde9be95f1019dd3eaf5207c84343d2fb2766688682ff414c4218dbbe0",
+  "selected_cases": 14,
+  "source_compile_tests": "not_run",
+  "commands": [
+    "python -X utf8 -B native_fixture.py --binary <binary> --work <isolated work> --catalog <snapshot models.json> --scenario <case>",
+    "Get-AppxPackage -Name OpenAI.Codex",
+    "gh api repos/openai/codex/releases/latest",
+    "git diff --stat HEAD origin/main -- codex-rs/core/src/tools/handlers/multi_agents_v2 codex-rs/core/src/agent/control codex-rs/app-server-protocol/src/protocol/v2/thread_usage.rs"
+  ],
+  "archive_observations": "archived parent readback token records equal originals in both team runs",
+  "sha256": {
+    "native-observations.json": "b824bb6a874421a45fc25337ff4f6bccd4cd436f70bec641fa90810f8c703743",
+    "native_fixture.py": "2a1078975b8e9db799d6a157ac6097595306c47777e7bb393a814b33390b4ea0",
+    "request-vs-turn-audit.json": "3b3e5576c476cc9dfe0d9102bc107217e6bd85609a2a968e9ff6f4c10991f6b2"
+  }
+}

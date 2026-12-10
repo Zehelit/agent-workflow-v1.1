@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "team_name": "e00-independent-fixtu-087eb3fe",
+  "events": [
+    {
+      "phase": "split_returned",
+      "at": "2026-12-03T07:55:00.486Z",
+      "elapsed_ms": 6530.15,
+      "worker": "worker-1",
+      "pane_id": "%5"
+    },
+    {
+      "phase": "split_returned",
+      "at": "2026-12-03T07:55:00.486Z",
+      "elapsed_ms": 6530.184,
+      "worker": "worker-2",
+      "pane_id": "%9"
+    },
+    {
+      "phase": "identity_written",
+      "at": "2026-12-03T07:55:00.657Z",
+      "elapsed_ms": 6701.402,
+      "worker": "worker-1",
+      "pane_id": "%5"
+    },
+    {
+      "phase": "identity_written",
+      "at": "2026-12-03T07:55:00.747Z",
+      "elapsed_ms": 6790.905,
+      "worker": "worker-2",
+      "pane_id": "%9"
+    },
+    {
+      "phase": "dispatch_queued",
+      "at": "2026-12-03T07:55:02.465Z",
+      "elapsed_ms": 8509.056,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true,
+      "reason": "tmux_send_keys_sent",
+      "transport": "tmux_send_keys",
+      "request_id": "85743adc-12db-4773-bf72-ef35a06a57d6"
+    },
+    {
+      "phase": "direct_fallback",
+      "at": "2026-12-03T07:55:02.465Z",
+      "elapsed_ms": 8509.072,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true,
+      "reason": "startup_direct_trigger_sent:ready_prompt",
+      "transport": "tmux_send_keys",
+      "request_id": "85743adc-12db-4773-bf72-ef35a06a57d6"
+    },
+    {
+      "phase": "startup_evidence",
+      "at": "2026-12-03T07:55:02.466Z",
+      "elapsed_ms": 8510.281,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": false,
+      "reason": "none",
+      "transport": "tmux_send_keys",
+      "request_id": "85743adc-12db-4773-bf72-ef35a06a57d6"
+    },
+    {
+      "phase": "ready_wait_start",
+      "at": "2026-12-03T07:55:02.551Z",
+      "elapsed_ms": 8595.309,
+      "worker": "worker-1",
+      "pane_id": "%5"
+    },
+    {
+      "phase": "dispatch_queued",
+      "at": "2026-12-03T07:55:02.698Z",
+      "elapsed_ms": 8742.003,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true,
+      "reason": "tmux_send_keys_sent",
+      "transport": "tmux_send_keys",
+      "request_id": "7ceb3630-b54b-4bce-90b1-f66e7b920fce"
+    },
+    {
+      "phase": "direct_fallback",
+      "at": "2026-12-03T07:55:02.698Z",
+      "elapsed_ms": 8742.049,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true,
+      "reason": "startup_direct_trigger_sent:ready_prompt",
+      "transport": "tmux_send_keys",
+      "request_id": "7ceb3630-b54b-4bce-90b1-f66e7b920fce"
+    },
+    {
+      "phase": "startup_evidence",
+      "at": "2026-12-03T07:55:02.698Z",
+      "elapsed_ms": 8742.495,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": false,
+      "reason": "none",
+      "transport": "tmux_send_keys",
+      "request_id": "7ceb3630-b54b-4bce-90b1-f66e7b920fce"
+    },
+    {
+      "phase": "ready_wait_end",
+      "at": "2026-12-03T07:55:02.703Z",
+      "elapsed_ms": 8747.165,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true
+    },
+    {
+      "phase": "ready_wait_start",
+      "at": "2026-12-03T07:55:02.846Z",
+      "elapsed_ms": 8889.894,
+      "worker": "worker-2",
+      "pane_id": "%9"
+    },
+    {
+      "phase": "dispatch_queued",
+      "at": "2026-12-03T07:55:02.851Z",
+      "elapsed_ms": 8895.244,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true,
+      "reason": "queued_for_hook_dispatch",
+      "transport": "hook",
+      "request_id": "35c792d4-6629-4c48-9b02-1937d70396c0"
+    },
+    {
+      "phase": "ready_wait_end",
+      "at": "2026-12-03T07:55:02.953Z",
+      "elapsed_ms": 8996.873,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true
+    },
+    {
+      "phase": "dispatch_queued",
+      "at": "2026-12-03T07:55:03.145Z",
+      "elapsed_ms": 9189.515,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true,
+      "reason": "queued_for_hook_dispatch",
+      "transport": "hook",
+      "request_id": "0ef6f9b3-d816-46a1-b8d1-d06a2f868018"
+    },
+    {
+      "phase": "hook_receipt",
+      "at": "2026-12-03T07:55:04.873Z",
+      "elapsed_ms": 10917.367,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": false,
+      "reason": "pending",
+      "transport": "hook",
+      "request_id": "35c792d4-6629-4c48-9b02-1937d70396c0"
+    },
+    {
+      "phase": "hook_receipt",
+      "at": "2026-12-03T07:55:05.603Z",
+      "elapsed_ms": 11646.825,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": false,
+      "reason": "pending",
+      "transport": "hook",
+      "request_id": "0ef6f9b3-d816-46a1-b8d1-d06a2f868018"
+    },
+    {
+      "phase": "direct_fallback",
+      "at": "2026-12-03T07:55:06.184Z",
+      "elapsed_ms": 12227.864,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true,
+      "reason": "tmux_send_keys_sent",
+      "transport": "tmux_send_keys",
+      "request_id": "35c792d4-6629-4c48-9b02-1937d70396c0"
+    },
+    {
+      "phase": "startup_evidence",
+      "at": "2026-12-03T07:55:06.184Z",
+      "elapsed_ms": 12227.873,
+      "worker": "worker-1",
+      "pane_id": "%5",
+      "ok": true,
+      "reason": "ready_prompt",
+      "transport": "tmux_send_keys",
+      "request_id": "35c792d4-6629-4c48-9b02-1937d70396c0"
+    },
+    {
+      "phase": "direct_fallback",
+      "at": "2026-12-03T07:55:07.046Z",
+      "elapsed_ms": 13089.816,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true,
+      "reason": "tmux_send_keys_sent",
+      "transport": "tmux_send_keys",
+      "request_id": "0ef6f9b3-d816-46a1-b8d1-d06a2f868018"
+    },
+    {
+      "phase": "startup_evidence",
+      "at": "2026-12-03T07:55:07.046Z",
+      "elapsed_ms": 13089.824,
+      "worker": "worker-2",
+      "pane_id": "%9",
+      "ok": true,
+      "reason": "ready_prompt",
+      "transport": "tmux_send_keys",
+      "request_id": "0ef6f9b3-d816-46a1-b8d1-d06a2f868018"
+    }
+  ]
+}

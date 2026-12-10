@@ -1,0 +1,17 @@
+{
+  "name": "worker-2",
+  "index": 2,
+  "role": "executor",
+  "worker_cli": "codex",
+  "assigned_tasks": [
+    "2"
+  ],
+  "working_dir": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\omx-live-451fbf24\\repo\\.omx\\team\\e00-independent-fixtu-087eb3fe\\worktrees\\worker-2",
+  "worktree_repo_root": "C:/Users/Doruk/AppData/Local/Temp/omx-live-451fbf24/repo",
+  "worktree_path": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\omx-live-451fbf24\\repo\\.omx\\team\\e00-independent-fixtu-087eb3fe\\worktrees\\worker-2",
+  "worktree_detached": true,
+  "worktree_created": true,
+  "team_state_root": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\omx-live-451fbf24\\repo\\.omx\\state",
+  "pid": 6840,
+  "pane_id": "%9"
+}

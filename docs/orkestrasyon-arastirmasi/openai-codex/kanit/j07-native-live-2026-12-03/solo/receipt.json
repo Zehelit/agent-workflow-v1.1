@@ -1,0 +1,34 @@
+{
+  "arm": "solo",
+  "thread_id": "01a23c93-081b-71b2-87a9-92794b578c3d",
+  "turn_id": "01a23c93-08e1-77e1-ae1a-b08fd5183178",
+  "seconds": 22.093,
+  "status": "completed",
+  "initial_sha256": {
+    "TASK.md": "cb7e1b9a451a80329028be6e4f0b522d8a9a383ce36876f4b52ee4a4dc2d5e96",
+    "validation.py": "486a4a510862144173808da7d86d34e877f9d4ca0dae5564ad402748805e7562",
+    "pricing.py": "f4164e2f78088fc53fb89ccec6a1c3fbedc92c3200f7e735edf963883775dee1",
+    "quote.py": "396358c82908d4949808193044a0707364aaed4f80439035adfaef1935f91b31"
+  },
+  "delivery": true,
+  "acceptance": {
+    "passed": true,
+    "exit_code": 0,
+    "test_output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n",
+    "output_sha256": {
+      "validation.py": "6482963e34a99bfc028a521a64de334217fc1d5d524ba8f8937afb946957bf74",
+      "pricing.py": "9b44ffc09d8cf058b6e54376d380923cae4a2c37fbf93a1cbb6b0cd14ac75655",
+      "quote.py": "0a38f62bffa2c5d1628df4a482ed91c197de5a14aff9ea8cb363672368e5b94a"
+    }
+  },
+  "sources": [
+    {
+      "agent_path": "/root",
+      "thread_id": "01a23c93-081b-71b2-87a9-92794b578c3d",
+      "rollout": "rollout-0.json",
+      "root_turn_id": "01a23c93-08e1-77e1-ae1a-b08fd5183178",
+      "calls": []
+    }
+  ],
+  "activities": []
+}

@@ -1,0 +1,19 @@
+{
+  "case": "CXP-01",
+  "error": null,
+  "registered_server_returned": true,
+  "client_tool_names": [
+    "cancel_task",
+    "delegate_task",
+    "delegate_to_antigravity",
+    "delegate_to_claude_code",
+    "delegate_to_codex",
+    "delegate_to_deepseek",
+    "get_task",
+    "list_agents",
+    "list_tasks",
+    "send_task",
+    "wait_task"
+  ],
+  "model_turn_started": false
+}

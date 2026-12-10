@@ -1,0 +1,13 @@
+[
+  {
+    "source_line": 14,
+    "type": "function_call",
+    "call_id": "call_c9aff4eae7ef4b9b86698616f995a761",
+    "argument_fields": [
+      "message",
+      "target"
+    ],
+    "known_marker_in_payload": false,
+    "root_target": true
+  }
+]

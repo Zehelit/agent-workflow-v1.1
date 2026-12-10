@@ -1,0 +1,716 @@
+[
+  {
+    "pid": 27232,
+    "parent_pid": 36972,
+    "image": "codex-plus-plus.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:24.115119+00:00"
+  },
+  {
+    "pid": 18624,
+    "parent_pid": 36224,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:24.384303+00:00"
+  },
+  {
+    "pid": 23212,
+    "parent_pid": 36224,
+    "image": "codex-x86_64-pc-windows-msvc.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:24.384303+00:00"
+  },
+  {
+    "pid": 36224,
+    "parent_pid": 27232,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:24.384303+00:00"
+  },
+  {
+    "pid": 30020,
+    "parent_pid": 38284,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 31912,
+    "parent_pid": 23212,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 35868,
+    "parent_pid": 31912,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 35892,
+    "parent_pid": 23212,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 38284,
+    "parent_pid": 23212,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 38684,
+    "parent_pid": 31912,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 39900,
+    "parent_pid": 35892,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:25.200520+00:00"
+  },
+  {
+    "pid": 33976,
+    "parent_pid": 35864,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:26.279925+00:00"
+  },
+  {
+    "pid": 35864,
+    "parent_pid": 35868,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:26.279925+00:00"
+  },
+  {
+    "pid": 17244,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:27.636733+00:00"
+  },
+  {
+    "pid": 34388,
+    "parent_pid": 17244,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:27.636733+00:00"
+  },
+  {
+    "pid": 18132,
+    "parent_pid": 34500,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 34500,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 35312,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 38544,
+    "parent_pid": 35312,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 17244,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 34388,
+    "parent_pid": 17244,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.169918+00:00"
+  },
+  {
+    "pid": 17108,
+    "parent_pid": 35312,
+    "image": "powershell.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.435085+00:00"
+  },
+  {
+    "pid": 18132,
+    "parent_pid": 34500,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.435085+00:00"
+  },
+  {
+    "pid": 34500,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.435085+00:00"
+  },
+  {
+    "pid": 35220,
+    "parent_pid": 17108,
+    "image": "python.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:28.699424+00:00"
+  },
+  {
+    "pid": 17108,
+    "parent_pid": 35312,
+    "image": "powershell.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.965575+00:00"
+  },
+  {
+    "pid": 35220,
+    "parent_pid": 17108,
+    "image": "python.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.965575+00:00"
+  },
+  {
+    "pid": 35312,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.965575+00:00"
+  },
+  {
+    "pid": 38544,
+    "parent_pid": 35312,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:28.965575+00:00"
+  },
+  {
+    "pid": 37188,
+    "parent_pid": 39644,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:30.875754+00:00"
+  },
+  {
+    "pid": 39644,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:30.875754+00:00"
+  },
+  {
+    "pid": 30020,
+    "parent_pid": 38284,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 31912,
+    "parent_pid": 23212,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 33976,
+    "parent_pid": 35864,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 35864,
+    "parent_pid": 35868,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 35868,
+    "parent_pid": 31912,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 35892,
+    "parent_pid": 23212,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 37188,
+    "parent_pid": 39644,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 38284,
+    "parent_pid": 23212,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 38684,
+    "parent_pid": 31912,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 39644,
+    "parent_pid": 23212,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 39900,
+    "parent_pid": 35892,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:31.415771+00:00"
+  },
+  {
+    "pid": 18624,
+    "parent_pid": 36224,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:32.227862+00:00"
+  },
+  {
+    "pid": 23212,
+    "parent_pid": 36224,
+    "image": "codex-x86_64-pc-windows-msvc.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:32.227862+00:00"
+  },
+  {
+    "pid": 36224,
+    "parent_pid": 27232,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:32.227862+00:00"
+  },
+  {
+    "pid": 8772,
+    "parent_pid": 34176,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:32.506895+00:00"
+  },
+  {
+    "pid": 34176,
+    "parent_pid": 27232,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:32.506895+00:00"
+  },
+  {
+    "pid": 38496,
+    "parent_pid": 34176,
+    "image": "codex-x86_64-pc-windows-msvc.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:32.506895+00:00"
+  },
+  {
+    "pid": 32364,
+    "parent_pid": 39540,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.055228+00:00"
+  },
+  {
+    "pid": 37896,
+    "parent_pid": 39664,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.055228+00:00"
+  },
+  {
+    "pid": 39540,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.055228+00:00"
+  },
+  {
+    "pid": 39664,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.055228+00:00"
+  },
+  {
+    "pid": 39708,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.055228+00:00"
+  },
+  {
+    "pid": 35040,
+    "parent_pid": 38496,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 32364,
+    "parent_pid": 39540,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 37896,
+    "parent_pid": 39664,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 39540,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 39664,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 39708,
+    "parent_pid": 38496,
+    "image": "git.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:33.319983+00:00"
+  },
+  {
+    "pid": 27276,
+    "parent_pid": 39244,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 28708,
+    "parent_pid": 38496,
+    "image": "node_repl.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 34352,
+    "parent_pid": 39244,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 37800,
+    "parent_pid": 28708,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 39244,
+    "parent_pid": 38496,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 39804,
+    "parent_pid": 35040,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:33.590723+00:00"
+  },
+  {
+    "pid": 35028,
+    "parent_pid": 34352,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:34.400672+00:00"
+  },
+  {
+    "pid": 39464,
+    "parent_pid": 35028,
+    "image": "node.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:34.400672+00:00"
+  },
+  {
+    "pid": 5548,
+    "parent_pid": 24556,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:35.763984+00:00"
+  },
+  {
+    "pid": 24556,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:35.763984+00:00"
+  },
+  {
+    "pid": 27368,
+    "parent_pid": 30088,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 30088,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 30408,
+    "parent_pid": 39380,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 39380,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 5548,
+    "parent_pid": 24556,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 24556,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:36.303000+00:00"
+  },
+  {
+    "pid": 38780,
+    "parent_pid": 39380,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.567399+00:00"
+  },
+  {
+    "pid": 18460,
+    "parent_pid": 30088,
+    "image": "powershell.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:36.832167+00:00"
+  },
+  {
+    "pid": 30408,
+    "parent_pid": 39380,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:36.832167+00:00"
+  },
+  {
+    "pid": 38780,
+    "parent_pid": 39380,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:36.832167+00:00"
+  },
+  {
+    "pid": 39380,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:36.832167+00:00"
+  },
+  {
+    "pid": 18460,
+    "parent_pid": 30088,
+    "image": "powershell.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:37.093627+00:00"
+  },
+  {
+    "pid": 27368,
+    "parent_pid": 30088,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:37.360186+00:00"
+  },
+  {
+    "pid": 30088,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:37.360186+00:00"
+  },
+  {
+    "pid": 16480,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:40.364385+00:00"
+  },
+  {
+    "pid": 38492,
+    "parent_pid": 16480,
+    "image": "conhost.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:40.364385+00:00"
+  },
+  {
+    "pid": 28804,
+    "parent_pid": 16480,
+    "image": "cmd.exe",
+    "event": "present",
+    "time": "2026-12-04T21:40:40.642317+00:00"
+  },
+  {
+    "pid": 16480,
+    "parent_pid": 38496,
+    "image": "pwsh.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 27276,
+    "parent_pid": 39244,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 28708,
+    "parent_pid": 38496,
+    "image": "node_repl.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 28804,
+    "parent_pid": 16480,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 34352,
+    "parent_pid": 39244,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 35028,
+    "parent_pid": 34352,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 35040,
+    "parent_pid": 38496,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 37800,
+    "parent_pid": 28708,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 38492,
+    "parent_pid": 16480,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 39244,
+    "parent_pid": 38496,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 39464,
+    "parent_pid": 35028,
+    "image": "node.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 39804,
+    "parent_pid": 35040,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:40.919440+00:00"
+  },
+  {
+    "pid": 8772,
+    "parent_pid": 34176,
+    "image": "conhost.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:41.475472+00:00"
+  },
+  {
+    "pid": 34176,
+    "parent_pid": 27232,
+    "image": "cmd.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:41.475472+00:00"
+  },
+  {
+    "pid": 38496,
+    "parent_pid": 34176,
+    "image": "codex-x86_64-pc-windows-msvc.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:41.475472+00:00"
+  },
+  {
+    "pid": 27232,
+    "parent_pid": 36972,
+    "image": "codex-plus-plus.exe",
+    "event": "gone",
+    "time": "2026-12-04T21:40:42.030350+00:00"
+  }
+]

@@ -1,0 +1,39 @@
+--- ThreadLaunchService.test.ts
++++ ThreadLaunchService.windows-quoted-layout.test.ts
+@@ -3307,7 +3307,7 @@
+       path.join(shop, "t3.json"),
+       JSON.stringify({
+         worktreeLayout: {
+-          create: `echo create >> "${ran}" && git worktree add -q -b "$T3_WORKTREE_BRANCH" "$T3_WORKTREE_PROJECT_PATH"`,
++          create: `echo create>>"${ran}" && git worktree add -q -b "%T3_WORKTREE_BRANCH%" "%T3_WORKTREE_PROJECT_PATH%"`,
+         },
+       }),
+     );
+@@ -3412,8 +3412,11 @@
+         assert.equal(yield* ran, "");
+ 
+         const full = yield* launch("full", "full-access");
+-        assert.equal(full.runs[0]?.status, "starting");
+-        assert.equal(yield* ran, "create\n");
++        const fullMarker = (yield* ran).replace(/\r\n/g, "\n");
++        console.info(JSON.stringify({ label: "quoted", branch: "full", status: full.runs[0]?.status, path: full.thread.worktreePath, marker: fullMarker, turnItems: full.turnItems }));
++        assert.equal(full.runs[0]?.status, "failed");
++        assert.isNull(full.thread.worktreePath);
++        assert.equal(fullMarker, "");
+       }),
+     ),
+ );
+@@ -3506,8 +3509,11 @@
+ 
+         // A Full access thread may start a narrower one in a worktree.
+         const above = yield* launch("above", "auto", yield* asker("above", "full-access"));
+-        assert.equal(above.runs[0]?.status, "starting");
+-        assert.equal(yield* ran, "create\n");
++        const aboveMarker = (yield* ran).replace(/\r\n/g, "\n");
++        console.info(JSON.stringify({ label: "quoted", branch: "above", status: above.runs[0]?.status, path: above.thread.worktreePath, marker: aboveMarker, turnItems: above.turnItems }));
++        assert.equal(above.runs[0]?.status, "failed");
++        assert.isNull(above.thread.worktreePath);
++        assert.equal(aboveMarker, "");
+       }),
+     ),
+ );

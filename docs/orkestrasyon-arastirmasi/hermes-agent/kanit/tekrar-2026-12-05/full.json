@@ -1,0 +1,66 @@
+{
+  "arm": "full",
+  "answer": "hermes-39c8d7bf1f",
+  "expected": "hermes-39c8d7bf1f",
+  "accepted": true,
+  "status": "completed",
+  "context_bytes": 43156,
+  "source": {
+    "agent_path": "/root",
+    "thread_id": "01a2430e-2e14-7913-8f58-cedc86ec8a3c",
+    "file": "native.json",
+    "turns": {
+      "01a2430e-2e7b-7950-9b77-970e98f3d36e": {
+        "started_at": "2026-12-04T21:55:32.615Z",
+        "end": "2026-12-04T21:55:36.327Z",
+        "status": "task_complete",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "responses": 1,
+        "usage": {
+          "input_tokens": 32153,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 20,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 32173,
+          "uncached_input_tokens": 32153,
+          "uncached_input_plus_output": 32173
+        }
+      }
+    },
+    "tools": [],
+    "response_count": 1,
+    "duplicates": 0,
+    "rollout_token_count_matched": true,
+    "usage": {
+      "input_tokens": 32153,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 32173,
+      "uncached_input_tokens": 32153,
+      "uncached_input_plus_output": 32173
+    },
+    "responses": [
+      {
+        "response_id": "resp_0132d1e71cc67845016b1336d73f1887d2b7e6defcf197a7c5",
+        "thread_id": "01a2430e-2e14-7913-8f58-cedc86ec8a3c",
+        "turn_id": "01a2430e-2e7b-7950-9b77-970e98f3d36e",
+        "root_turn_id": "01a2430e-2e7b-7950-9b77-970e98f3d36e",
+        "timestamp": "2026-12-04T21:55:36.310Z",
+        "line": 17,
+        "phase": "answer",
+        "usage": {
+          "input_tokens": 32153,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 20,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 32173
+        }
+      }
+    ]
+  }
+}

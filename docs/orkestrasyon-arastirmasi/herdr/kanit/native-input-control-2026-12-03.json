@@ -1,0 +1,90 @@
+{
+  "thread": "01a23d35-2624-7173-b2ca-f594a9492af4",
+  "marker": "HDR-b5abb2f7bde7",
+  "pane": "w1:p1",
+  "start": {
+    "exit": 0,
+    "body": ""
+  },
+  "before": {
+    "expected": "BEFORE HDR-b5abb2f7bde7",
+    "native_match": null
+  },
+  "process_before": {
+    "exit": 0,
+    "body": {
+      "id": "cli:pane:process_info",
+      "result": {
+        "process_info": {
+          "foreground_process_group_id": 24716,
+          "foreground_processes": [
+            {
+              "argv": [
+                "codex",
+                "resume",
+                "01a23d35-2624-7173-b2ca-f594a9492af4",
+                "--model",
+                "gpt-6.1-sol",
+                "-c",
+                "model_reasoning_effort=medium",
+                "--disable",
+                "hooks",
+                "--disable",
+                "plugins",
+                "--no-alt-screen"
+              ],
+              "argv0": "codex",
+              "cmdline": "codex  resume 01a23d35-2624-7173-b2ca-f594a9492af4 --model gpt-6.1-sol -c model_reasoning_effort=medium --disable hooks --disable plugins --no-alt-screen",
+              "cwd": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\herdr-native-11b1737\\codex-fixture\\",
+              "name": "codex-x86_64-pc-windows-msvc.exe",
+              "pid": 24716
+            }
+          ],
+          "pane_id": "w1:p1",
+          "shell_pid": 19056
+        },
+        "type": "pane_process_info"
+      }
+    }
+  },
+  "last_server_stop": 0,
+  "native_rollout": {
+    "events": [
+      {
+        "kind": "task_started",
+        "turn": "01a23d35-2a4c-75b2-a202-409f8afd0972",
+        "utc": "2026-12-03T18:40:24.303Z"
+      },
+      {
+        "kind": "task_complete",
+        "turn": "01a23d35-2a4c-75b2-a202-409f8afd0972",
+        "utc": "2026-12-03T18:40:29.722Z"
+      }
+    ],
+    "usage": {
+      "resp_0e2c8aa1a4b548f2016b11b79bb14087d2b0f2951d1a3b7d9d": {
+        "turn": "01a23d35-2a4c-75b2-a202-409f8afd0972",
+        "usage": {
+          "input_tokens": 19653,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 19659
+        }
+      }
+    },
+    "models": {
+      "01a23d35-2a4c-75b2-a202-409f8afd0972": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      }
+    },
+    "answers": [
+      {
+        "turn": "01a23d35-2a4c-75b2-a202-409f8afd0972",
+        "text": "SEEDED"
+      }
+    ]
+  }
+}

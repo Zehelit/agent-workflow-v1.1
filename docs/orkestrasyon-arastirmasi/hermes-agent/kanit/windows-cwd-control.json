@@ -1,0 +1,12 @@
+{
+  "evidence_type": "Windows native Git Bash and terminal; scripted model",
+  "control": "Use pwd -W only for the test observation; same two native Git worktree operations and unchanged upstream sources",
+  "upstream_tests": 2,
+  "upstream_failures": 2,
+  "control_tests": 2,
+  "control_passed": 2,
+  "cases": [
+    "test_continued_children_each_run_in_their_own_worktree_after_a_sibling_finished",
+    "test_a_new_child_starts_in_its_own_worktree_not_the_previous_siblings"
+  ]
+}

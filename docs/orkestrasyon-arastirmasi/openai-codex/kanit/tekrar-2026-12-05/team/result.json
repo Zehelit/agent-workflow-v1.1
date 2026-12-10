@@ -1,0 +1,69 @@
+{
+  "arm": "team",
+  "started_at": "2026-12-04T21:42:01.265055+00:00",
+  "seconds": 18.0,
+  "thread_id": "01a24301-cd3a-7c63-8196-509f54372b12",
+  "root_turn_id": "01a24301-cd4c-7f40-8dc4-626b3f093b30",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "provider": "openai",
+  "status": "completed",
+  "error": null,
+  "answer": "{\"validation\":2,\"pricing\":65,\"total\":67}",
+  "oracle_passed": true,
+  "sources": [
+    {
+      "thread_id": "01a24301-cd3a-7c63-8196-509f54372b12",
+      "agent_path": "/root",
+      "file": "rollout-0.json"
+    },
+    {
+      "thread_id": "01a24301-e437-71d2-a81c-ea6fae31f3cf",
+      "agent_path": "/root/validation",
+      "file": "rollout-1.json"
+    },
+    {
+      "thread_id": "01a24301-edb8-7080-9ed5-29bbd7166a3a",
+      "agent_path": "/root/pricing",
+      "file": "rollout-2.json"
+    }
+  ],
+  "activities": [
+    {
+      "id": "call_93bfb57c608e4641bd2b0cd5e6192430",
+      "kind": "started",
+      "agentThreadId": "01a24301-e437-71d2-a81c-ea6fae31f3cf",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "call_c5e1b468129e4648916e3d92ad793cd5",
+      "kind": "started",
+      "agentThreadId": "01a24301-edb8-7080-9ed5-29bbd7166a3a",
+      "agentPath": "/root/pricing"
+    },
+    {
+      "id": "subagent-completed-01a24301-edc3-73d0-b836-5be2093cfc1c",
+      "kind": "completed",
+      "agentThreadId": "01a24301-edb8-7080-9ed5-29bbd7166a3a",
+      "agentPath": "/root/pricing"
+    },
+    {
+      "id": "subagent-completed-01a24301-e445-7de2-a637-a2a4abb89366",
+      "kind": "completed",
+      "agentThreadId": "01a24301-e437-71d2-a81c-ea6fae31f3cf",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "call_19f5acac023e49c1b2d9cc5f36e63fe4",
+      "kind": "interacted",
+      "agentThreadId": "01a24301-e437-71d2-a81c-ea6fae31f3cf",
+      "agentPath": "/root/validation"
+    },
+    {
+      "id": "subagent-completed-01a24302-042a-7791-9c98-5a772dd7f2ae",
+      "kind": "completed",
+      "agentThreadId": "01a24301-e437-71d2-a81c-ea6fae31f3cf",
+      "agentPath": "/root/validation"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": "59b2ef20b460992b412ba6c06257feb5624a0ec8db0806ec1d11db47a4bcbc25",
+  "scope": "local core and controlled observations",
+  "results": {
+    "empty": {
+      "before": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "activate first"
+      },
+      "task": {
+        "id": "plan",
+        "state": "ready"
+      },
+      "default_refusal": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "exact model/effort unavailable; no fallback"
+      }
+    },
+    "one_slot": {
+      "before": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "activate first"
+      },
+      "task": {
+        "id": "plan",
+        "state": "ready"
+      },
+      "default_refusal": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "capacity exhausted"
+      }
+    },
+    "lower_only": {
+      "before": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "activate first"
+      },
+      "task": {
+        "id": "plan",
+        "state": "ready"
+      },
+      "default_refusal": {
+        "code": "COMMAND_CONSTRAINT",
+        "message": "exact model/effort unavailable; no fallback"
+      },
+      "allowed_override": {
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "medium"
+      }
+    },
+    "complete_zero": {
+      "status": "complete",
+      "tasks": 0
+    }
+  }
+}

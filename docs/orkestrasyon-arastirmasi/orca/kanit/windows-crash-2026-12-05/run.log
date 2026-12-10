@@ -1,0 +1,85 @@
+
+ RUN  v5.1.0 C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca
+
+stderr | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (natural Windows timing)
+[bots] items Error: AppEnvironment not initialized — call setAppEnvironment() during startup before resolving app paths
+    at getAppEnvironment (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/shared/app-lifecycle/app-environment.ts:59:11)
+    at getProfileUserDataPath (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/orca-profiles/profile-storage-paths.ts:26:27)
+    at BotItemsHost.existingStore (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:147:36)
+    at BotItemsHost.recover (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:140:20)
+    at BotItemsHost.startRecovery (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:136:15)
+    at MailboxRuntime.set botSessions [as botSessions] (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime-bots.ts:150:19)
+    at new OrcaRuntimeService (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime.ts:208:10)
+    at new MailboxRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:79:1)
+    at Module.createRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:127:19)
+    at C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:75:25
+
+stdout | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (natural Windows timing)
+{"label":"natural Windows timing","platform":"win32","writes":[{"ms":0,"kind":"text","length":126},{"ms":881,"kind":"enter","length":1}]}
+
+stderr | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (natural Windows timing)
+[bots] items Error: AppEnvironment not initialized — call setAppEnvironment() during startup before resolving app paths
+    at getAppEnvironment (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/shared/app-lifecycle/app-environment.ts:59:11)
+    at getProfileUserDataPath (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/orca-profiles/profile-storage-paths.ts:26:27)
+    at BotItemsHost.existingStore (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:147:36)
+    at BotItemsHost.recover (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:140:20)
+    at BotItemsHost.startRecovery (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:136:15)
+    at MailboxRuntime.set botSessions [as botSessions] (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime-bots.ts:150:19)
+    at new OrcaRuntimeService (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime.ts:208:10)
+    at new MailboxRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:79:1)
+    at Module.createRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:127:19)
+    at C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:113:29
+
+stderr | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (500 ms diagnostic control)
+[bots] items Error: AppEnvironment not initialized — call setAppEnvironment() during startup before resolving app paths
+    at getAppEnvironment (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/shared/app-lifecycle/app-environment.ts:59:11)
+    at getProfileUserDataPath (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/orca-profiles/profile-storage-paths.ts:26:27)
+    at BotItemsHost.existingStore (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:147:36)
+    at BotItemsHost.recover (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:140:20)
+    at BotItemsHost.startRecovery (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:136:15)
+    at MailboxRuntime.set botSessions [as botSessions] (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime-bots.ts:150:19)
+    at new OrcaRuntimeService (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime.ts:208:10)
+    at new MailboxRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:79:1)
+    at Module.createRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:127:19)
+    at C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:75:25
+
+stdout | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (500 ms diagnostic control)
+{"label":"500 ms diagnostic control","platform":"win32","writes":[{"ms":0,"kind":"text","length":126},{"ms":500,"kind":"enter","length":1}]}
+
+stderr | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:67 > orchestration mailbox crash recovery > does not replay Enter after accepted write (500 ms diagnostic control)
+[bots] items Error: AppEnvironment not initialized — call setAppEnvironment() during startup before resolving app paths
+    at getAppEnvironment (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/shared/app-lifecycle/app-environment.ts:59:11)
+    at getProfileUserDataPath (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/orca-profiles/profile-storage-paths.ts:26:27)
+    at BotItemsHost.existingStore (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:147:36)
+    at BotItemsHost.recover (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:140:20)
+    at BotItemsHost.startRecovery (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:136:15)
+    at MailboxRuntime.set botSessions [as botSessions] (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime-bots.ts:150:19)
+    at new OrcaRuntimeService (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime.ts:208:10)
+    at new MailboxRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:79:1)
+    at Module.createRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:127:19)
+    at C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:113:29
+
+stderr | src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:125 > orchestration mailbox crash recovery > asks again on the next recheck when no host was asked, then delivers on the paint
+[bots] items Error: AppEnvironment not initialized — call setAppEnvironment() during startup before resolving app paths
+    at getAppEnvironment (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/shared/app-lifecycle/app-environment.ts:59:11)
+    at getProfileUserDataPath (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/orca-profiles/profile-storage-paths.ts:26:27)
+    at BotItemsHost.existingStore (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:147:36)
+    at BotItemsHost.recover (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:140:20)
+    at BotItemsHost.startRecovery (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/bots/bot-items-runtime.ts:136:15)
+    at MailboxRuntime.set botSessions [as botSessions] (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime-bots.ts:150:19)
+    at new OrcaRuntimeService (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orca-runtime.ts:208:10)
+    at new MailboxRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:79:1)
+    at Module.createRuntime (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness.ts:127:19)
+    at reattachedIdleClaude (C:/Users/Doruk/AppData/Local/Temp/orchestrators-2026-12-02-src/orca/src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts:38:25)
+
+ ✓ src/main/runtime/orchestration/mailbox/terminal-pointer/orchestration-mailbox-crash-recovery.windows-retest.test.ts (3 tests) 2616ms
+   ✓ orchestration mailbox crash recovery (3)
+     ✓ does not replay Enter after accepted write (natural Windows timing) 2116ms
+     ✓ does not replay Enter after accepted write (500 ms diagnostic control) 318ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:20:28
+   Duration  347.62s (transform 93%, import 6%, tests 1%)
+
+JSON report written to C:/Users/Doruk/Desktop/agent-workflow/docs/orkestrasyon-arastirmasi/orca/kanit/windows-crash-2026-12-05/test-report.json

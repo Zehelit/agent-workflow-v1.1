@@ -1,0 +1,41 @@
+Codex package archive tests
+  [PASS] source Codex manifest suppresses local hook auto-discovery
+  [PASS] package script exits successfully
+  [PASS] package script writes archive
+  [PASS] reports archive path
+  [PASS] reports default zip format
+  [PASS] reports archive checksum
+  [PASS] package script accepts a linked worktree checkout
+  [PASS] package script writes archive from a linked worktree
+  [PASS] archive excludes source-only paths
+  [PASS] archive includes Codex manifest
+  [PASS] archive includes skills
+  [PASS] archive includes OpenAI skill metadata
+  [PASS] archive includes app icon
+  [PASS] archive includes composer icon
+  [PASS] archive manifest preserves source hooks
+  [PASS] every packaged skill has OpenAI metadata
+  [PASS] archive preserves executable script mode
+  [FAIL] zip archive normalizes entry timestamps
+    expected: (1980, 1, 1, 0, 0, 0)
+    actual:   (1980, 1, 1, 3, 0, 0)
+  [FAIL] package script writes explicit tar.gz archive
+      tar (child): Cannot connect to C: resolve failed
+      
+      gzip: stdin: unexpected end of file
+      tar: Child returned status 128
+      tar: Error is not recoverable: exiting now
+  [FAIL] reports explicit tar.gz format
+    expected to find: Format:  tar.gz
+  [PASS] zip and tar.gz archives contain the same paths
+  [PASS] tar.gz archive preserves executable script mode
+  [PASS] tar.gz archive normalizes entry timestamps
+  [PASS] package script accepts tarball metadata source
+  [PASS] tarball metadata source produces identical archive
+  [PASS] package script accepts zip metadata source
+  [PASS] zip metadata source produces identical archive
+  [PASS] package script rejects incomplete metadata source
+  [PASS] incomplete metadata reports clear error
+  [PASS] package script rejects dirty worktree by default
+  [PASS] dirty worktree reports changed files
+3 Codex package archive test(s) failed

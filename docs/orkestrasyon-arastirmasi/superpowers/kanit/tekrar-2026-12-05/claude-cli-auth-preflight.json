@@ -1,0 +1,13 @@
+{
+  "npmPackage": "@anthropic-ai/claude-code-win32-x64",
+  "packageVersion": "2.1.337",
+  "archiveIntegrity": "sha512-UL6I9L06tdtIB0hULFTJjqzE0JMtvi03sNb0KVKTiqO/UrRKVsDlUEjSDZQ1Y5k9459i74V2GpXo9VtMZEAoaw==",
+  "version": "2.1.337 (Claude Code)",
+  "sha256": "22C67DE30D21CCD540329B9C81D045F023338BE79EBFBCE700BE8656BAE44A9A",
+  "binary": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\claude-native-check\\package\\claude.exe",
+  "signatureStatus": "Valid",
+  "authExit": 1,
+  "loggedIn": false,
+  "authMethod": "none",
+  "configDirectory": "C:\\Users\\Doruk\\AppData\\Local\\Temp\\or-ret-9458cc\\claude-native-check\\profile"
+}

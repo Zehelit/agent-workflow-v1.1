@@ -1,0 +1,331 @@
+{
+  "orca-settle-retest": {
+    "acceptance": {
+      "validation": {
+        "worktree": "validation",
+        "passed": true,
+        "answer": "2"
+      },
+      "pricing": {
+        "worktree": "pricing",
+        "passed": true,
+        "answer": "65"
+      }
+    },
+    "native": {
+      "validation": [
+        {
+          "thread_id": "01a24305-f9d9-7d92-adc7-03251fc60fcb",
+          "version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24306-19ca-7361-9392-671b9e1ec1ee": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-04T21:46:43.250Z",
+              "type": "task_started",
+              "turn_id": "01a24306-19ca-7361-9392-671b9e1ec1ee"
+            },
+            {
+              "utc": "2026-12-04T21:47:03.426Z",
+              "type": "task_complete",
+              "turn_id": "01a24306-19ca-7361-9392-671b9e1ec1ee"
+            }
+          ],
+          "responses": {
+            "resp_0f833a4b3af56647016b1334c63c6487d286864bb28e13737f": {
+              "utc": "2026-12-04T21:46:49.867Z",
+              "turn_id": "01a24306-19ca-7361-9392-671b9e1ec1ee",
+              "usage": {
+                "input_tokens": 33543,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 133,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33676
+              }
+            },
+            "resp_0f833a4b3af56647016b1334ccd23087d2a9b6d501252e29df": {
+              "utc": "2026-12-04T21:46:58.081Z",
+              "turn_id": "01a24306-19ca-7361-9392-671b9e1ec1ee",
+              "usage": {
+                "input_tokens": 33738,
+                "cached_input_tokens": 33536,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 192,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33930
+              }
+            },
+            "resp_0f833a4b3af56647016b1334d4d0a487d28c75d33ece41b676": {
+              "utc": "2026-12-04T21:47:02.937Z",
+              "turn_id": "01a24306-19ca-7361-9392-671b9e1ec1ee",
+              "usage": {
+                "input_tokens": 34022,
+                "cached_input_tokens": 33792,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 37,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 34059
+              }
+            }
+          }
+        }
+      ],
+      "pricing": [
+        {
+          "thread_id": "01a24305-fd28-7c92-a61f-1d4c5f42db49",
+          "version": "0.163.0",
+          "model_provider": "openai",
+          "turns": {
+            "01a24306-1cf0-7861-bead-9f9a5224d363": {
+              "model": "gpt-6.1-sol",
+              "effort": "medium"
+            }
+          },
+          "events": [
+            {
+              "utc": "2026-12-04T21:46:44.018Z",
+              "type": "task_started",
+              "turn_id": "01a24306-1cf0-7861-bead-9f9a5224d363"
+            },
+            {
+              "utc": "2026-12-04T21:47:06.752Z",
+              "type": "task_complete",
+              "turn_id": "01a24306-1cf0-7861-bead-9f9a5224d363"
+            }
+          ],
+          "responses": {
+            "resp_07e60d7848be90a1016b1334c6eaf487d297dcd400f84e6f34": {
+              "utc": "2026-12-04T21:46:52.308Z",
+              "turn_id": "01a24306-1cf0-7861-bead-9f9a5224d363",
+              "usage": {
+                "input_tokens": 33575,
+                "cached_input_tokens": 8064,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 171,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33746
+              }
+            },
+            "resp_07e60d7848be90a1016b1334ced19087d29e045f2c44d91fb8": {
+              "utc": "2026-12-04T21:47:01.468Z",
+              "turn_id": "01a24306-1cf0-7861-bead-9f9a5224d363",
+              "usage": {
+                "input_tokens": 33804,
+                "cached_input_tokens": 33536,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 195,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 33999
+              }
+            },
+            "resp_07e60d7848be90a1016b1334d8211087d2ae31469fea7982fd": {
+              "utc": "2026-12-04T21:47:06.183Z",
+              "turn_id": "01a24306-1cf0-7861-bead-9f9a5224d363",
+              "usage": {
+                "input_tokens": 34089,
+                "cached_input_tokens": 33792,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 38,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 34127
+              }
+            }
+          }
+        }
+      ]
+    },
+    "receipt_evidence": {
+      "settle-await-34": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.359,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_c90f6ceb2f70",
+            "title": "validation",
+            "status": "completed"
+          },
+          {
+            "id": "task_ffda0ce42e78",
+            "title": "pricing",
+            "status": "completed"
+          },
+          {
+            "id": "task_7ef8e06d099b",
+            "title": "external audit",
+            "status": "ready"
+          }
+        ]
+      },
+      "settle-await-40": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.329,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_c90f6ceb2f70",
+            "title": "validation",
+            "status": "completed"
+          },
+          {
+            "id": "task_ffda0ce42e78",
+            "title": "pricing",
+            "dispatchId": "ctx_6d31f5b91b17",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_7ef8e06d099b",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "start-pricing": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 15.672,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_6d31f5b91b17",
+        "taskId": "task_ffda0ce42e78",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "start-validation": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 14.937,
+        "error": null,
+        "state": "ready",
+        "stage": "input_accepted",
+        "dispatchId": "ctx_f150caed4930",
+        "taskId": "task_c90f6ceb2f70",
+        "turnStart": "observed",
+        "mode": {
+          "mode": "terminal",
+          "preferred": "terminal",
+          "reason": "user_default",
+          "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+        }
+      },
+      "tasks-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.391,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_c90f6ceb2f70",
+            "title": "validation",
+            "dispatchId": "ctx_f150caed4930",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_ffda0ce42e78",
+            "title": "pricing",
+            "dispatchId": "ctx_6d31f5b91b17",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_7ef8e06d099b",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "tasks-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.312,
+        "error": null,
+        "tasks": [
+          {
+            "id": "task_c90f6ceb2f70",
+            "title": "validation",
+            "dispatchId": "ctx_f150caed4930",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_ffda0ce42e78",
+            "title": "pricing",
+            "dispatchId": "ctx_6d31f5b91b17",
+            "status": "dispatched"
+          },
+          {
+            "id": "task_7ef8e06d099b",
+            "title": "external audit",
+            "status": "pending"
+          }
+        ]
+      },
+      "workers-after-start": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.687,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_ffda0ce42e78",
+            "dispatchId": "ctx_6d31f5b91b17",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_3b160f15-9411-433d-9e0f-53f73cbe5724",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_c90f6ceb2f70",
+            "dispatchId": "ctx_f150caed4930",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_fbe49379-5b8b-4733-805f-f86bf7402baa",
+            "terminalState": "retained"
+          }
+        ]
+      },
+      "workers-final": {
+        "exit": 0,
+        "ok": true,
+        "seconds": 0.328,
+        "error": null,
+        "workers": [
+          {
+            "taskId": "task_ffda0ce42e78",
+            "dispatchId": "ctx_6d31f5b91b17",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_3b160f15-9411-433d-9e0f-53f73cbe5724",
+            "terminalState": "retained"
+          },
+          {
+            "taskId": "task_c90f6ceb2f70",
+            "dispatchId": "ctx_f150caed4930",
+            "workerState": "ready",
+            "dispatchStatus": "dispatched",
+            "agentTerminalHandle": "term_fbe49379-5b8b-4733-805f-f86bf7402baa",
+            "terminalState": "retained"
+          }
+        ]
+      }
+    },
+    "observed_overlap_seconds_lower_bound": 19.408,
+    "cleanup": {
+      "server_pid": 15704,
+      "server_exit": 1,
+      "finished_at": "2026-12-04T21:47:19.030758+00:00"
+    }
+  }
+}

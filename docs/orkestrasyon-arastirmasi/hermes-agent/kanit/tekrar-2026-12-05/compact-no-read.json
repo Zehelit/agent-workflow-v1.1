@@ -1,0 +1,66 @@
+{
+  "arm": "compact-no-read",
+  "answer": "MISSING",
+  "expected": "MISSING",
+  "accepted": true,
+  "status": "completed",
+  "context_bytes": 2776,
+  "source": {
+    "agent_path": "/root",
+    "thread_id": "01a2430e-3d4d-78b2-875b-64d77730382f",
+    "file": "native.json",
+    "turns": {
+      "01a2430e-3d68-7b11-9aa7-dbd78bc70b2d": {
+        "started_at": "2026-12-04T21:55:36.433Z",
+        "end": "2026-12-04T21:55:39.743Z",
+        "status": "task_complete",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "responses": 1,
+        "usage": {
+          "input_tokens": 22576,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22587,
+          "uncached_input_tokens": 22576,
+          "uncached_input_plus_output": 22587
+        }
+      }
+    },
+    "tools": [],
+    "response_count": 1,
+    "duplicates": 0,
+    "rollout_token_count_matched": true,
+    "usage": {
+      "input_tokens": 22576,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22587,
+      "uncached_input_tokens": 22576,
+      "uncached_input_plus_output": 22587
+    },
+    "responses": [
+      {
+        "response_id": "resp_0474e8cb0f9b2855016b1336dadf7c87d2bda2b25a76ac7caf",
+        "thread_id": "01a2430e-3d4d-78b2-875b-64d77730382f",
+        "turn_id": "01a2430e-3d68-7b11-9aa7-dbd78bc70b2d",
+        "root_turn_id": "01a2430e-3d68-7b11-9aa7-dbd78bc70b2d",
+        "timestamp": "2026-12-04T21:55:39.713Z",
+        "line": 17,
+        "phase": "answer",
+        "usage": {
+          "input_tokens": 22576,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 22587
+        }
+      }
+    ]
+  }
+}
